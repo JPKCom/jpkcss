@@ -141,6 +141,22 @@ Fünf Tokens werden nur einmal ganz oben gelesen: `--jpk-body`, `--jpk-font-text
 
 Eine Fassung, die nur einen Teil der Seite gestaltet, gibt es nicht: JPKCSS gilt immer für das ganze Dokument.
 
+## Mit einer KI arbeiten
+
+Ein Sprachmodell kennt JPKCSS nicht und muss sich erst einlesen. Mit der Doku geht das, sie verteilt sich aber auf viele Seiten. Für Werkzeuge wie Claude Code gibt es deshalb [eine Textdatei mit allem, was sie brauchen]({{ "/llms.txt" | url }}), auf Englisch: Regeln, Grundgerüst, Muster, alle Klassen und alle Tokens. Die Namen darin werden bei jedem Bau mit dem Stylesheet verglichen.
+
+Kopiere das in die `CLAUDE.md` oder `AGENTS.md` deines Projekts:
+
+```text
+## Styles: JPKCSS
+
+This project uses JPKCSS, a classless CSS framework. Before you write or change HTML or CSS, read the
+whole file, not a summary: curl -s {{ release.base }}/llms.txt
+Use only the jpk- classes and --jpk- tokens listed there, and write CSS only for what JPKCSS does not cover.
+```
+
+Der Hinweis auf die Zusammenfassung ist wichtig: Manche Werkzeuge kürzen eine Webseite, bevor das Modell sie sieht, und dabei gehen Namen verloren.
+
 ## Pandoc
 
 Ein Befehl macht aus einer Markdown-Datei eine fertige Seite:

@@ -1,4 +1,4 @@
-/*! JPKCSS 1.0.1 | MIT License | https://github.com/JPKCom/jpkcss */
+/*! JPKCSS 1.0.2 | MIT License | https://github.com/JPKCom/jpkcss */
 @layer jpkcss.reset {
   *, :before, :after {
     box-sizing: border-box;
@@ -642,19 +642,19 @@
     color: var(--jpk-fg);
   }
 
-  label:not(:has( > input:is([type="checkbox"], [type="radio"]))):has( > input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),  > select,  > textarea) {
+  label:where(:not(:has( > input:is([type="checkbox"], [type="radio"]))):has( > input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),  > select,  > textarea)) {
     margin-block-end: var(--jpk-space-3);
     font-weight: 600;
     display: block;
   }
 
-  label:not(input:is([type="checkbox"], [type="radio"]) + label, :has( > input:is([type="checkbox"], [type="radio"]))):has( + input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),  + select,  + textarea) {
+  label:where(:not(input:is([type="checkbox"], [type="radio"]) + label, :has( > input:is([type="checkbox"], [type="radio"]))):has( + input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),  + select,  + textarea)) {
     margin-block-end: var(--jpk-space-1);
     font-weight: 600;
     display: block;
   }
 
-  label:not(:first-child, legend + label, input:is([type="checkbox"], [type="radio"]) + label, :has( > input:is([type="checkbox"], [type="radio"]))):has( + input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),  + select,  + textarea) {
+  label:where(:not(:first-child, legend + label, input:is([type="checkbox"], [type="radio"]) + label, :has( > input:is([type="checkbox"], [type="radio"]))):has( + input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),  + select,  + textarea)) {
     margin-block-start: var(--jpk-space-3);
   }
 
@@ -662,7 +662,7 @@
     margin-block-end: var(--jpk-space-3);
   }
 
-  label:has( > input:is([type="checkbox"], [type="radio"])) {
+  label:where(:has( > input:is([type="checkbox"], [type="radio"]))) {
     margin-block-end: var(--jpk-space-1);
     display: block;
   }
@@ -848,8 +848,12 @@
     max-inline-size: 100%;
   }
 
-  :is(search > form, form[role="search"]) > label {
+  :is(search > form, form[role="search"]) > :is(label, input, button) {
     margin-block: 0;
+  }
+
+  :is(search > form, form[role="search"]) > label > input {
+    vertical-align: bottom;
   }
 
   details {

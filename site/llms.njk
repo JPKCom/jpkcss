@@ -1,0 +1,199 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# JPKCSS
+
+> A small classless CSS framework: write semantic HTML, load one stylesheet, and the page is finished, in light and dark mode. This file is for AI coding agents. It holds everything needed to write HTML for JPKCSS {{ release.version }}. Class and token names come from the stylesheet itself: a `jpk-` class or `--jpk-` token that is not in this file does not exist.
+
+## Rules
+
+1. Choose the HTML element first. Elements, landmarks and ARIA attributes are styled without any class.
+2. Do not add wrappers, grid classes or utility classes. There are none. The {{ classNames | length }} classes below are all.
+3. Do not write CSS for what JPKCSS already styles: type, spacing, tables, forms, buttons, navigation, focus, dark mode, print.
+4. To change the look, set tokens. Write new CSS only for what is not covered, and use tokens in it (`var(--jpk-surface)`), so that dark mode keeps working.
+5. Your CSS needs no `!important` and no high specificity: every rule of JPKCSS sits in a cascade layer, so a rule without a layer wins.
+6. Do not copy names from simple.css, Bootstrap, Tailwind or Pico.
+
+## Load it
+
+Use one of the two files, never both:
+
+```html
+<link rel="stylesheet" href="{{ release.base }}/{{ release.major }}/jpkcss-brand.min.css">
+<link rel="stylesheet" href="{{ release.base }}/{{ release.major }}/jpkcss.min.css">
+```
+
+- `jpkcss-brand.min.css` brings the fonts Martian Mono and Instrument Sans, `jpkcss.min.css` uses the fonts of the system. Apart from that they are the same.
+- `/{{ release.major }}/` is the newest version with this major number and the usual choice. `/{{ release.version }}/` never changes. Use `integrity` only with such an exact version, never with `/{{ release.major }}/`, and always together with `crossorigin="anonymous"`, otherwise the browser blocks the file. The hashes are in https://github.com/JPKCom/jpkcss/blob/main/releases.json
+- To host it yourself, copy the CSS file from `dist/` in https://github.com/JPKCom/jpkcss, for the brand variant together with the folder `fonts/` next to it.
+- There is no JavaScript, no npm package and no build step.
+
+## Page skeleton
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Reading room</title>
+	<link rel="stylesheet" href="{{ release.base }}/{{ release.major }}/jpkcss-brand.min.css">
+</head>
+{% snippet "layout-skeleton" %}
+</html>
+```
+
+- `<header>`, `<main>` and `<footer>` are direct children of `<body>`. There they become the dark bar, the centred column and the footer. Inside a wrapper `<div>`, header and footer stay plain.
+- The skip link is the first element in the `<body>` and has no class. It is hidden until it has the focus, but only if the very next element is `<header>`, `<nav>`, `<main>` or a `<div>` with the `<main>` in it. Put notices, dialogs and scripts elsewhere.
+- One `<h1>` per page: in `<main>`, or in the page header if the site name is the title of the page.
+- Mark the current page with `aria-current="page"`, not with a class.
+- With more than one `<nav>`, give each an `aria-label`.
+- Do not set `padding` or `margin` on the `<body>`: the page column is made with it. Change `--jpk-width` instead.
+- `<p>`, lists, `<blockquote>` and `<figcaption>` are at most `--jpk-measure` wide and stand at the left of the column. Tables, code and cards fill it. In a centred area, give the text `margin-inline: auto` as well.
+
+## Patterns without a class
+
+- Buttons: `<button type="submit">` is filled, `type="button"` and `type="reset"` are outlined. Always write the `type`.
+- Labels: around the field, or right before it with `for` and `id`. They stand above the field. In the second case put each pair into a `<div>`, it brings the distance to the next field or button. A checkbox or radio button goes inside its label, before the text. Group choices with `<fieldset>` and `<legend>`.
+- Toggle button: `aria-pressed="true"` fills it. Loading area: `aria-busy="true"`, plus words.
+- `<details>` with the same `name`: only one is open at a time.
+- An `<aside>` is a box for a remark. `<article>` and `<section>` have no look of their own.
+- Code block: `<pre tabindex="0"><code>…</code></pre>`. The `tabindex` lets the keyboard scroll it.
+- Syntax colours: JPKCSS colours code, but does not analyse it. Write `<span>` elements with the short class names of pandoc inside the `<code>`: `co` comment, `kw` keyword, `st` string, `dv` number, `cn` constant, `fu` function, `at` attribute, `dt` type, `va` variable, `op` operator, `er` error. For Prism or highlight.js, leave out their theme and connect their classes: `.token.keyword { color: var(--jpk-syntax-keyword); }`.
+- Task list: `<li><label><input type="checkbox"> Text</label></li>`.
+
+Wrong field, with its message. The field gets a red edge, the message has no look of its own (`color: var(--jpk-danger)` if you want one):
+
+```html
+{% snippet "forms-errors" %}
+```
+
+Search form, field and button in one row:
+
+```html
+{% snippet "forms-search" %}
+```
+
+Dialog without a script (older browsers need a few lines of JavaScript, see Interactive elements below):
+
+```html
+{% snippet "interactive-dialog" %}
+```
+
+Popover:
+
+```html
+{% snippet "interactive-popover" %}
+```
+
+A table that can get wide, in a region that the keyboard can scroll. All three attributes are needed, and every name only once per page. A table that always fits needs no region. Next to something else in a flex row, a table or its region needs `flex: 1`, in a grid a `1fr` column, otherwise it shrinks:
+
+```html
+<div role="region" aria-label="Bookings per month" tabindex="0">
+	<table>
+		<thead>
+			<tr><th scope="col">Room</th><th scope="col">January</th></tr>
+		</thead>
+		<tbody>
+			<tr><th scope="row">Hall</th><td>12</td></tr>
+		</tbody>
+	</table>
+</div>
+```
+
+## All classes
+
+| Class | Goes on | What it does |
+|---|---|---|
+{% for name in classNames -%}
+| `{{ name }}` | {{ classTexts[name].on | safe }} | {{ classTexts[name].does | safe }} |
+{% endfor %}
+```html
+<div class="jpk-notice jpk-warn">
+	<p><strong>Careful.</strong> Two books are due tomorrow.</p>
+</div>
+
+<a class="jpk-button jpk-primary" href="/seats/">Reserve a seat</a>
+
+<ul class="jpk-cards">
+	<li>
+		<h3><a href="/room/">Reading room</a></h3>
+		<p>Forty quiet seats by the window.</p>
+	</li>
+</ul>
+
+<figure class="jpk-terminal">
+	<figcaption>~/project</figcaption>
+	<pre tabindex="0"><code>$ ls</code></pre>
+</figure>
+
+<div class="jpk-sidebar">
+	<main id="content" tabindex="-1">…</main>
+	<nav aria-label="In this section">…</nav>
+</div>
+```
+
+- Start a notice with a word that says what it is. The colour alone is not enough.
+- Cards are at least 16rem wide, and as many stand in a row as fit, so a wide column can leave an empty place. To fill the row: `.jpk-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }`. The heading level in a card follows the outline of the page. An `<h2>` brings its size and its dashed line along.
+- On narrow screens the side column of `jpk-sidebar` moves above or below `<main>`, in the order of the HTML. It may hold a heading.
+- A `<button>` never needs `jpk-button`, that class is for links. The role classes work on both and only change the colour: `<button type="submit" class="jpk-danger">` is filled red.
+
+## Light and dark
+
+The page follows the system. `data-theme="light"` or `data-theme="dark"` on `<html>` sets one mode, on any other element it sets the mode of that area. Code blocks, the page header and `.jpk-terminal` are dark on the screen in both modes, also inside a light area. For a light page header, put `data-theme="light"` on the `<header>` itself.
+
+If your CSS gives an area a fixed dark ground, put `data-theme="dark"` on it, otherwise headings and links in it keep the colours of the page. The code for a theme switch: {{ site }}/theming/#a-theme-switch
+
+## Your own CSS
+
+```css
+:root {
+	--jpk-width: 64rem;
+}
+
+/* Colours always as a pair for light and dark, and inside @supports. */
+@supports (color: light-dark(red, red)) {
+	:root {
+		--jpk-accent: light-dark(#1e40af, #93c5fd);
+		--jpk-value: light-dark(#1e40af, #93c5fd);
+	}
+}
+```
+
+- One token colours several things: `--jpk-value` submit buttons, inline code and the focus ring, `--jpk-link` links and `jpk-info`, `--jpk-accent` the current page, checkboxes and quotes, `--jpk-danger` errors and `jpk-danger`. If only links should change, not information notices, give `.jpk-info` the old value back: `--jpk-link: light-dark({{ pair.link }})`.
+- After changing a colour, check the contrast of both values: text and role colours 4.5:1 on `--jpk-page`, `--jpk-surface`, `--jpk-hover` and `--jpk-code-chip`, `--jpk-ink` 4.5:1 on every role colour, `--jpk-line-strong` and the focus ring 3:1. The dark value also stands on `--jpk-terminal`.
+- Your colour also replaces the stronger one for `prefers-contrast: more`. Choose one with 7:1, or set a stronger one in that media query.
+- The bars of the page header and footer do not react to `background`. Set the token on the element: `body > header { --jpk-terminal: #10352a; }`, `body > footer { --jpk-surface: … }`.
+- An area with a dark ground of its own: `data-theme="dark"` on the element, and its `background` inside `@media screen`, because everything prints light.
+- Tokens also work on a single area, except `--jpk-body`, `--jpk-font-text`, `--jpk-text-base` and `--jpk-leading`. There, set `color`, `font-family`, `font-size` or `line-height` on the element. `--jpk-width`, `--jpk-gutter` and `--jpk-sticky-offset` work only on `:root`. `--jpk-page` paints only the page and elements with `data-theme`, for any other area set `background`. With `--jpk-value`, set `--jpk-focus-color` too.
+- No reset such as `* { margin: 0; padding: 0 }`. It would remove all the spacing of JPKCSS and the page column.
+- If your CSS uses layers, name `jpkcss` first: `@layer jpkcss, site;`.
+- In code blocks, line wrapping changes only with `--jpk-code-wrap` and the syntax colours only with `--jpk-syntax-…`. Your own `white-space` or `code span.kw { color: … }` has no effect. Padding, size and ground change as usual.
+- In a tight table, code breaks at spaces and hyphens (`npm run build`, `--name`), next to other elements also inside a word. `td code { white-space: nowrap; }` keeps it in one piece. A column of long texts then needs a `min-inline-size` of its own.
+- There is no class for columns of form fields or for a hero. If you need one, write a small rule of your own with tokens for its distances.
+- On a `<ul>`, `list-style` (also `none`) works only if the list has a class of its own. In a `<nav>` and in `jpk-cards` there are no markers.
+- Do not register colour tokens with `@property`, and do not use names that start with `--_`. Those are internal.
+
+## All tokens
+
+Colours are given as light / dark. The two font tokens show the values of `jpkcss.min.css`; in the brand file they start with `"Instrument Sans"` and `"Martian Mono"`.
+{% for group in tokenGroups %}
+### {{ group.title }}
+
+{% for token in group.tokens -%}
+- `--jpk-{{ token.name }}`: {{ token.purpose | safe }}. {{ token.value | safe }}
+{% endfor -%}
+{% endfor %}
+## Before you finish
+
+- Every `jpk-` class and `--jpk-` token you wrote is in this file.
+- `lang`, a `<title>`, one `<main>`, one `<h1>`, no skipped heading level.
+- Every field has a label, every image an `alt`, every `<pre>` a `tabindex="0"`.
+- No CSS that repeats what JPKCSS does.
+
+## Documentation
+
+{% for item in collections.en -%}
+- [{{ item.data.title | safe }}]({{ site }}{{ item.url }}): {{ item.data.description | safe }}
+{% endfor -%}

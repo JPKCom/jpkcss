@@ -11,6 +11,16 @@ major version.
 
 ## [Unreleased]
 
+## [1.0.2] — 2026-12-30
+
+### Fixed
+
+- In a search form with the label around the field, the button hung lower than the field.
+
+### Added
+
+- Docs: `llms.txt`, one file with the rules, classes and tokens for AI coding agents.
+
 ## [1.0.1] — 2026-12-30
 
 ### Changed

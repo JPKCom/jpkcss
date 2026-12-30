@@ -133,4 +133,10 @@ export default {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		assert.ok(await page.evaluate(() => { const t = document.getElementById("constants"); return t.scrollWidth <= t.clientWidth; }), "a wide page shows the whole table");
 	},
+	async "search form: field and button end on the same line"({ open, assert }) {
+		const page = await open("details.html");
+		const rows = await page.evaluate(() => [...document.querySelectorAll(".row")].map((form) => form.querySelector("input").getBoundingClientRect().bottom - form.querySelector("button").getBoundingClientRect().bottom));
+		assert.equal(rows.length, 2);
+		for (const difference of rows) assert.ok(Math.abs(difference) < 1, `${difference} px`);
+	},
 };

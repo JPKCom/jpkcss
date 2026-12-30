@@ -61,6 +61,12 @@ Zum Selbsthosten kopierst du die Dateien aus [`dist/`](dist/). Die Brand-Variant
   bekommen ohne Änderung lesbare Syntaxfarben.
 - **Klein.** Das Stylesheet ist komprimiert rund 6 KB groß.
 
+## Für KI-Werkzeuge
+
+[`llms.txt`](https://jpkcom.github.io/jpkcss/llms.txt) enthält Regeln, Muster, Klassen und Tokens in einer Datei, auf
+Englisch. Einen Absatz für deine `CLAUDE.md` oder `AGENTS.md` findest du in der
+[Doku](https://jpkcom.github.io/jpkcss/de/integration/#mit-einer-ki-arbeiten).
+
 ## Screenshots
 
 | Dunkler Modus | Formulare |

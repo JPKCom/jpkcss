@@ -82,6 +82,9 @@ export default function (config) {
 		return block(codeBlock(snippet(id, languageOf(this.page)), "html"));
 	});
 
+	/* {% snippet "id" %}: the bare HTML in English, for llms.txt. */
+	config.addShortcode("snippet", (id) => snippet(id, "en"));
+
 	/* {% tokens "group" %}: a table made from src/tokens.css, groups in site/_data/tokens.js. */
 	config.addShortcode("tokens", function (group) {
 		const lang = languageOf(this.page);

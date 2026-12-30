@@ -60,6 +60,12 @@ To host it yourself, copy the files from [`dist/`](dist/). The brand variant nee
   syntax colours without any change.
 - **Small.** The stylesheet is about 6 KB compressed.
 
+## For AI agents
+
+[`llms.txt`](https://jpkcom.github.io/jpkcss/llms.txt) holds the rules, patterns, classes and tokens in one file. A
+paragraph for your `CLAUDE.md` or `AGENTS.md` is in the
+[docs](https://jpkcom.github.io/jpkcss/integration/#work-with-an-ai-assistant).
+
 ## Screenshots
 
 | Dark theme | Forms |

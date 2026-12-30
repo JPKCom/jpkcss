@@ -98,3 +98,15 @@ test("the docs need at most 1 KB of CSS of their own", async () => {
 	const { code } = transform({ filename: "docs.css", code: await readFile(join(ROOT, "site/assets/docs.css")), minify: true });
 	assert.ok(gzipSync(code, { level: 9 }).length <= 1024);
 });
+
+test("llms.txt names every class and token of the stylesheet, and no other", async () => {
+	const text = await readFile(join(SITE, "llms.txt"), "utf8");
+	const css = (await readFile(join(ROOT, "dist/jpkcss.css"), "utf8")).replace(/\/\*[\s\S]*?\*\//g, "");
+	const names = (source, pattern) => [...new Set([...source.matchAll(pattern)].map((m) => m[1]))].sort();
+	assert.deepEqual(names(text, /(?<![\w-])(jpk-[a-z]+)(?![\w-])/g), names(css, /\.(jpk-[\w-]+)/g), "classes");
+	assert.deepEqual(names(text, /^- `(--jpk-[\w-]+)`:/gm), names(css, /(--jpk-[\w-]+):/g), "list of tokens");
+	for (const name of names(text, /(--jpk-[\w-]*\w)(?!…|-…|[\w-])/g)) assert.ok(css.includes(`${name}:`), `${name} is not a token`);
+	assert.doesNotMatch(text, /&(?:lt|gt|amp|quot|#\d+);|\[\[|\{\{|undefined/, "left over from the template");
+	assert.ok(text.length < 24000, "short enough to read at once");
+	for (const [, path] of text.matchAll(/https:\/\/jpkcom\.github\.io\/jpkcss\/((?!v\d)[^\s)"#]*)/g)) assert.ok(existsSync(join(SITE, path, "index.html")), path);
+});

@@ -141,6 +141,22 @@ Five tokens are read only once, at the top of the page: `--jpk-body`, `--jpk-fon
 
 There is no build that styles only part of a page: JPKCSS always applies to the whole document.
 
+## Work with an AI assistant
+
+A language model does not know JPKCSS and has to read about it first. The docs work for that, but they are spread over many pages. For tools such as Claude Code there is [one text file with everything they need]({{ "/llms.txt" | url }}): rules, page skeleton, patterns, all classes and all tokens. The names in it are compared with the stylesheet on every build.
+
+Copy this into the `CLAUDE.md` or `AGENTS.md` of your project:
+
+```text
+## Styles: JPKCSS
+
+This project uses JPKCSS, a classless CSS framework. Before you write or change HTML or CSS, read the
+whole file, not a summary: curl -s {{ release.base }}/llms.txt
+Use only the jpk- classes and --jpk- tokens listed there, and write CSS only for what JPKCSS does not cover.
+```
+
+The words about the summary matter: some tools shorten a web page before the model sees it, and names get lost.
+
 ## Pandoc
 
 One command turns a Markdown file into a finished page:

@@ -35,20 +35,21 @@ label {
 }
 
 /* A label around its field, or right before it, goes above the field. The label of a checkbox or
-   radio stays next to it, whatever else follows. */
-label:not(:has(> input:is([type="checkbox"], [type="radio"]))):has(> input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), > select, > textarea) {
+   radio stays next to it, whatever else follows. :where() keeps these rules weak, so that a search form
+   can take the distances away. */
+label:where(:not(:has(> input:is([type="checkbox"], [type="radio"]))):has(> input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), > select, > textarea)) {
 	display: block;
 	margin-block-end: var(--jpk-space-3);
 	font-weight: 600;
 }
 
-label:not(input:is([type="checkbox"], [type="radio"]) + label, :has(> input:is([type="checkbox"], [type="radio"]))):has(+ input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), + select, + textarea) {
+label:where(:not(input:is([type="checkbox"], [type="radio"]) + label, :has(> input:is([type="checkbox"], [type="radio"]))):has(+ input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), + select, + textarea)) {
 	display: block;
 	margin-block-end: var(--jpk-space-1);
 	font-weight: 600;
 }
 
-label:not(:first-child, legend + label, input:is([type="checkbox"], [type="radio"]) + label, :has(> input:is([type="checkbox"], [type="radio"]))):has(+ input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), + select, + textarea) {
+label:where(:not(:first-child, legend + label, input:is([type="checkbox"], [type="radio"]) + label, :has(> input:is([type="checkbox"], [type="radio"]))):has(+ input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), + select, + textarea)) {
 	margin-block-start: var(--jpk-space-3);
 }
 
@@ -57,7 +58,7 @@ div:has(> label + :is(input:not([type="checkbox"], [type="radio"], [type="hidden
 	margin-block-end: var(--jpk-space-3);
 }
 
-label:has(> input:is([type="checkbox"], [type="radio"])) {
+label:where(:has(> input:is([type="checkbox"], [type="radio"]))) {
 	display: block;
 	margin-block-end: var(--jpk-space-1);
 }
@@ -245,7 +246,11 @@ input:is([type="checkbox"], [type="radio"]):user-invalid:not(:focus-visible) {
 		max-inline-size: 100%;
 	}
 
-	& > label {
+	& > :is(label, input, button) {
 		margin-block: 0;
+	}
+
+	& > label > input {
+		vertical-align: bottom;
 	}
 }
