@@ -44,10 +44,10 @@
 			"fonts/jetbrains-mono-diagram.woff2": "sha384-rJqRpjAubjgee3jg6DakKy+jSXcdUca46ZESAA2YDzy07XBSWIo3QyE3qkoDHyCj",
 			"fonts/martian-mono-latin-ext.woff2": "sha384-nL2Dzf5SYXYYVgZ+03LclVl60LBll7Vj4ZHfSp6l/Zozw+3dCJl98fpNq9C3TlVu",
 			"fonts/martian-mono-latin.woff2": "sha384-se+OwwnHkC+z9MB/QD8rQVdhjaaByPJoTagYHHAZSGMhMLikCaVzW5Vfb46ABuix",
-			"jpkcss-brand.css": "sha384-+dUfpr/cSpWvd8axk9+/ETD9Hxg44fXnx7ODLkkicEM1DjWIPkt7uJmtjbdfRMPs",
-			"jpkcss-brand.min.css": "sha384-IrEaa90ukDhItEx9Wfr//deQEVIFb7ZccUxSHMItK6fax5KAHHH4OqdCweqo7c3G",
-			"jpkcss.css": "sha384-I0BjSGwZv9y8O6TatVX3S6UBCiF90Uj98gU9E2vsfunbjV67WrjpVVvBsQtzzYyy",
-			"jpkcss.min.css": "sha384-AQgaXaayn2Xjo5+V14Hqvzy/4B0g5yi87MTSaEG4IdZrC+cRBhWZG3GLKn4NKseY"
+			"jpkcss-brand.css": "sha384-r7BNc8SqBrEhiYHNqs3eTq6P8MunLqZlmNM0nRqzzP/1gernbErHlkCcXfESfAtZ",
+			"jpkcss-brand.min.css": "sha384-dnuSvg+sSToHJGs1Aq76JXuSiRw0VHdxIN2k0o935PXmq7oMDM0ZCp6lEqSj40ka",
+			"jpkcss.css": "sha384-77Lg+vOph32X0rTQhPEhvdFybxJOK9hYYmMvya8AAmZ56BnEDZ74JdIjtywwEQCg",
+			"jpkcss.min.css": "sha384-z15Ifn5pUvgK6TqxtLjbPDsziirawzRxcVDbAPrr6/CLQIeIvudWsuAupa6vA3c9"
 		}
 	}
 }

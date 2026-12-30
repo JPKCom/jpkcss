@@ -52,7 +52,7 @@ If one of these is missing, the link stays visible like any other. Give the `<ma
 
 ## Articles and asides
 
-An `<aside>` is a box for a remark next to the text. `<article>` and `<section>` have no look of their own, they only give structure.
+An `<aside>` is a box for a remark next to the text. `<article>` and `<section>` have no look of their own, they only give structure and keep `--jpk-space-5` distance to what stands before them. If you put them side by side in a grid or flex row of your own, set their `margin` to `0`.
 
 {% example "layout-article" %}
 

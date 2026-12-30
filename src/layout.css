@@ -42,8 +42,9 @@ body > footer:is(:last-child, :not(:has(~ :not(script, style, link, template, no
 	margin-block-start: 0;
 }
 
-/* The rule above takes the space of a leading heading away, here it comes back. */
-:is(section, article) + :is(section, article) {
+/* The rule above takes the space of a leading heading away, here it comes back: after everything that
+   is visible, except where the space is there already. */
+:where(:not(script, style, link, meta, template, noscript, datalist, dialog, [popover], [hidden], input[type="hidden"], a:not([href]):empty, summary, body > header, body > a[href^="#"]:first-child)) ~ :is(section, article) {
 	margin-block-start: var(--jpk-space-5);
 }
 

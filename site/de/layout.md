@@ -52,7 +52,7 @@ Fehlt etwas davon, bleibt der Link sichtbar wie jeder andere. Gib dem `<main>` d
 
 ## Artikel und Randbemerkungen
 
-Ein `<aside>` ist ein Kasten für eine Bemerkung neben dem Text. `<article>` und `<section>` haben kein eigenes Aussehen, sie gliedern nur.
+Ein `<aside>` ist ein Kasten für eine Bemerkung neben dem Text. `<article>` und `<section>` haben kein eigenes Aussehen, sie gliedern nur und halten `--jpk-space-5` Abstand zu dem, was vor ihnen steht. Stellst du sie in einem eigenen Raster oder einer Flex-Zeile nebeneinander, setze ihr `margin` auf `0`.
 
 {% example "layout-article" %}
 

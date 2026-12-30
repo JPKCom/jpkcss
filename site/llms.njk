@@ -58,7 +58,7 @@ Use one of the two files, never both:
 - Labels: around the field, or right before it with `for` and `id`. They stand above the field. In the second case put each pair into a `<div>`, it brings the distance to the next field or button. A checkbox or radio button goes inside its label, before the text. Group choices with `<fieldset>` and `<legend>`.
 - Toggle button: `aria-pressed="true"` fills it. Loading area: `aria-busy="true"`, plus words.
 - `<details>` with the same `name`: only one is open at a time.
-- An `<aside>` is a box for a remark. `<article>` and `<section>` have no look of their own.
+- An `<aside>` is a box for a remark. `<article>` and `<section>` have no look of their own, only `--jpk-space-5` above them unless they come first. Side by side in a grid or flex row of your own they need `margin: 0`; `jpk-cards` does that itself.
 - Code block: `<pre tabindex="0"><code>…</code></pre>`. The `tabindex` lets the keyboard scroll it.
 - Syntax colours: JPKCSS colours code, but does not analyse it. Write `<span>` elements with the short class names of pandoc inside the `<code>`: `co` comment, `kw` keyword, `st` string, `dv` number, `cn` constant, `fu` function, `at` attribute, `dt` type, `va` variable, `op` operator, `er` error. For Prism or highlight.js, leave out their theme and connect their classes: `.token.keyword { color: var(--jpk-syntax-keyword); }`.
 - Task list: `<li><label><input type="checkbox"> Text</label></li>`.

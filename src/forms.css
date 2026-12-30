@@ -246,7 +246,7 @@ input:is([type="checkbox"], [type="radio"]):user-invalid:not(:focus-visible) {
 		max-inline-size: 100%;
 	}
 
-	& > :is(label, input, button) {
+	& > :is(label, input, button, .jpk-button) {
 		margin-block: 0;
 	}
 

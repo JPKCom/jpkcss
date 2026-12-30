@@ -135,8 +135,17 @@ export default {
 	},
 	async "search form: field and button end on the same line"({ open, assert }) {
 		const page = await open("details.html");
-		const rows = await page.evaluate(() => [...document.querySelectorAll(".row")].map((form) => form.querySelector("input").getBoundingClientRect().bottom - form.querySelector("button").getBoundingClientRect().bottom));
-		assert.equal(rows.length, 2);
+		const rows = await page.evaluate(() => [...document.querySelectorAll(".row")].flatMap((form) => [...form.querySelectorAll("button, .jpk-button")].map((button) => form.querySelector("input").getBoundingClientRect().bottom - button.getBoundingClientRect().bottom)));
+		assert.equal(rows.length, 3);
 		for (const difference of rows) assert.ok(Math.abs(difference) < 1, `${difference} px`);
+	},
+	async "sections have the same space above them after every element, none when they come first"({ open, assert }) {
+		const page = await open("details.html");
+		const gaps = await page.evaluate(() => [...document.querySelectorAll("#before-section > div")].map((box) => {
+			const heading = box.querySelector("h2");
+			const before = [...box.children].filter((e) => e.getClientRects().length && e !== heading.parentElement).at(-1);
+			return Math.round(heading.getBoundingClientRect().top - (before ? before.getBoundingClientRect().bottom : box.getBoundingClientRect().top));
+		}));
+		assert.deepEqual(gaps, [32, 32, 32, 32, 0]);
 	},
 };

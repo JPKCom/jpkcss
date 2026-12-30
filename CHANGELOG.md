@@ -16,6 +16,8 @@ major version.
 ### Fixed
 
 - In a search form with the label around the field, the button hung lower than the field.
+- `<section>` and `<article>` have the same space above them after every element. After a form there was none, after
+  a paragraph or a table only half of it.
 
 ### Added
 
