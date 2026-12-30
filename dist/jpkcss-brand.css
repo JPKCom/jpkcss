@@ -1,4 +1,4 @@
-/*! JPKCSS 1.0.0 | MIT License | https://github.com/JPKCom/jpkcss */
+/*! JPKCSS 1.0.1 | MIT License | https://github.com/JPKCom/jpkcss */
 @layer jpkcss.reset {
   *, :before, :after {
     box-sizing: border-box;
@@ -530,6 +530,10 @@
   @container (width >= 40rem) {
     td code {
       overflow-wrap: anywhere;
+    }
+
+    table:not(:has(col:is([style], [width]))) td > code:only-child {
+      overflow-wrap: break-word;
     }
   }
 

@@ -11,6 +11,13 @@ major version.
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-30
+
+### Changed
+
+- In tables without set column widths, code that is the only element in its cell no longer breaks in the middle of a
+  word.
+
 ## [1.0.0] — 2026-12-30
 
 First version.

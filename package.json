@@ -1,6 +1,6 @@
 {
 	"name": "jpkcss",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "A small classless CSS framework: semantic HTML in, a finished and accessible page out. Light and dark mode, cascade layers, custom properties.",
 	"type": "module",
 	"private": true,

@@ -11,7 +11,7 @@
 <ul class="plain" id="plain"><li>No marker</li></ul>
 <ul class="disc" id="disc"><li>Disc</li></ul>
 <ul id="loose"><li><p><label><input type="checkbox"> Loose task</label></p></li></ul>
-<div role="region" aria-label="Table" tabindex="0" id="region"><table><tr><td>Some words that need a little room to be read</td><td><code>averyveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryverylongidentifier</code></td></tr></table></div>
+<div role="region" aria-label="Table" tabindex="0" id="region"><table><tr><td>Some words that need a little room to be read</td><td><code>averyveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryverylongidentifier</code> or <code>short</code></td></tr></table></div>
 <p><a class="jpk-button jpk-primary" href="#x">Link</a> <a class="jpk-button jpk-info" href="#x">Link</a> <a class="jpk-button jpk-success" href="#x">Link</a> <a class="jpk-button jpk-warn" href="#x">Link</a> <a class="jpk-button jpk-danger" href="#x">Link</a> <a class="jpk-button" href="#x">Link</a></p>
 <button type="button" aria-pressed="true" id="pressed">Pressed</button>
 <form><label for="a">A</label><input id="a"><label for="b" id="label-b">B</label><input id="b"><label><input type="checkbox" required id="must"> Required</label><button type="submit" id="send">Send</button></form>
@@ -27,6 +27,7 @@
 <svg hidden></svg><img id="logo" alt="Logo" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'/%3E">
 <div id="sections"><section><h2>One</h2><p>Text</p></section><section id="second-section"><h2>Two</h2><p>Text</p></section></div>
 <input id="editable" aria-label="Editable" value="x"><input id="readonly" aria-label="Read only" value="x" readonly>
+<table id="constants"><tr><th>Setting</th><th>Constant</th><th>Effect</th></tr><tr><td>Emoji scripts</td><td><code>JPKCOM_HARDEN_TRIM_COMMENT_REPLY_SCRIPT</code></td><td>Removes the detection script and its styles, in the front end and in the admin area, and leaves everything else as it is. The filters <code>jpkcom_harden_trim_comment_reply_script_is_allowed_for_this_request</code> and <code>x</code> decide.</td></tr></table>
 <dialog id="table-dialog" aria-label="Table"><table id="dialog-table"><tr><th>First column</th><th>Second column</th><th>Third column</th><th>Fourth column</th></tr></table></dialog>
 <section data-theme="dark"><input type="checkbox" checked id="dark-check" aria-label="Dark"><button type="button" id="dark-button">Dark</button></section>
 <aside><dialog id="dialog">Dialog</dialog><div popover id="pop">Popover</div></aside>

@@ -16,6 +16,22 @@
 			"jpkcss-brand.min.css": "sha384-jmjfZ5Z06V/VcHptM894cxJuHveod3jWYrvP1thZXTTGDmtN7J2etr8LEzrhvGW1",
 			"jpkcss.css": "sha384-eb+rJ2y5/Li+iPrYGN3ft9pdnlQKKJ5F/YHcZ/dHjWl+RlwptOmjSFCEn3LnM79i",
 			"jpkcss.min.css": "sha384-tZ9kYu2tjSO2r9Rl814+h8sGGws7A9ndpoa4vNj+f1JoDRDztD4/tAXNszlL2yLG"
+		},
+		"1.0.1": {
+			"fonts/OFL-InstrumentSans.txt": "sha384-NGCmvIDPkcJbvyS4xZj/20ozGh1i+crhpdWKRsFkHtQvKZL21XFFHplqNNKNuaFZ",
+			"fonts/OFL-JetBrainsMono.txt": "sha384-9dzadA/aWbPgCj0zMah6cPjYgynSdqrBw8D8KjET47pxul8nStep57PT9QFMHCBb",
+			"fonts/OFL-MartianMono.txt": "sha384-lCR6rEM+ohfSUm2gnVDM8aGur0I/6aYWsvuIebkwQn4iNp6w+K5JlHavWBw2YX/C",
+			"fonts/instrument-sans-latin-ext-italic.woff2": "sha384-Kz9JipPHJnOhi5KJdnsBTi9HC5E4q0ufmibGxIbD7dmBfPbmHTdlLkcbpQgnmikD",
+			"fonts/instrument-sans-latin-ext.woff2": "sha384-w+OvECeW1JFqNn5YViNNsxFXRb6ZCmHTNVXHabBAPwWqbwdFObIp20ohj4bIx6gX",
+			"fonts/instrument-sans-latin-italic.woff2": "sha384-tYE8INSoKG9taL1MkSTHkL1tE8QFMVwKsydNf98J63CHYUlhQWtvBGLTAYk94CjL",
+			"fonts/instrument-sans-latin.woff2": "sha384-6V/K37r3RtMv0xJITSSSWaDDBtPSyTPyD2efqGedMHigx0Oua//SsMt6HprzV6CE",
+			"fonts/jetbrains-mono-diagram.woff2": "sha384-rJqRpjAubjgee3jg6DakKy+jSXcdUca46ZESAA2YDzy07XBSWIo3QyE3qkoDHyCj",
+			"fonts/martian-mono-latin-ext.woff2": "sha384-nL2Dzf5SYXYYVgZ+03LclVl60LBll7Vj4ZHfSp6l/Zozw+3dCJl98fpNq9C3TlVu",
+			"fonts/martian-mono-latin.woff2": "sha384-se+OwwnHkC+z9MB/QD8rQVdhjaaByPJoTagYHHAZSGMhMLikCaVzW5Vfb46ABuix",
+			"jpkcss-brand.css": "sha384-z24WSp/lwYa5dOVjXmLPOcPkZv2n/O6zuMVX08OGXzmyeFbjleGyhUK51GoaIeRM",
+			"jpkcss-brand.min.css": "sha384-5i8FRS0q6D1jE4Ow3DNIFUaqbfEq7+MmeI0iwDr2N07+INwVi3LQ41MC0bVI+gOW",
+			"jpkcss.css": "sha384-zWljfeHKPmEctPv4wk7AHn5vVudFIPGTxWIZNzEFZ+kOXjOrAEwd2CDDpcX1EM5F",
+			"jpkcss.min.css": "sha384-R13xu7wg25EkBFvyr00KakDnp3yaaCGNzBYfkQzvi24mzIwRzCjgXwzm8z1pYu1n"
 		}
 	}
 }

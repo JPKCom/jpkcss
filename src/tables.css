@@ -62,6 +62,11 @@ tbody tr:nth-child(even) {
 	td code {
 		overflow-wrap: anywhere;
 	}
+
+	/* A name that has a cell to itself stays in one piece, unless the columns have set widths. */
+	table:not(:has(col:is([style], [width]))) td > code:only-child {
+		overflow-wrap: break-word;
+	}
 }
 
 /* A named, focusable region scrolls instead of the table in it. This is the accessible way to

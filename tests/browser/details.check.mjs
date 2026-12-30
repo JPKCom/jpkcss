@@ -56,7 +56,7 @@ export default {
 		assert.deepEqual(await marker("#disc li"), ["normal", "disc"]);
 		assert.deepEqual((await marker("#loose > li"))[1], '""');
 	},
-	async "long code breaks in a named region too"({ open, assert }) {
+	async "long code beside text breaks in a named region too"({ open, assert }) {
 		const page = await open("details.html");
 		assert.ok(await page.evaluate(() => { const r = document.getElementById("region"); return r.scrollWidth <= r.clientWidth; }));
 	},
@@ -122,5 +122,15 @@ export default {
 			return [pre.getBoundingClientRect().left, code.left];
 		});
 		assert.ok(number >= box, `${number} and ${box}`);
+	},
+	async "code alone in a table cell stays in one piece, text beside it stays readable"({ open, assert }) {
+		const page = await open("details.html");
+		for (const width of [1280, 640, 320]) {
+			await page.setViewportSize({ width, height: 800 });
+			assert.equal(await page.evaluate(() => document.querySelector("#constants code").getClientRects().length), 1, `${width} px`);
+			assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no overflow at ${width} px`);
+		}
+		await page.setViewportSize({ width: 1280, height: 800 });
+		assert.ok(await page.evaluate(() => { const t = document.getElementById("constants"); return t.scrollWidth <= t.clientWidth; }), "a wide page shows the whole table");
 	},
 };
