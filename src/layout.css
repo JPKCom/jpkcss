@@ -1,0 +1,150 @@
+/* JPKCSS — landmarks and page layout — © Jean Pierre Kolb — MIT License */
+
+/* The column comes from padding on the body. Loose text, a wrapper element and margin resets of the
+   host page all survive that, unlike a grid or auto margins. */
+body {
+	--_side: max(var(--jpk-gutter), (100% - var(--jpk-width)) / 2);
+
+	padding: var(--jpk-space-4) var(--_side);
+}
+
+body > :is(header, footer) {
+	--_bar: var(--jpk-surface);
+	--_edge: var(--jpk-line);
+
+	padding-block: var(--jpk-space-3);
+	background: var(--_bar);
+	color: var(--jpk-body);
+	/* Paints the bar across the window without making the page wider, scrollbar included. */
+	border-image: linear-gradient(var(--_edge) 1px, var(--_bar) 0) fill 0 / 0 / 0 100vw;
+}
+
+/* Always dark (color-scheme in tokens.css) */
+body > header {
+	--_bar: var(--jpk-terminal);
+	--_edge: var(--jpk-terminal);
+}
+
+/* At the edge of the page, also when a skip link or something invisible stands before or after it. */
+body > header:not(body > :not(script, style, link, template, noscript, a[href^="#"]:first-child) ~ header) {
+	margin-block: calc(var(--jpk-space-4) * -1) var(--jpk-space-4);
+}
+
+body > footer {
+	margin-block-start: var(--jpk-space-6);
+}
+
+body > footer:is(:last-child, :not(:has(~ :not(script, style, link, template, noscript, dialog, [popover], [hidden])))) {
+	margin-block-end: calc(var(--jpk-space-4) * -1);
+}
+
+:is(header, footer, main, nav, article, section, aside) > :first-child {
+	margin-block-start: 0;
+}
+
+/* The rule above takes the space of a leading heading away, here it comes back. */
+:is(section, article) + :is(section, article) {
+	margin-block-start: var(--jpk-space-5);
+}
+
+:is(body > header, body > footer, aside) > :last-child {
+	margin-block-end: 0;
+}
+
+body > header p {
+	color: var(--jpk-muted);
+}
+
+aside {
+	margin-block-end: var(--jpk-space-3);
+	padding: var(--jpk-space-3);
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-l);
+	background: var(--jpk-surface);
+}
+
+/* Navigation */
+nav :is(ul, ol) {
+	max-inline-size: none;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+nav li {
+	max-inline-size: 100%;
+	margin: 0;
+}
+
+nav li > :is(ul, ol) {
+	padding-inline-start: var(--jpk-space-3);
+}
+
+nav li::marker {
+	content: "";
+}
+
+nav a:not(.jpk-button) {
+	display: inline-block;
+	max-inline-size: 100%;
+	min-block-size: 1.5rem;
+	padding: var(--jpk-space-1) var(--jpk-space-2);
+	border-radius: var(--jpk-radius-m);
+	text-decoration: none;
+}
+
+nav a:not(.jpk-button):hover {
+	background: var(--jpk-hover);
+	text-decoration: underline;
+}
+
+nav a:not(.jpk-button)[aria-current]:not([aria-current="false"]) {
+	background: var(--jpk-accent);
+	color: var(--jpk-ink);
+	font-weight: 600;
+}
+
+:is(header, footer) nav > :is(ul, ol),
+:is(header, footer) > nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--jpk-space-1);
+}
+
+:is(header, footer) nav {
+	margin-inline: calc(var(--jpk-space-2) * -1);
+}
+
+body > header nav {
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+}
+
+footer li > a:only-child {
+	display: inline-block;
+	max-inline-size: 100%;
+	min-block-size: 1.5rem;
+}
+
+/* Skip link: a link to an anchor on this page, first in the body, right before a landmark. */
+body > a[href^="#"]:not([href="#"]):first-child:has(+ :is(header, nav, main), + div main) {
+	position: absolute;
+	inset-block-start: var(--jpk-space-2);
+	inset-inline-start: var(--_side, var(--jpk-gutter));
+	z-index: 1;
+	padding: var(--jpk-space-2) var(--jpk-space-3);
+	border: 1px solid var(--jpk-line-strong);
+	border-radius: var(--jpk-radius-m);
+	background: var(--jpk-surface);
+
+	&:not(:focus, :active) {
+		inline-size: 1px;
+		block-size: 1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}

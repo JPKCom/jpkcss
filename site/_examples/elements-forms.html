@@ -1,0 +1,31 @@
+<form>
+	<fieldset>
+		<legend>[[Your order||Deine Bestellung]]</legend>
+		<label>[[Name||Name]] <input type="text" autocomplete="name" placeholder="Ada Lovelace"></label>
+		<label>[[Size||Größe]] <select><option>[[Small||Klein]]</option><option>[[Large||Groß]]</option></select></label>
+		<label>[[Message||Nachricht]] <textarea rows="3"></textarea></label>
+		<label for="elements-mail">[[Mail||E-Mail]]</label>
+		<input type="email" autocomplete="email" id="elements-mail" value="ada@" aria-invalid="true" aria-describedby="elements-mail-error">
+		<p id="elements-mail-error">[[Please enter a complete address.||Bitte gib eine vollständige Adresse ein.]]</p>
+	</fieldset>
+	<fieldset>
+		<legend>[[Extras||Extras]]</legend>
+		<label><input type="checkbox" checked> [[Gift wrap||Geschenkpapier]]</label>
+		<label><input type="radio" name="elements-speed" checked> [[Standard delivery||Normaler Versand]]</label>
+		<label><input type="radio" name="elements-speed"> [[Express||Express]]</label>
+	</fieldset>
+	<label>[[Amount||Menge]] <input type="range"></label>
+	<label>[[Colour||Farbe]] <input type="color" value="#b42a7e"></label>
+	<label>[[Date||Datum]] <input type="date"></label>
+	<label>[[File||Datei]] <input type="file"></label>
+	<label>[[Locked||Gesperrt]] <input type="text" value="42" disabled></label>
+	<p><label>[[Progress||Fortschritt]] <progress max="100" value="60">60 %</progress></label></p>
+	<p><label>[[Storage||Speicher]] <meter max="100" value="80">80 %</meter></label></p>
+	<p><button type="submit">[[Send||Senden]]</button> <button type="button">[[Cancel||Abbrechen]]</button> <button type="button" disabled>[[Not yet||Noch nicht]]</button></p>
+</form>
+<search>
+	<form>
+		<label>[[Search term||Suchbegriff]] <input type="search"></label>
+		<button type="submit">[[Search||Suchen]]</button>
+	</form>
+</search>

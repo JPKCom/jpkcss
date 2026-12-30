@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>JPKCom Plugin Docs</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simpledotcss/2.3.7/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Plugin Documentation</h1>
+</header>
+<h1 id="jpkcom-harden-trim">JPKCom Harden &amp; Trim</h1>
+<p><strong>Plugin Name:</strong> JPKCom Harden &amp; Trim<br />
+<strong>Plugin URI:</strong>
+https://github.com/JPKCom/jpkcom-harden-trim<br />
+<strong>Description:</strong> Secure, private &amp; lean WordPress:
+hardening, privacy and performance tweaks with safe defaults.<br />
+<strong>Version:</strong> 1.4.2<br />
+<strong>Author:</strong> Jean Pierre Kolb <a href="mailto:jpk@jpkc.com"
+class="email">jpk@jpkc.com</a><br />
+<strong>Author URI:</strong> https://www.jpkc.com<br />
+<strong>Contributors:</strong> JPKCom<br />
+<strong>Tags:</strong> Security, Privacy, Performance, Hardening,
+Cleanup<br />
+<strong>Requires at least:</strong> 7.1<br />
+<strong>Tested up to:</strong> 7.2<br />
+<strong>Requires PHP:</strong> 8.3<br />
+<strong>Stable tag:</strong> 1.4.2<br />
+<strong>License:</strong> GPL-2.0-or-later<br />
+<strong>License URI:</strong>
+https://www.gnu.org/licenses/gpl-2.0.html<br />
+<strong>Text Domain:</strong> jpkcom-harden-trim<br />
+<strong>Domain Path:</strong> /languages<br />
+<strong>Update URI:</strong>
+https://github.com/JPKCom/jpkcom-harden-trim</p>
+<p>Secure, private &amp; lean WordPress: hardening, privacy and
+performance tweaks with safe defaults.</p>
+<h2 id="description">Description</h2>
+<p>A collection of small switches that make a WordPress site more
+secure, leak less information and load less unnecessary code. Every
+switch lives on one settings page under <strong>Settings → Harden &amp;
+Trim</strong> and can also be set with a PHP constant in
+<code>wp-config.php</code>. The constant always wins and locks the field
+on the settings page.</p>
+<h3 id="harmless-defaults">Harmless defaults</h3>
+<p>Activating the plugin and touching nothing must not visibly change
+your site: no layout change, no broken editor workflow, no broken
+integration. Everything that has a concrete way to break something ships
+<strong>off</strong>, with a warning next to the switch. The defaults
+only remove things nobody sees (generator tags, fingerprint headers, an
+emoji script, user enumeration paths) and add headers that match what
+browsers already do.</p>
+<p><strong>Two deliberate exceptions: XML-RPC and random content
+redirects.</strong> The XML-RPC switch is <strong>on</strong> by default
+and in every preset, so <code>xmlrpc.php</code> is refused on every site
+that runs this plugin unless you switch it off. Jetpack, the WordPress
+mobile apps and incoming pingbacks stop working while it is on; see the
+Security table and the changelog of 1.1.0. The switch for the random
+content redirects WordPress 7.2 added (<code>/random/</code>,
+<code>?random</code>) is on by default and in every preset as well;
+nothing in WordPress itself links to them.</p>
+<p>The five <strong>Authors</strong> switches (author archives, slugs,
+byline placeholders) ship off, no preset ever turns them on, and neither
+activation nor an update writes a slug, creates a user or changes any
+author page. They are not meant for sites that federate their content;
+see “Authors” below.</p>
+<p>The four <strong>Crawlers and scanners</strong> switches ship off and
+are in no preset either.</p>
+<p>Three presets on the settings page (Harmless, Recommended, Strict)
+apply a whole set of switches at once. A preset only assigns the keys it
+manages, never touches a locked key, and can never switch on the risky
+switches below.</p>
+<h3 id="performance">Performance</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emoji scripts</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_EMOJI</code></td>
+<td>Removes the emoji detection script and styles (front end, embeds,
+admin), the TinyMCE emoji plugin and the feed/e-mail conversion to
+<code>s.w.org</code> images. Emoji stay as Unicode. The feed/e-mail part
+is global.</td>
+</tr>
+<tr>
+<td>Self pingbacks</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_SELF_PINGBACKS</code></td>
+<td>Stops WordPress from pinging your own posts. Links count as your own
+when host and path start with your site address, except a path that
+belongs to another site of the same multisite network, so on a
+subdirectory network every site, the main site included, still pings its
+sibling sites.</td>
+</tr>
+<tr>
+<td>Asset versions</td>
+<td>off (<code>off</code>, <code>hash</code>, <code>remove</code>)</td>
+<td><code>JPKCOM_HARDEN_TRIM_ASSET_VERSION</code></td>
+<td>Front end only. <code>hash</code> replaces the <code>ver</code>
+query value with a short keyed hash, so versions stay hidden and cache
+busting keeps working. <code>remove</code> drops it (stale assets after
+updates).</td>
+</tr>
+<tr>
+<td>Post embeds</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_POST_EMBEDS</code></td>
+<td>Own posts cannot be embedded, other WordPress sites’ URLs are no
+longer turned into iframes, <code>wp-embed.js</code> is not loaded,
+<code>/embed/</code> answers 404. YouTube and other whitelisted
+providers keep working. The editor’s oEmbed REST route stays.</td>
+</tr>
+<tr>
+<td>Comment reply script</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_COMMENT_REPLY</code></td>
+<td>Dequeues <code>comment-reply</code>. Replies fall back to a page
+reload.</td>
+</tr>
+<tr>
+<td>Dashicons</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_DASHICONS</code></td>
+<td>Dequeues dashicons for logged-out visitors. Themes and plugins that
+use dashicons on the front end lose their icons.</td>
+</tr>
+<tr>
+<td>Block library CSS</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_BLOCK_LIBRARY_CSS</code></td>
+<td>Dequeues the core block styles. Not available with block themes.
+Block content in posts loses its styling.</td>
+</tr>
+<tr>
+<td>Global styles</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_GLOBAL_STYLES</code></td>
+<td>Dequeues the global styles inline CSS and the block supports CSS
+(<code>core-block-supports</code>, duotone). Not available with block
+themes. Colours, font sizes and spacing from the block editor no longer
+show, and block layouts (columns, rows, groups) lose their
+arrangement.</td>
+</tr>
+<tr>
+<td>Heartbeat</td>
+<td><code>enabled</code> (<code>enabled</code>, <code>optimized</code>,
+<code>disabled</code>)</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEARTBEAT</code></td>
+<td><code>optimized</code> sets the interval to 120 s, the documented
+safe maximum. <code>disabled</code> stops post locking, the
+session-expiry login modal, classic-editor autosave and nonce
+refresh.</td>
+</tr>
+<tr>
+<td>Post revisions</td>
+<td>WordPress default</td>
+<td><code>JPKCOM_HARDEN_TRIM_POST_REVISIONS</code></td>
+<td>Limits revisions per post (0 to 100). A positive limit prunes old
+revisions on the next save. Site Editor content types are exempt. Locked
+when <code>WP_POST_REVISIONS</code> is set in
+<code>wp-config.php</code>.</td>
+</tr>
+<tr>
+<td>Autosave interval</td>
+<td>WordPress default (60 s)</td>
+<td><code>JPKCOM_HARDEN_TRIM_AUTOSAVE_INTERVAL</code></td>
+<td>Longer autosave interval (2 to 60 minutes). Locked when
+<code>AUTOSAVE_INTERVAL</code> is set in
+<code>wp-config.php</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="clean-up-head">Clean up <code>&lt;head&gt;</code></h3>
+<p>All of these are global; the role exemption does not apply.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shortlink</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEAD_SHORTLINK</code></td>
+<td>Removes the shortlink tag and the <code>Link: ...shortlink</code>
+header.</td>
+</tr>
+<tr>
+<td>RSD link</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEAD_RSD</code></td>
+<td>Removes the Really Simple Discovery link.</td>
+</tr>
+<tr>
+<td>REST API links</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEAD_REST_LINKS</code></td>
+<td>Removes the REST discovery link and header. The REST API itself
+keeps working.</td>
+</tr>
+<tr>
+<td>Feed links</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEAD_FEED_LINKS</code></td>
+<td>Removes feed discovery links. Feed readers can no longer
+auto-discover your feeds.</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEAD_GENERATOR</code></td>
+<td>Removes the WordPress version from head, feeds and exports.</td>
+</tr>
+</tbody>
+</table>
+<p>The RSD and REST link removal is deliberately global: a version that
+only hid them from some requests would make Site Health’s HTTPS check
+report a mismatching response.</p>
+<p><strong>Why there is no switch for next/previous links or the Windows
+Live Writer manifest:</strong> WordPress 7.1 no longer prints either of
+them. A switch for them would pretend to do something.</p>
+<h3 id="privacy">Privacy</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block author enumeration</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_BLOCK_AUTHOR_ENUM</code></td>
+<td>Logged-out <code>?author=N</code> requests get a 404 instead of
+core’s redirect to <code>/author/&lt;nicename&gt;/</code>. Only with
+pretty permalinks. A request passes only when the ActivityPub plugin
+itself answers it with the actor document: ActivityPub classifies it as
+an ActivityPub request (its own content negotiation, not a header
+match), <code>author</code> is the only query argument (of the URL
+WordPress rebuilds from the <code>Host</code> header, as ActivityPub
+reads it), the user is an ActivityPub actor and the request is no feed,
+trackback, robots.txt, favicon or sitemap request (ActivityPub never
+answers those; <code>/feed/?author=N</code> would otherwise serve the
+author’s feed). So federation keeps resolving author actors, while every
+other probe, whatever its <code>Accept</code> header, gets the 404 from
+this plugin. One limit: ActivityPub reads <code>author=N</code> from the
+URL itself, so an ActivityStreams request with extra arguments
+(<code>?author=1&amp;x=1</code>) still gets the actor document from
+ActivityPub, the same document it publishes over its REST API, and never
+for a user who is not an actor. If ActivityPub still falls back to the
+theme page (an unsigned request under Authorized Fetch), that page
+becomes the 404 too. Without ActivityPub, or with a version whose
+functions are missing, nothing passes. The filter
+<code>jpkcom_harden_trim_author_enum_exempt</code> can override the
+decision per request. Rank Math’s headless REST route
+<code>rankmath/v1/getHead?url=</code> (when “Headless CMS Support” is
+switched on in Rank Math) builds a page’s head without the theme request
+this check runs in, so the same rule is applied inside it:
+<code>author=N</code> passed to the route answers as for a nonexistent
+author URL. There is no ActivityPub exemption and no filter call on that
+route, because ActivityPub never answers it.</td>
+</tr>
+<tr>
+<td>Hide REST users</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HIDE_REST_USERS</code></td>
+<td><code>/wp/v2/users</code> answers 401 for unauthenticated requests.
+Cookie and application-password authentication still work.</td>
+</tr>
+<tr>
+<td>oEmbed author</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_OEMBED_AUTHOR</code></td>
+<td>oEmbed responses name the site instead of the author.</td>
+</tr>
+<tr>
+<td>Sitemap users</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_SITEMAP_USERS</code></td>
+<td>Removes the users provider from core sitemaps.</td>
+</tr>
+<tr>
+<td>Browse Happy</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_BROWSE_HAPPY</code></td>
+<td>Stops the dashboard call that sends the admin’s browser and your
+site URL to api.wordpress.org. The PHP version check stays.</td>
+</tr>
+<tr>
+<td>Dashboard events and news</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_DASHBOARD_EVENTS</code></td>
+<td>Removes the widget that sends anonymised IP, locale and
+timezone.</td>
+</tr>
+<tr>
+<td>Local avatars</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_LOCAL_AVATARS</code></td>
+<td>Shows a local avatar instead of Gravatar, so no e-mail hash goes to
+a third party.</td>
+</tr>
+<tr>
+<td>Anonymise comment IPs</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_COMMENT_IP</code></td>
+<td>Stores commenter IPs truncated (IPv4 /24, IPv6 /48; an IPv4-mapped
+IPv6 address as its IPv4 /24, a proxy list as its first address) and no
+user agent. Irreversible for new comments. Spam plugins still see the
+real IP. The comment flood check also runs against the shortened
+address, so it works per network: guests sharing one may be slowed down
+together.</td>
+</tr>
+<tr>
+<td>Embed privacy</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_EMBED_PRIVACY</code></td>
+<td>YouTube embeds use <code>youtube-nocookie.com</code>, Vimeo gets
+<code>dnt=1</code>.</td>
+</tr>
+<tr>
+<td>Editor without remote content</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_EDITOR_REMOTE</code></td>
+<td>No block directory, no remote core patterns, no Openverse category,
+no Google Fonts collection.</td>
+</tr>
+<tr>
+<td>Core AI features</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_AI_FEATURES</code></td>
+<td>Disables the core AI client. Locked when <code>WP_AI_SUPPORT</code>
+is set in <code>wp-config.php</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This is not GDPR compliance.</strong> The privacy switches
+reduce the data your site sends to third parties and exposes about its
+users. They do not replace a privacy policy, a consent tool, a data
+processing agreement or legal advice. The embed switch in particular is
+no consent solution.</p>
+<h3 id="authors">Authors</h3>
+<p>Out of the box WordPress publishes every author’s
+<strong>login</strong> in the author URL
+(<code>/author/&lt;login&gt;/</code>), and display name and nickname
+often equal it too. A login is half of a credential. This section lets
+you decide who has a public author page, which URL slug it uses, and
+optionally whose name appears on content at all. Everything is
+<strong>off by default</strong>, global (the role exemption does not
+apply), never part of a preset, and untouched by activation or an
+update.</p>
+<p><strong>Not for sites that federate.</strong> Sites that publish
+their content to the Fediverse, for example with the ActivityPub plugin,
+are not the target group of this section, and it must not have side
+effects on them. While ActivityPub is active on the site (on multisite:
+on any site of the network) the whole section is paused: none of the
+five switches registers a hook, no slug is written, no placeholder can
+be created or edited. Only the login lock of existing placeholder
+accounts stays. See the FAQ entry “Is this for ActivityPub sites?”.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author archives</td>
+<td><code>core</code> (<code>core</code>, <code>restricted</code>)</td>
+<td><code>JPKCOM_HARDEN_TRIM_AUTHOR_ARCHIVES</code></td>
+<td><code>core</code> leaves WordPress alone. <code>restricted</code>
+makes an archive public only for users whose role is in the list below,
+or whose per-user override says <em>public</em>. Every other author
+archive answers 404, for anonymous and logged-in visitors alike; only
+the user themself and administrators (<code>manage_options</code> on
+this site) can still open it. The 404 covers
+<code>/author/&lt;slug&gt;/</code> (with paging, <code>/feed/</code> and
+<code>/embed/</code>), <code>?author_name=</code>,
+<code>?author=N</code>, <code>/random/author/&lt;slug&gt;/</code>, and
+any other request that is limited to a hidden author, under any
+permalink structure. The 404 page names nobody, also in the head an SEO
+plugin writes: Rank Math’s title, Open Graph, Twitter and JSON-LD are
+those of a nonexistent URL. Yoast SEO’s public REST route
+<code>yoast/v1/get_head?url=</code> answers a hidden author’s archive
+URL with its own 404, as for a URL that does not exist, and so does Rank
+Math’s headless route <code>rankmath/v1/getHead?url=</code> (when
+“Headless CMS Support” is switched on in Rank Math), for every spelling
+of the URL WordPress understands, also <code>?author=N</code> or
+<code>?author_name=</code> passed to the route itself. Yoast’s REST
+fields <code>yoast_head</code> and <code>yoast_head_json</code> of a
+hidden author in <code>/wp/v2/users</code> (and in an embedded post
+author) are <code>null</code>, as Yoast answers for a user it has no
+head for; the rest of the user data is WordPress’s. All of this uses the
+archive’s audience: the author themself and administrators still get the
+real answer. Yoast’s REST user fields also stay for logged-in users who
+can edit posts (editors, authors, contributors), the same audience the
+byline placeholders leave alone over REST: WordPress’s own user data in
+the same response already shows them the name and the archive URL.
+Hidden authors also leave the core users sitemap, the Rank Math and
+Yoast author sitemaps and <code>wp_list_authors()</code>, and the “posts
+by” link of the author template tag and of the Post Author, Post Author
+Name and Avatar blocks loses its anchor (the name stays). The URL
+returned by <code>get_author_posts_url()</code> is not changed, so a
+theme that prints it itself links to a 404. SEO plugins print it too:
+Yoast SEO’s schema of a post by a hidden author (the <code>Person</code>
+url, also in the post’s own REST <code>yoast_head</code> and
+<code>yoast_head_json</code>) keeps the author’s name and that URL,
+unless Yoast’s author archives are switched off. Global.</td>
+</tr>
+<tr>
+<td>Roles with a public archive</td>
+<td>none</td>
+<td><code>JPKCOM_HARDEN_TRIM_AUTHOR_ARCHIVE_ROLES</code></td>
+<td>Read only in <code>restricted</code> mode. <strong>An empty list
+acts</strong>: every archive without a <em>public</em> override answers
+404, and the settings page warns about it. On multisite a super admin
+counts as <code>administrator</code>.</td>
+</tr>
+<tr>
+<td>Author URL slugs</td>
+<td><code>core</code> (<code>core</code>, <code>protected</code>)</td>
+<td><code>JPKCOM_HARDEN_TRIM_AUTHOR_SLUGS</code></td>
+<td><code>protected</code> keeps the login out of author URLs and keeps
+it out when users are created, edited, imported or changed over REST,
+WP-CLI or by other plugins. See “Author URL slugs” below. <strong>This
+rewrites stored data and switching it off does not restore the old
+slugs.</strong> Old author URLs answer 404 afterwards. Global.</td>
+</tr>
+<tr>
+<td>Let users change their own slug</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_AUTHOR_SLUG_SELF_SERVICE</code></td>
+<td>Read only with protected slugs. Users may change their own slug on
+their profile within the same rules. Single site only; on multisite only
+super admins change slugs. Residual risk: see “Why was my author URL
+refused?” in the FAQ. Global.</td>
+</tr>
+<tr>
+<td>Byline placeholders</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_BYLINE_PLACEHOLDERS</code></td>
+<td>Placeholder accounts can be created and users can be shown on the
+public site as one of them. See “Byline placeholders” below.
+Global.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Per-user archive override.</strong> In
+<code>restricted</code> mode every user of this site who can edit posts
+gets an override in the user table below the Authors section: <em>by
+role</em>, <em>public</em> or <em>hidden</em>. It is stored per site and
+is not part of the export. Rules that are not a policy but part of the
+byline promise also apply in <code>core</code> mode while byline
+placeholders are on: a user who is shown as a placeholder has a hidden
+archive, and a placeholder has a public archive only when its author
+page is switched on.</p>
+<p><strong><code>%author%</code> in the permalink structure.</strong>
+With a structure such as <code>/%author%/%postname%/</code> the author
+is part of every post request, so the posts of an author with a hidden
+archive answer 404 as well, including the posts of users shown as a
+placeholder. Administrators and the author still see them; check while
+logged out. The settings page warns about it. Use a structure without
+<code>%author%</code> if those posts must stay reachable.</p>
+<h4 id="author-url-slugs">Author URL slugs</h4>
+<p>In <code>protected</code> mode every write path is checked, not only
+the form: the REST API (<code>/wp/v2/users</code>,
+<code>/wp/v2/users/&lt;id&gt;</code>, <code>/wp/v2/users/me</code>,
+answered with a 400 that names the rule), WP-CLI,
+<code>wp_update_user()</code> of other plugins and imports. A save that
+does not change the slug is never touched.</p>
+<p>A slug other than a random one must:</p>
+<ul>
+<li>be 3 to 50 characters of lower-case letters and digits with single
+hyphens between them, and not consist of digits only;</li>
+<li>not be another user’s slug (core would append <code>-2</code>);</li>
+<li>not equal any user’s login. The check compares the candidate with
+the logins case-insensitively and once more with every hyphen read as a
+dot, so <code>john-doe</code> is refused for the login
+<code>john.doe</code>. <strong>It does not cover</strong> a login that
+mixes separators (<code>john_doe.x</code>), an e-mail address used as
+login, or any other login that only becomes the slug after more than
+that normalisation;</li>
+<li>not contain the user’s own login (once it has 3 characters) as a
+whole word or run of words between hyphens (<code>anna-schmidt</code> is
+refused for the login <code>anna</code>, <code>joanna</code> is not).
+Other users’ logins are checked for equality only;</li>
+<li>not be the author base, <code>feed</code>, <code>page</code>,
+<code>embed</code>, <code>admin</code>, <code>random</code> or the
+site’s <code>random</code> base. The random base is translated per site
+language (<code>zufall</code> in German), so on a multisite network a
+slug that is free on one site can be the reserved word of another site;
+slugs are network-wide, the reserved list is not.</li>
+</ul>
+<p>A new user gets a random slug (a letter and 11 characters) at
+creation, unless the creator supplied a slug that passes the rules. This
+is the only automatic write, and it happens only after an administrator
+switched on <code>protected</code>.</p>
+<p>The profile screen gets an <strong>Author URL</strong> field (keep,
+new random URL, build from first and last name, custom) for users who
+may change it, and warns when the display name or nickname still equals
+the login. The settings page shows how many users have a slug that
+reveals the login and offers one confirmed bulk action that gives each
+of them a random one. The bulk action stops after about 20 seconds and
+says how many users are left; run it again to continue. On a site with
+many users <code>wp harden-trim slug protect-all</code> does it in one
+go. Both write through <code>wp_update_user()</code>. The profile field
+is saved when the profile form posts, before WordPress validates the
+rest of the form; if WordPress then reports a different profile error,
+the new slug stays saved.</p>
+<p>XML-RPC: while you allow XML-RPC, a profile edit over it
+(<code>wp.editProfile</code>) keeps the author URL of a user who may not
+change it, and saves the rest.</p>
+<p>REST user search: callers without <code>list_users</code> can search
+<code>user_login</code> by substring in core. With protected slugs that
+column is replaced by the user ID for them, so the search cannot be used
+to find logins. Switch on <strong>Hide REST users</strong> as well;
+without it the REST API still lists every author’s slug and display
+name, and the settings page warns about it.</p>
+<p><strong>Consequences:</strong> old author URLs answer 404 (no
+redirects, because a redirect would link the old slug, which is often
+the login, to the new one); <code>author-&lt;old-slug&gt;.php</code>
+templates and <code>is_author( 'old' )</code> stop matching; with
+<code>%author%</code> in the permalink structure post URLs change (they
+keep working, core rebuilds them from the new slug).</p>
+<p><strong>Multisite.</strong> Users and slugs are network-wide, so the
+<strong>main site’s</strong> values of the two slug switches (or a
+<code>wp-config.php</code> constant) decide for the whole network, and
+only while the plugin is network-active; otherwise protection is off,
+the status says <code>network</code> and the Authors section warns about
+it. On a sub-site both switches are shown disabled with the main site’s
+value (saving there keeps the site’s own stored value), and
+<code>wp harden-trim status</code> reports the reason
+<code>main_site</code>, which means “decided by the main site”. There
+<code>wp harden-trim set</code> refuses both keys (use
+<code>--url</code> of the main site), <code>reset</code> leaves them as
+they are, and <code>get</code> and <code>import</code> say that the main
+site decides (for a key a constant sets, <code>get</code> prints the
+constant’s value without that note: the constant decides). Under the
+kill switch a sub-site still cannot change them: they stay disabled and
+show the WordPress default (<code>core</code>, self-service off),
+because nothing acts then. Changing a slug needs a super admin there;
+self-service is not offered. A request on a site whose Authors switches
+are all off costs nothing extra (a site’s own stored slug values do not
+count, because the main site’s decide): the main site’s values are read
+only when a user is saved or searched, and the network-wide ActivityPub
+check runs at most once an hour, in one request at a time (activating or
+deactivating ActivityPub updates it at once).</p>
+<h4 id="byline-placeholders">Byline placeholders</h4>
+<p>A placeholder is a user account that exists only to appear as a
+byline: it has a name, a slug, a bio and optionally a public author
+page, a random login (<code>jht-byline-…</code>), no e-mail address, no
+role and a password that can never match. <strong>Display only</strong>:
+<code>post_author</code> is never rewritten, and the editor, wp-admin,
+permissions, e-mails and revisions keep seeing the real author. On the
+public site, a user you map to a placeholder in the user table appears
+as that placeholder: in the loop and feeds, the author template tags and
+blocks, author links and feed links, avatars, oEmbed,
+<code>wp_list_authors()</code>, comment classes, the REST API (post
+<code>author</code> and its link, comment <code>author</code>, link,
+<code>author_url</code> and avatars, the users list and
+<code>?author=</code> queries), the WordPress 7.2 abilities
+<code>core/users-query</code> and <code>core/content-query</code> (see
+below) and in the output of Rank Math, Yoast SEO and The SEO Framework
+(JSON-LD, <code>&lt;meta name="author"&gt;</code>, Open Graph and
+Twitter author tags, Slack data, replacement variables). The mapping is
+one placeholder per real user. A placeholder with an author page lists
+the posts of everyone mapped to it, is listed in
+<code>wp_list_authors()</code> and, while “Sitemap users” is switched
+off, gets its own <code>jhtbylines</code> sitemap in the core sitemap
+index.</p>
+<p>Where the rewrite applies: front-end requests for every visitor,
+including logged-in ones and an internal <code>rest_do_request()</code>
+during a page render; REST and <code>admin-ajax.php</code> requests
+unless the current user can <code>edit_posts</code>, so editors see the
+real authors in the block editor (the <code>edit</code> context is never
+rewritten); never wp-admin screens, WP-CLI or cron. The filter
+<code>jpkcom_harden_trim_byline_applies</code> has the final say.</p>
+<p>The same rule holds for the two abilities, which WordPress 7.2 offers
+to every logged-in user and to MCP clients: without
+<code>edit_posts</code>, <code>core/users-query</code> does not find a
+mapped user (not by ID or slug either, and the totals do not count
+them), and <code>core/content-query</code> names the placeholder as
+author. Filtering posts by the real author finds nothing, filtering by
+the placeholder finds the posts of everyone mapped to it. Like the REST
+users list, <code>core/users-query</code> does not list a placeholder,
+because no post is stored under it.</p>
+<p><strong>Placeholder accounts can never log in, by any path, at any
+time.</strong> The login lock is registered when the plugin file loads,
+decides by a marker on the account alone, and stays active while every
+Authors switch is off, while the section is paused and under the kill
+switch. It refuses password and e-mail login (with the answer WordPress
+gives for an unknown name), cookies and application passwords (creating
+one is refused too, also through WP-CLI; deleting one the account
+already holds still works), password reset,
+<code>wp_set_current_user()</code>, switching to the account (User
+Switching, super admins), editing or promoting it, setting a password or
+e-mail address on it, posts assigned to it (the stored author stays) and
+reassigning posts to it when deleting a user. After deactivation or on a
+network site where the plugin is not active the account still cannot log
+in by itself, but a super admin could set a password through core
+screens there.</p>
+<p>Who may manage placeholders: <code>manage_options</code> on a single
+site; on multisite only super admins, because the accounts are
+network-wide. Site administrators only map users and switch the per-site
+author page of a placeholder on or off. Creating or editing a
+placeholder, or switching its author page, on the settings page and in
+WP-CLI, needs “Byline placeholders” switched on and is refused under the
+kill switch; deleting one also works with the switch off and under the
+kill switch. A placeholder in use cannot be deleted. Saving the per-user
+table (archive override and mapping) is refused under the kill switch
+too, as <code>wp harden-trim archive set</code> and
+<code>byline set</code> are.</p>
+<p><strong>Limits, stated plainly.</strong> The rewrite changes what the
+site prints, not what the database holds, so some leaks remain:</p>
+<ul>
+<li>Code that reads <code>$post-&gt;post_author</code> and calls
+<code>get_userdata()</code> itself, and theme templates that print
+<code>get_author_posts_url()</code> of the real author, are not reached.
+<code>%author%</code> in the permalink structure puts the real slug into
+post URLs, and those posts answer 404 (see “<code>%author%</code> in the
+permalink structure” above); the settings page warns about both.</li>
+<li><strong>On the front end
+<code>get_the_author_meta( 'user_email' )</code> and
+<code>…( 'login' )</code> without an ID return the placeholder’s
+values</strong> (an empty string and its internal login) after the loop
+has set up a mapped post. “Contact the author” features of themes and
+plugins therefore do not work for mapped authors.</li>
+<li>The stored comment author name of a mapped user stays as it was
+written, also in the REST <code>author_name</code> of comments.
+Everything else of the comment (author ID, the author’s website link on
+the front end and in REST, avatars and the link of the avatar block, CSS
+classes) is rewritten. So where a comment list, the Latest Comments
+block or the REST comments show that stored name next to the
+placeholder’s link and avatar, the mapping is visible for every mapped
+user who comments. Accepted: the name is what the commenter wrote.</li>
+<li>Rank Math caches the sitemap XML as a file without an expiry date
+(or for 100 days in the database), and hiding an author here does not
+clear it, so a newly hidden author stays in the sitemap until something
+does: saving Rank Math’s sitemap settings, or updating the user’s
+profile in wp-admin. Saving a post in the block editor is not enough,
+because Rank Math listens for saves only in wp-admin and cron requests,
+not over REST.</li>
+<li>Yoast SEO caches the sitemap XML only where the filter
+<code>wpseo_enable_xml_sitemap_transient_caching</code> switches that
+on, then for up to a day. Its schema aggregator cache and the
+dynamic-permalinks option are documented leaks of the same kind.</li>
+<li>The Yoast “site represents a person” identity is a public identity
+you chose and is never rewritten: a mapped user who is also that person
+stays visible as publisher and keeps the real
+<code>article:author</code> and <code>twitter:creator</code> on their
+own posts.</li>
+<li>For a mapped post the Open Graph and Twitter author tags are
+blanked. That also removes the site-wide default author handle (Rank
+Math Facebook author URLs and Twitter author names, The SEO Framework’s
+Facebook author) for those posts.</li>
+<li>A theme that enriches Rank Math’s <code>ProfilePage</code> node
+itself, by matching <code>get_author_posts_url()</code>, can add real
+profile data back to the placeholder’s node.</li>
+</ul>
+<h3 id="security">Security</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutral login errors</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_LOGIN_ERRORS</code></td>
+<td>One neutral message for unknown user, unknown e-mail and wrong
+password. Messages from other plugins (2FA, captcha, lockouts)
+stay.</td>
+</tr>
+<tr>
+<td>Fingerprint headers</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_FINGERPRINT_HEADERS</code></td>
+<td>Removes <code>X-Powered-By</code> and
+<code>X-Redirect-By</code>.</td>
+</tr>
+<tr>
+<td><code>X-Content-Type-Options</code></td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEADER_NOSNIFF</code></td>
+<td>Sends <code>nosniff</code>.</td>
+</tr>
+<tr>
+<td><code>Referrer-Policy</code></td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEADER_REFERRER</code></td>
+<td>Sends <code>strict-origin-when-cross-origin</code>, the browser
+default.</td>
+</tr>
+<tr>
+<td><code>X-Frame-Options</code></td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEADER_FRAME</code></td>
+<td>Sends <code>SAMEORIGIN</code>, never on embed responses.</td>
+</tr>
+<tr>
+<td><code>Permissions-Policy</code></td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEADER_PERMISSIONS</code></td>
+<td>Sends <code>camera=(), microphone=(), geolocation=()</code>.</td>
+</tr>
+<tr>
+<td><code>Strict-Transport-Security</code></td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_HEADER_HSTS</code></td>
+<td>Sends <code>max-age=31536000</code> over HTTPS only, no subdomains,
+no preload. Browsers remember it; only switch it on when HTTPS works
+everywhere.</td>
+</tr>
+<tr>
+<td>REST JSONP</td>
+<td>on</td>
+<td><code>JPKCOM_HARDEN_TRIM_REST_JSONP</code></td>
+<td>Turns off JSONP for the REST API.</td>
+</tr>
+<tr>
+<td>Disable random content redirects</td>
+<td><strong>on</strong></td>
+<td><code>JPKCOM_HARDEN_TRIM_RANDOM_CONTENT</code></td>
+<td>WordPress 7.2 redirects <code>/random/</code> to a random published
+post (the path follows the site language: <code>/zufall/</code> in
+German), also in front of author, category, tag and post type archives
+(<code>/random/category/news/</code>), and the same for the
+<code>?random</code> parameter on any home or archive URL. Every such
+request is sent uncacheable, so page caches and CDNs never absorb it,
+and when the archive is small compared with the whole site WordPress
+reads all its posts in random order; the pool it caches for that needs a
+persistent object cache. This switch turns the feature off through
+WordPress’s own <code>wp_enable_random_content_redirect</code> filter:
+the paths answer like any unknown URL, the parameter is ignored. The
+rewrite rules are regenerated once whenever the switch changes, also
+through a constant, a preset, the kill switch or deactivation. No effect
+before WordPress 7.2. Global.</td>
+</tr>
+<tr>
+<td>File editor</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_FILE_EDIT</code></td>
+<td>Turns off the theme and plugin file editors. Locked when
+<code>DISALLOW_FILE_EDIT</code> is set in
+<code>wp-config.php</code>.</td>
+</tr>
+<tr>
+<td>Application passwords</td>
+<td><code>unchanged</code> (<code>unchanged</code>,
+<code>disabled</code>, <code>roles</code>)</td>
+<td><code>JPKCOM_HARDEN_TRIM_APP_PASSWORDS</code></td>
+<td><code>disabled</code> turns them off; <code>roles</code> limits them
+to the roles below. MCP and Abilities clients, the mobile app and other
+integrations stop working without them.</td>
+</tr>
+<tr>
+<td>Application password roles</td>
+<td>none</td>
+<td><code>JPKCOM_HARDEN_TRIM_APP_PASSWORD_ROLES</code></td>
+<td>Roles that may use application passwords when the setting above is
+<code>roles</code>. With no role selected nobody can use them,
+administrators included; the settings page warns about it. On multisite
+a super admin counts as <code>administrator</code> on every site.</td>
+</tr>
+<tr>
+<td>Disable XML-RPC</td>
+<td><strong>on</strong></td>
+<td><code>JPKCOM_HARDEN_TRIM_XMLRPC</code></td>
+<td>Refuses <code>xmlrpc.php</code> with a 403 and an XML-RPC fault,
+empties the method list, and stops advertising the endpoint
+(<code>X-Pingback</code> header,
+<code>&lt;link rel="pingback"&gt;</code>). <strong>Jetpack, the
+WordPress mobile apps and pingbacks stop working</strong>, and
+trackbacks are refused too. Turn it off, or set the constant to
+<code>false</code>, when you need any of them. Global; the role
+exemption does not apply.</td>
+</tr>
+<tr>
+<td>Disable comments</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_COMMENTS</code></td>
+<td>Closes comments, pings and trackbacks on every post type and hides
+existing comments (nothing is deleted; switching it off brings them
+back). Removes the Comments screen, admin menu entry and admin-bar node
+and the comment counts on the dashboard. Every post reports zero
+comments, so <code>/feed/</code> and the Atom feed carry no comment
+links or counts and themes print no “N comments”. The comment feeds
+answer 404 (<code>/feed/</code> stays); their query-string spellings
+(<code>?feed=comments-rss2</code>, <code>?p=123&amp;feed=rss2</code>)
+get that 404 directly instead of WordPress’ redirect to a pretty URL
+that would 404 as well, deliberately. The REST comment routes answer
+every request with the <code>rest_no_route</code> 404 a missing route
+gives (<code>OPTIONS</code> too, which a missing route answers with an
+empty 200), and REST post responses report <code>comment_status</code>
+and <code>ping_status</code> as <code>closed</code>. <strong>Block
+editor Notes keep working</strong>: they are comments of type
+<code>note</code> on the same REST routes, so the routes stay registered
+and a request for notes (the collection with <code>type=note</code>, or
+an existing note by its ID) reaches WordPress, whose own permission
+checks decide. From WordPress 7.2 on the same holds for reactions to
+notes (<code>type=reaction</code>, or an existing reaction by its ID).
+<strong>Internal records other plugins store as comments stay
+readable</strong>, above all WooCommerce order notes: on the order
+screen, in WooCommerce’s REST API, in My account and in order tracking.
+Product reviews are public comments and are hidden. The filter
+<code>jpkcom_harden_trim_comments_public_types</code> adds further
+public comment types. <strong>Posts created or saved with Quick Edit
+while the switch is on stay closed</strong> for comments after you
+switch it off, so old posts do not start to collect comments and spam
+unnoticed; reopen them with Bulk actions → Edit → Comments: Allow. A
+note’s route whose <code>id</code> parameter names a different comment
+(<code>/wp/v2/comments/&lt;note ID&gt;?id=&lt;comment ID&gt;</code>, or
+that <code>id</code> in the request body, which WordPress would load
+instead) gets the 404. Because the routes stay registered, the REST
+index at <code>/wp-json/</code> lists them. Global. Never part of a
+preset.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Page caches and headers:</strong> headers are sent by PHP on
+front-end HTML responses and skipped when PHP already set a header of
+that name (WordPress or another plugin). Headers added by the web server
+(nginx <code>add_header</code>, Apache <code>mod_headers</code>), a
+proxy or a CDN are invisible to PHP, so the same header would be sent
+twice. Set each header in one place: either switch it on here, or set it
+in the server configuration and switch it off here. Two
+<code>Strict-Transport-Security</code> headers are the worst case,
+because browsers only use the first one and hstspreload.org rejects such
+responses. A page served straight from a page cache may not carry PHP
+headers at all; the server configuration is the more reliable place for
+them.</p>
+<h3 id="crawlers-and-scanners">Crawlers and scanners</h3>
+<p>Off by default, in no preset, global.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask AI training crawlers to stay away</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_BLOCK_AI_TRAINING</code></td>
+<td>Puts a group of rules in front of the <code>robots.txt</code>
+WordPress generates: <code>Disallow: /</code> for crawlers that collect
+training data. No effect on Google, Bing or Apple search results.</td>
+</tr>
+<tr>
+<td>Ask AI search and assistants to stay away</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_BLOCK_AI_SEARCH</code></td>
+<td>The same for the crawlers behind AI search and assistants.
+<strong>Your site can disappear from the answers of ChatGPT, Claude,
+Perplexity and similar services, with the links to it.</strong></td>
+</tr>
+<tr>
+<td>Also refuse these AI crawlers</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_REFUSE_AI_AGENTS</code></td>
+<td>Additionally answers 403 to the crawlers of the groups switched on
+above when they name themselves in the User-Agent. Does nothing without
+a group.</td>
+</tr>
+<tr>
+<td>Short 404 for scanner requests</td>
+<td>off</td>
+<td><code>JPKCOM_HARDEN_TRIM_SCANNER_404</code></td>
+<td>Answers requests for paths such as <code>/.env</code>,
+<code>/.git/config</code>, <code>/wp-config.php.bak</code> or
+<code>/backup.sql</code> with one line of text instead of a complete 404
+page.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Who is covered.</strong> Training:
+<code>__usage_ai-training</code> (a shared signal, still a draft),
+<code>GPTBot</code>, <code>ClaudeBot</code>,
+<code>Google-Extended</code>, <code>Applebot-Extended</code>,
+<code>meta-externalagent</code>, <code>Amazonbot</code>,
+<code>CCBot</code>, <code>Bytespider</code>,
+<code>MistralAI-Training</code>, <code>AI2Bot</code>,
+<code>KimiBot</code>. Search and assistants: <code>OAI-SearchBot</code>,
+<code>ChatGPT-User</code>, <code>Claude-SearchBot</code>,
+<code>Claude-User</code>, <code>PerplexityBot</code>,
+<code>Perplexity-User</code>, <code>meta-webindexer</code>,
+<code>meta-externalfetcher</code>, <code>Amzn-SearchBot</code>,
+<code>Amzn-User</code>, <code>MistralAI-Index</code>,
+<code>MistralAI-User</code>, <code>DuckAssistBot</code>,
+<code>YouBot</code>, <code>Kimi-SearchBot</code>,
+<code>Kimi-User</code>, <code>ExaSearchBot</code>,
+<code>ExaSearchBot-Images</code>, <code>ExaUser</code>,
+<code>ShapBot</code>, <code>Shap-User</code>,
+<code>Google-GeminiNotebook</code>. Search engines (Googlebot, bingbot,
+Applebot) and link previews (<code>facebookexternalhit</code>) are never
+covered, nor are browsers an AI operates for a visitor (ChatGPT agent,
+Claude-Agent, Google-Agent).</p>
+<p><strong>What robots.txt can and cannot do</strong></p>
+<ul>
+<li>It is a request. Changes usually take about a day, with some
+operators several days or longer. Some assistants that fetch a page
+because a user asked for it do not follow it, and
+<code>Google-GeminiNotebook</code> ignores it: only the 403 acts there.
+For <code>AI2Bot</code> and <code>Shap-User</code> the operators do not
+document that they follow it, so rely on the 403 there too.</li>
+<li><code>Google-Extended</code> also takes your content out of the
+answers of Google’s AI products outside Search, such as the Gemini app.
+Meta and Amazon use their crawlers for other product features too, so
+your content may appear less there. AI Overviews and AI Mode in Google
+Search are controlled in Google Search Console, not here, and the use in
+Microsoft Copilot only page by page (see Bing): both use the crawlers of
+the search engines, which are never covered.</li>
+<li><strong>Bing:</strong> from 1 February 2027 Microsoft reads the
+signal <code>__usage_ai-training</code>. It says that it will then
+ignore <code>noarchive</code> and <code>nocache</code> on a site where
+it detects the new AI preferences; its wording suggests that this signal
+in <code>robots.txt</code> is enough, but does not say so outright.
+After 1 March 2027 it ignores them on every site, with or without this
+switch. Pages may then be used in its AI answers again unless each page
+carries <code>ai-grounding:disallow</code> for Bingbot as a meta tag or
+<code>X-Robots-Tag</code> header. This plugin does not set that.</li>
+<li>Crawlers read only the file at the top of the host. The rules have
+no effect when the address of the site has a path
+(<code>example.com/blog</code>), when a physical <code>robots.txt</code>
+exists, or with plain permalinks. The settings page,
+<code>wp harden-trim status</code> and the ability name the reason, and
+the settings page shows the rules so you can copy them into a physical
+file. Yoast SEO can create such a file (Tools → File editor). It then
+contains the rules active at that moment, and the switches change
+nothing any more, neither on nor off, until you edit or delete the
+file.</li>
+<li>“Acts” means that WordPress adds the rules, not that the server
+delivers them. Open <code>/robots.txt</code> once and check that they
+are there: some nginx configurations answer this address themselves with
+a 404, with permalinks that contain <code>index.php</code> the request
+may not reach WordPress, and in rare setups the plugin cannot see a
+physical file.</li>
+<li>On a network with subdirectories the main site’s rules apply to
+every site under the same host name, and the switches of such a sub-site
+only choose the agents for its own 403. A site with its own domain or
+subdomain gets its own generated <code>robots.txt</code>. A physical
+<code>robots.txt</code> in the shared web root is sent for all of them,
+and the rules then act on none.</li>
+<li>An <code>Allow:</code> for the same crawler elsewhere in the file
+wins over the rules: <code>Allow: /</code> reopens the whole site,
+<code>Allow: /blog/</code> that part of it.</li>
+<li>The SEO Framework, All in One SEO and Yoast SEO Premium have
+training opt-outs of their own; using both is harmless.</li>
+</ul>
+<p><strong>What the 403 covers and what it leaves alone.</strong> It
+covers only what WordPress answers through <code>index.php</code>:
+pages, feeds, sitemaps and the REST API. It does not cover
+<code>wp-login.php</code>, <code>wp-admin</code>,
+<code>admin-ajax.php</code>, <code>xmlrpc.php</code> or files the web
+server sends itself, such as images and PDFs. <code>robots.txt</code>
+and <code>/.well-known/</code> always stay readable, because a crawler
+that gets a 403 for <code>robots.txt</code> may treat the site as free
+to read. Search and assistant agents may use the REST API, so an MCP
+connection that runs over it keeps working; they can therefore still
+read your public posts there. Training crawlers may not use it. A
+User-Agent can be faked, and a page cache or CDN can answer before
+WordPress, so strict blocking belongs on the web server or CDN. The 403
+asks page caches not to store it.</p>
+<p><strong>What the short 404 does.</strong> It saves server load and
+<strong>protects no files</strong>: an existing <code>/.env</code> is
+sent by the web server without asking WordPress, and many servers answer
+some of these paths themselves. Names that cannot be content
+(<code>.env</code> and its copies, <code>.git</code>, <code>.svn</code>,
+<code>.hg</code>, <code>.bzr</code>, <code>.aws</code>,
+<code>.ssh</code>, <code>.vscode</code>, <code>.idea</code>,
+<code>.htaccess</code>, <code>.htpasswd</code>, <code>.DS_Store</code>,
+<code>.npmrc</code>, Git’s own files, copies of
+<code>wp-config.php</code>, PHPUnit’s <code>eval-stdin.php</code>) are
+answered before WordPress looks for a page. <code>.sql</code> files,
+also compressed, are answered only after WordPress found nothing, so a
+redirect you set up for one still works. Addresses that can be pages
+(<code>/backup/</code>, <code>/phpmyadmin/</code>) and plain archives
+(<code>/backup.zip</code>) are left alone, and so are searches, REST
+routes and <code>/.well-known/</code>. The requests no longer appear in
+Rank Math’s 404 monitor, and those answered early do not count for the
+404 limits of Wordfence and Defender. With plain permalinks
+<code>.sql</code> files are not covered, and the other names only where
+the web server passes unknown paths to WordPress: many nginx setups do,
+Apache does not.</p>
+<h3 id="role-exemption">Role exemption</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Constant</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exempt roles</td>
+<td>none (off)</td>
+<td><code>JPKCOM_HARDEN_TRIM_EXEMPT_ROLES</code></td>
+<td>Logged-in users with one of these roles get the untouched site for
+emoji, asset versions, comment reply script, block library CSS, global
+styles and heartbeat.</td>
+</tr>
+</tbody>
+</table>
+<p>On multisite a super admin counts as <code>administrator</code> on
+every site, also where they hold no role there. The exemption covers
+only those six switches. Everything else is global by nature (cron,
+anonymous requests, headers, constants, <code>&lt;head&gt;</code>
+output), and the settings page marks each switch accordingly. The filter
+<code>jpkcom_harden_trim_is_exempt</code> can change the decision per
+user.</p>
+<h3 id="presets">Presets</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harmless</td>
+<td>The defaults above (including XML-RPC and random content redirects
+refused).</td>
+</tr>
+<tr>
+<td>Recommended</td>
+<td>Harmless plus optimized heartbeat, <code>X-Frame-Options</code>, no
+dashboard events widget, embed privacy, file editor off, 20
+revisions.</td>
+</tr>
+<tr>
+<td>Strict</td>
+<td>Recommended plus hashed asset versions, no post embeds, no comment
+reply script, no dashicons, local avatars, anonymised comment IPs, no
+remote editor content, no core AI, <code>Permissions-Policy</code>, 5
+revisions, 2 minute autosave.</td>
+</tr>
+</tbody>
+</table>
+<p>XML-RPC and the random content redirects are refused in every preset
+(Harmless, Recommended and Strict all list both switches as on), so
+applying a preset never reopens them. The flip side: applying a preset
+switches them <strong>on</strong> again, also on a site where you had
+turned one off (for example XML-RPC for Jetpack). A
+<code>wp-config.php</code> constant keeps a switch off regardless.</p>
+<p>Never touched by any preset: disabling comments, block library CSS,
+global styles, HSTS, feed link removal, application password settings,
+the role lists, the five Authors switches and the four crawler switches.
+Every other switch gets the preset’s value or its default, so a preset
+never switches heartbeat off or removes asset versions, but it does
+reset a disabled heartbeat or removed asset versions. Applying a preset
+asks for confirmation and lists the keys that changed.</p>
+<h3 id="import-and-export">Import and export</h3>
+<p><strong>Export</strong> downloads the stored settings as a JSON file.
+It contains no site URL and no user data. <strong>Import</strong>
+accepts a file (up to 64 KB;
+<code>JPKCOM_HARDEN_TRIM_IMPORT_MAX_BYTES</code> in
+<code>wp-config.php</code> changes the limit) or pasted JSON, accepts
+known keys only, runs every value through the same sanitiser as the
+settings form and reports how many keys were applied and which were
+rejected. A key locked by a constant is stored, but the constant still
+wins.</p>
+<h3 id="kill-switch">Kill switch</h3>
+<p><code>define( 'JPKCOM_HARDEN_TRIM_DISABLE_ALL', true );</code>
+registers no feature hooks at all; only the login lock of placeholder
+accounts stays active. The settings page stays reachable and shows a
+notice. The value is read like every boolean constant:
+<code>'false'</code>, <code>'off'</code> or <code>0</code> keep the
+features on, and a value that is no boolean is ignored and named on the
+settings page.</p>
+<h3 id="wp-cli">WP-CLI</h3>
+<p><code>wp harden-trim</code> reads and changes the settings through
+the same validation as the settings page. A value it cannot store as
+given (invalid, locked by a constant, a role that does not exist on the
+site, a switch the settings page does not offer with the active block
+theme, and on a multisite sub-site the two author URL slug switches,
+which the main site decides) is an error, and nothing is written. On
+multisite, pick the site with <code>--url</code>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wp harden-trim status</code></td>
+<td>Every setting: effective value, where it comes from (default,
+stored, constant, filter, core constant), the constant that locks it,
+and whether it acts. A switch can be on and still do nothing; the
+<code>reason</code> column says why. <code>--format=json</code> and
+<code>--fields=…</code> as usual</td>
+</tr>
+<tr>
+<td><code>wp harden-trim get &lt;key&gt;</code></td>
+<td>The effective value of one setting</td>
+</tr>
+<tr>
+<td><code>wp harden-trim set &lt;key&gt; &lt;value&gt;</code></td>
+<td>Change one setting. Switches take
+<code>true</code>/<code>false</code>, choices one of the listed words,
+revisions and autosave a listed number or <code>default</code>, role
+lists comma-separated slugs</td>
+</tr>
+<tr>
+<td><code>wp harden-trim reset &lt;key&gt;…</code> /
+<code>--all</code></td>
+<td>Back to the default; <code>--all</code> asks first unless
+<code>--yes</code></td>
+</tr>
+<tr>
+<td><code>wp harden-trim presets</code> /
+<code>preset &lt;name&gt;</code></td>
+<td>What each preset would change here, and applying one</td>
+</tr>
+<tr>
+<td><code>wp harden-trim export</code> /
+<code>import &lt;file&gt;</code></td>
+<td>The same JSON document as the settings page; <code>import -</code>
+reads standard input</td>
+</tr>
+</tbody>
+</table>
+<p><code>set</code>, <code>reset</code>, <code>preset</code> and
+<code>import</code> accept <code>--dry-run</code>.</p>
+<p>The Authors data has four command groups of its own. They call the
+settings page’s and the profile field’s own functions, resolve a
+<code>&lt;user&gt;</code> the way WP-CLI’s user commands do (a number is
+an ID only, otherwise e-mail or login), and print English only.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wp harden-trim placeholder list</code> /
+<code>create --display-name=&lt;n&gt; [--slug] [--bio] [--author-page]</code>
+/ <code>update &lt;id&gt; …</code> /
+<code>delete &lt;id&gt; [--yes]</code></td>
+<td>List placeholders (ID, name, slug, author page of this site, mapped
+users), create, edit or delete one. A random slug is drawn when none is
+given; <code>delete</code> is refused while any site still maps a user
+to it</td>
+</tr>
+<tr>
+<td><code>wp harden-trim byline get &lt;user&gt;</code> /
+<code>set &lt;user&gt; &lt;placeholder-id\|self&gt;</code></td>
+<td>The per-site mapping of a user. <code>set</code> needs
+<code>byline_placeholders</code> on; on multisite the placeholder joins
+the site (empty role)</td>
+</tr>
+<tr>
+<td><code>wp harden-trim archive get &lt;user&gt;</code> /
+<code>set &lt;user&gt; &lt;role\|public\|hidden&gt;</code></td>
+<td>The per-site archive override and whether the archive is public now.
+<code>set</code> needs <code>author_archives</code> set to
+<code>restricted</code></td>
+</tr>
+<tr>
+<td><code>wp harden-trim slug get &lt;user&gt;</code> /
+<code>set &lt;user&gt; (&lt;slug&gt;\|--random\|--from-name)</code> /
+<code>audit</code> / <code>protect-all [--yes]</code></td>
+<td>A user’s slug and whether it reveals the login; change it under the
+slug rules; list or fix every user whose slug reveals the login. These
+need <code>author_slugs</code> set to <code>protected</code></td>
+</tr>
+</tbody>
+</table>
+<p>A command that writes refuses and writes nothing while ActivityPub is
+found, while the kill switch is on, and while the switch that governs it
+is off; the message names the switch. Reads (<code>list</code>,
+<code>get</code>, <code>audit</code>) always work, and
+<code>placeholder delete</code> is a clean-up that follows the
+ActivityPub pause only. Slugs are network-wide, so on multisite
+<code>slug set</code> runs only on the main site (<code>--url</code>),
+the slug commands need the plugin to be network-active, and
+<code>placeholder delete</code> is refused while any site maps users to
+the placeholder. <code>slug protect-all</code> is a network-wide
+operation and runs from any site. The CLI has no current user, so
+capability checks do not apply. Where the settings page and the profile
+field give a user without <code>list_users</code> one generic message
+for a refused slug, the CLI names the exact rule.</p>
+<h3 id="abilities-api-mcp-and-ai-clients">Abilities API (MCP and AI
+clients)</h3>
+<p>One read-only ability, <code>jpkcom-harden-trim/get-status</code>,
+answers what <code>wp harden-trim status</code> prints: what every
+setting does on this site and why, including the cases the settings page
+cannot show at a glance (the kill switch, a constant or a core constant
+that wins, a block theme, the settings filter, a constant ignored for an
+invalid value). Only administrators (<code>manage_options</code>) may
+run it; it changes nothing.
+<code>define( 'JPKCOM_HARDEN_TRIM_ABILITIES', false );</code> in
+<code>wp-config.php</code> removes it, and the filters
+<code>jpkcom_harden_trim_ability_capability</code> and
+<code>jpkcom_harden_trim_ability_meta</code> change who may run it and
+where it is exposed (REST, MCP). Its texts are English in every
+language, as in every JPKCom plugin’s abilities.</p>
+<h3 id="filters-for-developers">Filters for developers</h3>
+<ul>
+<li><code>jpkcom_harden_trim_settings</code> (array) changes the
+effective settings; values are validated again. It runs once, on
+<code>plugins_loaded</code>, so add it in a plugin or mu-plugin, not in
+a theme’s <code>functions.php</code>. The settings page marks fields it
+changes and keeps saving the stored values.</li>
+<li><code>jpkcom_harden_trim_is_exempt</code> (bool, user) changes the
+role exemption.</li>
+<li><code>jpkcom_harden_trim_author_enum_exempt</code> (bool, query
+vars, Accept header, REQUEST_URI, requested URL as core rebuilds it)
+lets an anonymous <code>?author=N</code> request through.</li>
+<li><code>jpkcom_harden_trim_authors_paused</code> (bool) changes
+whether the Authors section is paused; the default is “ActivityPub
+found”.</li>
+<li><code>jpkcom_harden_trim_author_archive_public</code> (bool,
+<code>WP_User</code>) has the final say on whether an author archive is
+public.</li>
+<li><code>jpkcom_harden_trim_byline_applies</code> (bool) has the final
+say on whether the byline rewrite applies to the current request.</li>
+<li><code>jpkcom_harden_trim_comments_public_types</code> (array)
+changes the comment types “Disable comments” treats as public:
+<code>review</code>, <code>tutor_course_rating</code>,
+<code>ld_review</code>, <code>cr_qna</code>, <code>tutor_q_and_a</code>,
+<code>wpdiscuz_sticky</code>, <code>like</code>, <code>repost</code>,
+<code>quote</code>, <code>mention</code>, <code>webmention</code>,
+<code>bookmark</code> and <code>favorite</code>. WordPress’ own types
+always count as public. A query for any other type, such as
+<code>order_note</code>, runs.</li>
+<li><code>jpkcom_harden_trim_ai_agents</code> (array) changes the AI
+agents: token =&gt;
+<code>array( 'group' =&gt; 'training' or 'search', 'ua' =&gt; bool )</code>;
+<code>ua</code> false means the token exists only in
+<code>robots.txt</code>. Entries in another shape, or with a token
+outside <code>A-Z a-z 0-9 _ -</code>, are dropped.</li>
+<li><code>jpkcom_harden_trim_refuse_ai_agent</code> (bool, token, group)
+decides whether an agent gets the 403; anything but <code>true</code>
+lets it through.</li>
+<li><code>jpkcom_harden_trim_scanner_path</code> (bool, path, stage
+<code>early</code> or <code>late</code>) decides whether a matched path
+gets the short 404; anything but <code>true</code> lets WordPress
+answer. All three can be added in a theme’s
+<code>functions.php</code>.</li>
+</ul>
+<h3 id="privacy-of-the-plugin-itself">Privacy of the plugin itself</h3>
+<p>No remote requests, no telemetry, no tracking. The one exception is
+the plugin updater, which fetches a manifest from GitHub Pages when
+WordPress reads its list of plugin updates for a user who can update
+plugins (in wp-admin, and on the front end for the toolbar’s update
+counter), in WordPress’s own update cron and in WP-CLI. Anonymous
+visitors never trigger a fetch. When this plugin’s updater serves the
+other installed JPKCom plugins, including inactive ones, it fetches
+their manifests from GitHub Pages in the same way. A manifest is cached
+for a day (up to 30 hours), a failed fetch for an hour.</p>
+<h3 id="documentation">Documentation</h3>
+<p><strong>API Documentation:</strong> Complete PHPDoc-generated API
+documentation is available at: <a
+href="https://jpkcom.github.io/jpkcom-harden-trim/docs/">https://jpkcom.github.io/jpkcom-harden-trim/docs/</a></p>
+<h2 id="installation">Installation</h2>
+<ol type="1">
+<li>In your admin panel, go to ‘Plugins’ &gt; and click the ‘Add New’
+button.</li>
+<li>Click Upload Plugin and ‘Choose File’, then select the Plugin’s .zip
+file. Click ‘Install Now’.</li>
+<li>Click ‘Activate’ to use the plugin right away, then review
+<strong>Settings → Harden &amp; Trim</strong>.</li>
+</ol>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-do-i-set-options-in-wp-config.php">How do I set options in
+wp-config.php?</h3>
+<p>Define the constant before the “That’s all, stop editing” line. The
+constant wins over the stored value and locks the field on the settings
+page:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HARDEN_TRIM_EMOJI&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HARDEN_TRIM_HEARTBEAT&#39;</span><span class="ot">,</span> <span class="st">&#39;optimized&#39;</span> )<span class="ot">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HARDEN_TRIM_POST_REVISIONS&#39;</span><span class="ot">,</span> <span class="dv">20</span> )<span class="ot">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HARDEN_TRIM_EXEMPT_ROLES&#39;</span><span class="ot">,</span> <span class="st">&#39;editor,author&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<p>Booleans take <code>true</code>/<code>false</code>, enums an exact
+value from the table, integers a value from the allowed list, role lists
+an array or a comma separated string. An invalid value is ignored and
+the settings page names the constant.</p>
+<p><code>WP_POST_REVISIONS</code>, <code>AUTOSAVE_INTERVAL</code>,
+<code>DISALLOW_FILE_EDIT</code> and <code>WP_AI_SUPPORT</code> in
+<code>wp-config.php</code> win over this plugin, including its
+constants: WordPress follows them, the matching field is locked and its
+disabled control shows their value the way WordPress reads it
+(<code>WP_POST_REVISIONS</code> <code>true</code> or <code>-1</code> as
+“WordPress default”, a number outside the list as an extra entry), and a
+<code>JPKCOM_HARDEN_TRIM_*</code> constant for the same setting is
+marked as ignored.</p>
+<h3 id="something-broke.-how-do-i-switch-everything-off">Something
+broke. How do I switch everything off?</h3>
+<p>Add <code>define( 'JPKCOM_HARDEN_TRIM_DISABLE_ALL', true );</code> to
+<code>wp-config.php</code>. No feature runs while it is defined; only
+the login lock of placeholder accounts stays active. Deactivating the
+plugin switches the features off too, but it also ends that login lock:
+a placeholder account still cannot log in by itself, but a super admin
+could then set a password for it (see “Can a placeholder account log
+in?”).</p>
+<h3 id="does-it-work-with-block-themes">Does it work with block
+themes?</h3>
+<p>Yes. Block library CSS and global styles are unavailable with block
+themes (the switches are disabled and do nothing there), because a block
+theme depends on those styles.</p>
+<h3 id="where-are-my-woocommerce-order-notes-and-product-reviews">Where
+are my WooCommerce order notes and product reviews?</h3>
+<p>With “Disable comments” on, version 1.4.1 and older hid order notes
+on the order screen, in WooCommerce’s REST API, in My account and in
+order tracking. They were never deleted and are visible again since
+1.4.2. Product reviews are public comments and stay hidden while the
+switch is on.</p>
+<h3 id="does-it-overlap-with-rank-math-caching-plugins-or-defender">Does
+it overlap with Rank Math, caching plugins or Defender?</h3>
+<p>Possibly. SEO plugins may remove the same <code>&lt;head&gt;</code>
+links or replace the core sitemaps (then the sitemap switch has nothing
+to do). Caching and optimisation plugins may offer emoji, embed or
+heartbeat switches. Security plugins may send the same headers; this
+plugin skips a header another plugin already set in PHP, but cannot see
+headers from the web server or a CDN. Run each switch in one place
+only.</p>
+<h3 id="what-about-xml-rpc-comments-and-the-login-url">What about
+XML-RPC, comments and the login URL?</h3>
+<p>XML-RPC and comments are built in since 1.1.0 (the two switches in
+the Security table) and behave like the standalone plugins JPKCom
+Disable XML-RPC and JPKCom Disable Comments, hook for hook. Those
+plugins remain available and maintained, and running one of them next to
+the matching switch is harmless: the same hooks fire twice, and the
+settings page notes that the plugin is already active. One exception:
+JPKCom Disable Comments up to 1.0.10 removes the REST comment routes,
+which breaks block editor Notes even with this switch; update it to
+1.0.11 or later. On WordPress 7.2 the same goes for reactions to Notes:
+JPKCom Disable Comments before 1.0.14 refuses them even with this
+switch; update it to 1.0.14. And before 1.0.15 it hides WooCommerce
+order notes even with this switch; update it to 1.0.15. Hiding the login
+URL stays with JPKCom Hide Login; this plugin does not duplicate it.</p>
+<h3 id="is-this-for-activitypub-sites">Is this for ActivityPub
+sites?</h3>
+<p>No. The Authors section is not meant for sites that federate their
+content, for example with the ActivityPub plugin; those sites are not
+its target group, and the feature must not affect the Fediverse or the
+people who run such a site. So it steps aside by itself: while
+ActivityPub is active on the site (on multisite: on any site of the
+network, because users and slugs are network-wide and a slug change on
+one site would rename actors on another) none of the five Authors
+switches registers a hook, no slug is written and no placeholder can be
+created or edited. The settings page says that the section is paused,
+and <code>wp harden-trim status</code> and the ability report the reason
+<code>activitypub</code>. Only the login lock of placeholder accounts
+that already exist stays active, because it only protects accounts. If
+you run such a site, do without this feature. The other switches of this
+plugin keep working as before; “Block author enumeration” still lets
+ActivityPub answer actor requests.</p>
+<h3 id="can-a-placeholder-account-log-in">Can a placeholder account log
+in?</h3>
+<p>No, by no path, while the plugin runs: not with a password or e-mail
+address, not with a cookie or an application password, not by password
+reset, not through User Switching, and not under the kill switch or with
+every Authors switch off. After deactivation, or on a network site where
+the plugin is not active, the account still cannot log in by itself, but
+a super admin could set a password through core screens there. See
+“Byline placeholders” in the description for the list and this
+limit.</p>
+<h3 id="why-was-my-author-url-refused">Why was my author URL
+refused?</h3>
+<p>The rules are listed under “Author URL slugs” in the description. A
+user who can list users (on multisite: a super admin) sees the exact
+rule. Everybody else, in the profile and over REST, gets one message,
+“This author URL is not available.”, for the three rules that would
+otherwise answer a question about other accounts: the URL is another
+user’s, it equals a login, or it contains your own login. A login guess
+therefore looks like a public slug already in use. The residual: with
+“Let users change their own slug” on, a user can still try exact
+candidates, and one that is “not available” although no author page uses
+it is probably a login (or the slug of a hidden author). Without the
+switch only administrators change slugs, so this needs no precaution;
+switch “Let users change their own slug” off if your users must not be
+able to probe candidates at all.</p>
+<h3 id="does-it-make-my-site-gdpr-compliant">Does it make my site GDPR
+compliant?</h3>
+<p>No. See the note in the description.</p>
+<h3 id="what-happens-when-i-uninstall-it">What happens when I uninstall
+it?</h3>
+<p>Deleting the plugin removes its settings option and its cached data
+(on multisite, from every site), the per-user archive, byline and
+author-page options of every site, the placeholder marker and the
+ActivityPub detection cache. Placeholder accounts are deleted too, but
+only those that own no post of any type or status on any site; a
+placeholder that does own one is kept and nothing is reassigned.
+<strong>Author slugs that were rewritten stay as they are</strong>: that
+change is irreversible. Deactivating keeps the settings; it only hands
+the rewrite rules back to WordPress, so <code>/random/</code> works
+again on WordPress 7.2.</p>
+<h2 id="changelog">Changelog</h2>
+<h3 id="section">1.4.2</h3>
+<ul>
+<li>Fixed: with “Disable comments” on, WooCommerce order notes were
+missing on the order screen, in WooCommerce’s REST API, in My account
+and in order tracking. They were never deleted and are back after the
+update, as are the internal records other plugins store as comments.
+Public comments and product reviews stay hidden</li>
+<li>Fixed: the WordPress 7.2 abilities <code>core/users-query</code> and
+<code>core/content-query</code> showed logged-in users without
+<code>edit_posts</code> the real author behind a byline placeholder.
+They now follow the same rules as the REST API; users who can edit posts
+still see the real authors</li>
+<li>Fixed: with byline placeholders on, the avatar block of a comment
+linked the real author’s website. It now links the placeholder’s
+website, or nothing when it has none</li>
+<li>Fixed: with XML-RPC allowed and author URLs protected, a user who
+may not change the own author URL could change it over XML-RPC</li>
+<li>Fixed: a batch request to the REST API that contained a blocked
+users request ended in a fatal error (500) instead of a 401 for that
+part</li>
+<li>Fixed: Rank Math’s sitemap index listed an author sitemap that
+answered 404 when no author on it is public. Rank Math caches the index,
+so it changes once its sitemap cache is cleared</li>
+<li>Fixed: <code>wp harden-trim placeholder list</code> and
+<code>slug audit</code> print the IDs with
+<code>--format=ids</code></li>
+<li>Changed: the button that gives users a random author URL stops after
+about 20 seconds and says how many users are left, instead of running
+into the server’s time limit on sites with many users</li>
+<li>Changed: deleting a placeholder asks first, and screen readers hear
+the user or placeholder a field or button belongs to</li>
+<li>Added: filter
+<code>jpkcom_harden_trim_comments_public_types</code></li>
+<li>Docs: posts created or saved with Quick Edit while comments are
+disabled stay closed afterwards, and how to reopen them</li>
+<li>Fixed: every JPKCom plugin looked up the address of the update
+server on every page view. That normally takes milliseconds, but while
+the name service (DNS) of the server did not answer, each plugin delayed
+every page by up to ten seconds. The lookup now only happens when
+updates are actually requested (updater 1.5.2)</li>
+<li>Fixed: after a failed request to the update server, “View details”
+and a clicked update of a JPKCom plugin were refused for up to an hour
+with a message about a failed security verification, and
+<code>wp plugin update &lt;plugin&gt;</code> answered “already updated”.
+All three now ask the server again, and say that the update information
+is not available if that is the reason;
+<code>wp plugin update &lt;plugin&gt;</code> then ends with an error
+(exit code 1) instead of success. The checksum check of every package is
+unchanged</li>
+<li>Added: “Check again” on the Updates screen now also asks for new
+versions of the JPKCom plugins. Until now a new release could take up to
+30 hours to appear there</li>
+</ul>
+<h3 id="section-1">1.4.1</h3>
+<ul>
+<li>Fixed: on a network with WordPress in its own directory (such as
+<code>/wp</code>), sub-sites with their own domain or subdomain did not
+notice a physical <code>robots.txt</code> in the web root and reported
+that the crawler rules act. They now report the file, as the main site
+does</li>
+<li>Changed: the note on Bing no longer states as a fact that the signal
+<code>__usage_ai-training</code> alone makes Microsoft ignore
+<code>noarchive</code> and <code>nocache</code> before March 2027.
+Microsoft’s wording suggests it, but does not say so outright</li>
+<li>Changed: the description of “Also refuse these AI crawlers” now says
+that the 403 covers only what WordPress answers through
+<code>index.php</code>, not files such as images and PDFs, and that
+assistants can still read public posts over the REST API</li>
+<li>Docs: what the 403 covers, physical <code>robots.txt</code> files on
+networks and from Yoast SEO, servers that answer
+<code>/robots.txt</code> themselves, and crawlers whose operators do not
+document that they follow <code>robots.txt</code></li>
+</ul>
+<h3 id="section-2">1.4.0</h3>
+<ul>
+<li>Added: <strong>Crawlers and scanners</strong> section with four
+switches, all off by default and in no preset, so nothing changes with
+this update</li>
+<li>Added: <code>robots.txt</code> rules that ask AI crawlers to stay
+away, separately for crawlers that collect training data and for AI
+search and assistants. They survive the SEO plugins that replace or
+rewrite <code>robots.txt</code> (measured with Rank Math, Yoast SEO, The
+SEO Framework and All in One SEO). The settings page,
+<code>wp harden-trim status</code> and the ability say when the rules
+cannot act (new reasons <code>home_path</code> and
+<code>static_robots</code>)</li>
+<li>Added: optionally a 403 for the same crawlers by User-Agent.
+<code>robots.txt</code> and <code>/.well-known/</code> stay readable,
+and assistants may still use the REST API</li>
+<li>Added: short 404 for scanner requests such as <code>/.env</code>,
+<code>/wp-config.php.bak</code> or <code>/backup.sql</code>. On a test
+site it took 33 ms instead of 155 ms for names that cannot be content,
+and 101 ms for <code>.sql</code> files, which are answered only after
+redirects had their turn</li>
+<li>Added: filters <code>jpkcom_harden_trim_ai_agents</code>,
+<code>jpkcom_harden_trim_refuse_ai_agent</code> and
+<code>jpkcom_harden_trim_scanner_path</code></li>
+</ul>
+<h3 id="section-3">1.3.1</h3>
+<ul>
+<li>Added: the Authors section warns when the permalink structure
+contains <code>%author%</code> while author archives are restricted or
+byline placeholders are on. The posts of an author with a hidden archive
+answer 404 for visitors then, which administrators do not notice because
+they still see them</li>
+<li>Docs: deactivating the plugin is not quite the same as the kill
+switch, because it also ends the login lock of placeholder accounts</li>
+<li>Docs: Rank Math caches its sitemap without an expiry date, so a
+newly hidden author stays in it until that cache is cleared; Yoast SEO
+caches its sitemap only where a filter switches that on</li>
+</ul>
+<h3 id="section-4">1.3.0</h3>
+<ul>
+<li>Added: <strong>Authors</strong> section (Settings → Harden &amp;
+Trim), entirely opt-in: nothing changes on activation or update, no
+preset touches it, and it is paused while the ActivityPub plugin is
+active (such sites are not its target group). Five new switches, each
+also settable by constant: <code>author_archives</code> and
+<code>author_archive_roles</code>, <code>author_slugs</code>,
+<code>author_slug_self_service</code> and
+<code>byline_placeholders</code></li>
+<li>Added: author archive visibility. In <code>restricted</code> mode an
+archive is public only for the selected roles or a per-user override;
+every other author URL (<code>/author/&lt;slug&gt;/</code>,
+<code>?author_name=</code>, <code>?author=N</code>,
+<code>/random/author/&lt;slug&gt;/</code>, feeds, paging, embeds)
+answers 404, except for the user themself and administrators. Hidden
+authors leave the users sitemap, the Rank Math and Yoast author
+sitemaps, <code>wp_list_authors()</code> and the author links of the
+author template tag and blocks. The 404 names nobody, also in Rank
+Math’s head, in Rank Math’s headless <code>rankmath/v1/getHead</code>
+REST route and in Yoast SEO’s public <code>yoast/v1/get_head</code> REST
+route; Yoast’s <code>yoast_head</code> and <code>yoast_head_json</code>
+fields of a hidden author in the REST users route are <code>null</code>
+(not for users who can edit posts)</li>
+<li>Added: author URL slug protection. Slugs may not be, or contain, a
+login. The rules are enforced on the REST API, in WP-CLI and for every
+other code path that saves a user; new users get a random slug; the
+profile gets an “Author URL” field (self-service optional); a confirmed
+bulk action fixes existing users. Rewritten slugs are not restored when
+the switch is turned off. Closes the REST user search that found logins
+by substring. On multisite the main site’s values decide, and only while
+the plugin is network-active; a sub-site shows them disabled, also under
+the kill switch, and its own stored values cost no extra work per
+request. There <code>wp harden-trim set</code> refuses both switches
+(use <code>--url</code> of the main site) and <code>reset</code> skips
+them, as the settings page keeps them; <code>get</code> and
+<code>import</code> warn that the main site decides (<code>get</code>
+not for a key a constant sets: the constant decides)</li>
+<li>Added: byline placeholders. Accounts that can never log in appear on
+the public site instead of mapped real authors: in the loop, feeds,
+author links, avatars, oEmbed, REST, <code>wp_list_authors()</code> and
+in Rank Math, Yoast SEO and The SEO Framework output. Display only; the
+stored author, wp-admin and the editor are untouched. Documented limits
+are listed in the description</li>
+<li>Fixed: Rank Math’s headless <code>rankmath/v1/getHead</code> REST
+route no longer maps an author ID to the author’s name and archive URL:
+“Block author enumeration” now also answers <code>author=N</code> passed
+to that route as for a nonexistent author, as on the front end</li>
+<li>Added: the login lock of placeholder accounts (no password, e-mail,
+cookie, application password, reset, user switching, post ownership or
+reassignment), always on, also with every switch off and under the kill
+switch. An application password a placeholder already holds can still be
+deleted. Under the kill switch the settings page and WP-CLI refuse to
+create or edit placeholders and to change the per-user archive override
+and mapping; deleting a placeholder stays possible</li>
+<li>Added: WP-CLI
+<code>wp harden-trim placeholder|byline|archive|slug</code> for the
+placeholder accounts, the per-site mapping and archive override, and
+slug audit and repair. <code>wp harden-trim status</code> and the
+ability report the new reasons <code>activitypub</code>,
+<code>unused</code>, <code>main_site</code> (the main site decides) and
+<code>network</code>, and the new group <code>authors</code></li>
+<li>Added: uninstall removes the per-user options, the marker and
+placeholders that own no posts; rewritten slugs stay</li>
+<li>Added: German translations of the new texts (<code>de_DE</code>,
+<code>de_DE_formal</code>)</li>
+<li>Changed: <strong>the random content redirects of WordPress 7.2
+(<code>/random/</code>, in German <code>/zufall/</code>, and
+<code>?random</code>) are off on every site right after this
+update</strong>, because the new “Disable random content redirects”
+switch is on by default and the stored settings of an earlier version do
+not contain it. To keep WordPress’s feature, untick the switch in
+<strong>Settings → Harden &amp; Trim</strong> or set
+<code>define( 'JPKCOM_HARDEN_TRIM_RANDOM_CONTENT', false );</code> in
+<code>wp-config.php</code>. Every preset keeps it on, so applying a
+preset also switches it on again</li>
+<li>Added: “Disable random content redirects” switch (Security). Each
+such request bypasses page caches, and on a small archive of a large
+site without a persistent object cache it makes the database read every
+post of that archive in random order. The rewrite rules are regenerated
+once whenever the switch changes, and deactivating the plugin hands them
+back to WordPress. No effect before WordPress 7.2;
+<code>wp harden-trim status</code> and the ability report the reason
+<code>unsupported</code> there</li>
+</ul>
+<h3 id="section-5">1.2.1</h3>
+<ul>
+<li>Fixed: on WordPress 7.2, with <em>Disable comments</em> on, emoji
+reactions to block editor Notes did not work. WordPress 7.2 stores a
+reaction as a comment of type <code>reaction</code> on the same REST
+routes as notes; the switch answered every reaction request with its 404
+and emptied WordPress’s own reaction queries, so adding and removing a
+reaction failed, and when a note was trashed or deleted its reactions
+stayed behind (a deleted note’s reaction was moved to the post). From
+WordPress 7.2 on reactions are treated like notes: requests for them
+reach WordPress, whose own permission checks decide. Every other request
+on the comment routes still gets the 404. JPKCom Disable Comments before
+1.0.14 next to the switch still refuses them; update it to 1.0.14</li>
+<li>Added: on WordPress 7.2 the ability declares the capability it needs
+(<code>manage_options</code>, or what the
+<code>jpkcom_harden_trim_ability_capability</code> filter returns) as
+<code>required_capabilities</code>. WordPress checks it before the
+permission check of the ability, which stays as it is, and the abilities
+list over REST with <code>has_required_capabilities=true</code> shows
+each user only the abilities they may run. Nothing changes on WordPress
+7.1</li>
+<li>Fixed: a JPKCom plugin installed as a Git worktree or submodule,
+where <code>.git</code> is a file rather than a folder, is now
+recognised as a version-control checkout and is no longer offered the
+release package, which would have replaced the working tree. WordPress
+7.2’s own automatic updater checks the same way (updater 1.5.1)</li>
+<li>Changed: <code>Tested up to</code> raised to WordPress 7.2 (tested
+against 7.2-RC6), and tested with WP-CLI 3.0.1</li>
+</ul>
+<h3 id="section-6">1.2.0</h3>
+<ul>
+<li>Added: WP-CLI command <code>wp harden-trim</code> with
+<code>status</code>, <code>get</code>, <code>set</code>,
+<code>reset</code>, <code>presets</code>, <code>preset</code>,
+<code>export</code> and <code>import</code>. It uses the same
+validation, presets and import/export as the settings page, and refuses
+(writing nothing) a value it cannot store as given: an invalid value, a
+setting locked by a constant, a role that does not exist.
+<code>--dry-run</code> everywhere it writes</li>
+<li>Added: a read-only Abilities API ability,
+<code>jpkcom-harden-trim/get-status</code>, for MCP and AI clients: what
+every setting does on this site and why, including a switch that is on
+but does nothing (kill switch, a core constant, a block theme) and a
+value that comes from a constant or a filter instead of the settings
+page. Administrators only (<code>manage_options</code>);
+<code>JPKCOM_HARDEN_TRIM_ABILITIES</code> set to false removes it</li>
+<li>Changed: nothing for existing sites. No setting, default or feature
+behaves differently</li>
+</ul>
+<h3 id="section-7">1.1.3</h3>
+<ul>
+<li>Added: updates for inactive JPKCom plugins. WordPress never runs the
+code of a deactivated plugin, so its own updater never ran and it was
+never offered an update. Every JPKCom plugin now ships updater 1.5.0;
+one copy answers for all installed JPKCom plugins, active or not, with
+the update row, the icon and “View details”. The SHA-256 check applies
+to an inactive plugin exactly as to an active one. On multisite, at
+least one JPKCom plugin must be network-active or active on the main
+site</li>
+<li>Security: the stored list of plugin updates no longer contains
+JPKCom download URLs; they are added back only while a JPKCom updater is
+loaded, so a request without one cannot install an unverified package.
+The checksum check now also verifies a package another plugin supplied
+instead of accepting it, and recognises every GitHub address of a
+release file</li>
+<li>Changed: plugins installed as a Git (or other version-control)
+checkout or in a renamed folder are told about a new release but never
+updated automatically, because an update would delete the checkout or
+the renamed folder. Update information is fetched only for users who can
+update plugins, in WordPress’s update cron and in WP-CLI, never for
+anonymous visitors</li>
+</ul>
+<h3 id="section-8">1.1.2</h3>
+<ul>
+<li>Added: a plugin icon. The update manifest now points WordPress to
+the JPKCom logo, so the Updates screen (Dashboard → Updates) shows it
+next to this plugin instead of the generic pattern wordpress.org
+generates from the slug</li>
+</ul>
+<h3 id="section-9">1.1.1</h3>
+<ul>
+<li>Changed: the German translations call the defaults “Standardwerte”;
+“Voreinstellungen” now only means the presets, so the settings page no
+longer uses one word for both</li>
+</ul>
+<h3 id="section-10">1.1.0</h3>
+<ul>
+<li>Changed: <strong>XML-RPC is blocked on every site right after this
+update</strong>, because the new “Disable XML-RPC” switch is on by
+default and the stored settings of an earlier version do not contain it.
+Jetpack, the WordPress mobile apps and incoming pingbacks stop working
+until you untick the switch in <strong>Settings → Harden &amp;
+Trim</strong> or set
+<code>define( 'JPKCOM_HARDEN_TRIM_XMLRPC', false );</code> in
+<code>wp-config.php</code>. Every preset keeps it on, so applying a
+preset also switches it on again</li>
+<li>Added: “Disable XML-RPC” switch, mirroring JPKCom Disable XML-RPC
+1.0.10: <code>xmlrpc.php</code> answers 403 with an XML-RPC fault, the
+endpoint is no longer advertised, trackbacks are refused</li>
+<li>Added: “Disable comments” switch (off by default, never part of a
+preset), mirroring JPKCom Disable Comments 1.0.11: comments and pings
+closed on every post type, existing comments hidden, every post reports
+zero comments (no comment links or counts in <code>/feed/</code> and the
+Atom feed, no “N comments” in themes), comment screens and feeds
+removed. The REST comment routes answer every request that is not a
+block editor Notes request with the <code>rest_no_route</code> 404 a
+missing route gives (<code>OPTIONS</code> too, which a missing route
+answers with an empty 200); a note’s route whose <code>id</code>
+parameter names a different comment is not a Notes request. Notes keep
+working, and WordPress’ own permission checks decide who may read or
+write them. Because the routes stay registered for Notes, the REST index
+at <code>/wp-json/</code> lists them. The query-string comment feeds
+(<code>?feed=comments-rss2</code>, <code>?p=123&amp;feed=rss2</code>)
+answer 404 directly instead of redirecting to a pretty URL that would
+404 as well; this is deliberate</li>
+<li>Added: a hint on the settings page while the matching standalone
+plugin is active</li>
+<li>Added: German translations of the new texts (<code>de_DE</code>,
+<code>de_DE_formal</code>)</li>
+</ul>
+<h3 id="section-11">1.0.1</h3>
+<ul>
+<li>Changed: the updater keeps its manifest cache, its failure marker
+and its fetch lock in site transients. On multisite the network now
+fetches the manifest once instead of once per site; on a single site
+nothing changes</li>
+<li>Changed: uninstalling also removes the updater’s network-wide cache
+entries, and still the per-site ones 1.0.0 wrote</li>
+</ul>
+<h3 id="section-12">1.0.0</h3>
+<ul>
+<li>Added: Initial release.</li>
+<li>Added: performance switches (emoji, self pingbacks, asset versions,
+post embeds, comment reply, dashicons, block library CSS, global styles,
+heartbeat, revisions, autosave interval)</li>
+<li>Added: <code>&lt;head&gt;</code> cleanup, privacy and security
+switches with harmless defaults</li>
+<li>Added: role exemption (off by default), presets, JSON import/export,
+<code>wp-config.php</code> constants and a kill switch</li>
+<li>Added: German translations (<code>de_DE</code>,
+<code>de_DE_formal</code>)</li>
+</ul>
+</body>
+</html>

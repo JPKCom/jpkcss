@@ -1,0 +1,71 @@
+/* JPKCSS — lists — © Jean Pierre Kolb — MIT License */
+
+ul,
+ol {
+	padding-inline-start: 1.75rem;
+}
+
+/* A real marker keeps the list role in Safari, `list-style: none` would remove it. */
+ul {
+	list-style-type: "❯  ";
+}
+
+ol[start],
+ol:has(> li:nth-child(10)) {
+	padding-inline-start: 2.5rem;
+}
+
+ol[type="i"] {
+	padding-inline-start: 3.75rem;
+}
+
+li {
+	margin-block-end: var(--jpk-space-2);
+}
+
+li > :is(ul, ol) {
+	margin-block: var(--jpk-space-2) 0;
+}
+
+li::marker {
+	color: var(--jpk-success);
+	font-family: var(--jpk-font-mono);
+	font-size: .875em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The same marker with an empty text alternative, so that no screen reader spells it out. It would
+   also beat list-style, so lists with a class or a type are left out: there the page decides. */
+@supports (content: "x" / "") {
+	ul:not([class], [type], [style]) > li::marker {
+		content: "❯  " / "";
+	}
+}
+
+/* Task lists: the checkbox is the marker. */
+li:has(
+	> input[type="checkbox"]:first-child,
+	> label:first-child > input[type="checkbox"],
+	> p:first-child > input[type="checkbox"]:first-child,
+	> p:first-child > label:first-child > input[type="checkbox"]
+) {
+	list-style-type: "";
+
+	&::marker {
+		content: "";
+	}
+}
+
+dt {
+	color: var(--jpk-fg);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+	font-weight: 600;
+}
+
+dd {
+	margin: 0 0 var(--jpk-space-3);
+	padding-inline-start: var(--jpk-space-3);
+	border-inline-start: 1px solid var(--jpk-line);
+}

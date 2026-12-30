@@ -1,0 +1,94 @@
+# JPKCSS — docs and released CSS on GitHub Pages — © Jean Pierre Kolb — MIT License
+#
+# Publishes https://jpkcom.github.io/jpkcss/: the docs from main, plus dist/ of every version tag at
+# /1.2.3/, /v1/ and /latest/. The tags are compared with releases.json before anything is deployed.
+#
+# One-time setup by the repository owner:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#   Settings → Rules → Rulesets → New tag ruleset for v*: restrict updates and deletions.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a running deployment is never cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the docs and collect the versions
+    if: github.repository == 'JPKCom/jpkcss' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out, with all tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          # No cache here: what is published must not depend on what another run stored.
+          package-manager-cache: false
+
+      - name: Install development tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify package signatures
+        run: npm audit signatures
+
+      - name: dist/ is up to date
+        run: npm run build:check
+
+      - name: Build the docs
+        run: npm run docs
+
+      - name: Tests
+        run: npm test
+
+      # Only versions with a GitHub release: a tag whose release workflow failed stays unpublished.
+      - name: List the released versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release list --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName' > "$RUNNER_TEMP/released.txt"
+
+      - name: Put docs and versions together
+        run: node scripts/assemble-pages.mjs _pages "$RUNNER_TEMP/released.txt"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _pages
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,93 @@
+/* JPKCSS — tables — © Jean Pierre Kolb — MIT License */
+
+/*
+ * A bare table is its own scroll container at every width, so that it never widens the page.
+ * As a block it would no longer stretch its rows. The empty caption, as wide as the container
+ * (100cqi), gives the inner table that minimum width back, and percentages on <col> work.
+ */
+table {
+	display: block;
+	max-inline-size: 100%;
+	margin-block: 0 var(--jpk-space-3);
+	overflow-x: auto;
+	container-type: inline-size;
+	contain-intrinsic-inline-size: 14rem;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+	scrollbar-width: thin;
+}
+
+table::before {
+	content: "";
+	display: table-caption;
+	inline-size: 100cqi;
+}
+
+caption {
+	padding-block-end: var(--jpk-space-2);
+	color: var(--jpk-muted);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+	text-align: start;
+}
+
+th,
+td {
+	padding: var(--jpk-space-2) .75rem;
+	border: 1px solid var(--jpk-line);
+	vertical-align: top;
+}
+
+/* The align attribute, written by many Markdown tools, must keep working. */
+th:not([align]) {
+	text-align: start;
+}
+
+th {
+	background: var(--jpk-hover);
+	color: var(--jpk-fg);
+	font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+	background: var(--jpk-surface);
+}
+
+:is(td, th) > :last-child {
+	margin-block-end: 0;
+}
+
+/* Long code may break where there is room, so that column widths hold; on narrow screens it scrolls. */
+@container (min-width: 40rem) {
+	td code {
+		overflow-wrap: anywhere;
+	}
+}
+
+/* A named, focusable region scrolls instead of the table in it. This is the accessible way to
+   offer a wide table: Safari does not make scroll containers focusable by itself. */
+[role="region"][tabindex="0"]:is([aria-label], [aria-labelledby]) {
+	margin-block-end: var(--jpk-space-3);
+	overflow-x: auto;
+	container-type: inline-size;
+	contain-intrinsic-inline-size: 14rem;
+	scrollbar-width: thin;
+
+	& > table {
+		display: table;
+		inline-size: 100%;
+		max-inline-size: none;
+		margin-block-end: 0;
+		overflow: visible;
+		container-type: normal;
+	}
+
+	& > table::before {
+		content: none;
+	}
+}
+
+table:focus-visible,
+[role="region"][tabindex="0"]:focus-visible {
+	outline-offset: -2px;
+}

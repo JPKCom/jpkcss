@@ -1,0 +1,7 @@
+/* JPKCSS — box model — © Jean Pierre Kolb — MIT License */
+
+*,
+::before,
+::after {
+	box-sizing: border-box;
+}

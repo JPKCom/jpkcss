@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Details that went wrong once</title><link rel="stylesheet" href="{{css}}">
+<style>.plain { list-style: none } .disc { list-style: disc }</style></head>
+<body>
+<noscript>No script</noscript>
+<header id="header"><button type="button" popovertarget="menu" id="menu-open">Menu</button><nav id="menu" popover aria-label="Menu"><ul><li><a href="#x">One</a></li></ul></nav><nav aria-label="Long"><ul><li><a href="#x">wp_ajax_nopriv_jpkcom_simple_lang_switcher_render</a></li></ul></nav></header>
+<nav aria-label="Main"><a href="#x" aria-current="page" id="current">Here</a> <a class="jpk-button jpk-primary" href="#x" id="nav-button">Button</a></nav>
+<main>
+<h1>Details</h1>
+<ul class="plain" id="plain"><li>No marker</li></ul>
+<ul class="disc" id="disc"><li>Disc</li></ul>
+<ul id="loose"><li><p><label><input type="checkbox"> Loose task</label></p></li></ul>
+<div role="region" aria-label="Table" tabindex="0" id="region"><table><tr><td>Some words that need a little room to be read</td><td><code>averyveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryverylongidentifier</code></td></tr></table></div>
+<p><a class="jpk-button jpk-primary" href="#x">Link</a> <a class="jpk-button jpk-info" href="#x">Link</a> <a class="jpk-button jpk-success" href="#x">Link</a> <a class="jpk-button jpk-warn" href="#x">Link</a> <a class="jpk-button jpk-danger" href="#x">Link</a> <a class="jpk-button" href="#x">Link</a></p>
+<button type="button" aria-pressed="true" id="pressed">Pressed</button>
+<form><label for="a">A</label><input id="a"><label for="b" id="label-b">B</label><input id="b"><label><input type="checkbox" required id="must"> Required</label><button type="submit" id="send">Send</button></form>
+<p id="filled"><button type="submit"><strong>Send</strong></button> <a class="jpk-button jpk-danger" href="#x"><b>Delete <del>now</del></b></a> <button type="button" aria-pressed="true"><strong>On</strong></button></p>
+<nav aria-label="Strong"><a href="#x" aria-current="page"><strong>Current</strong></a></nav>
+<p><mark id="marked"><a href="#x">marked link</a> <ins>new</ins> <del>old</del></mark></p>
+<p><kbd>sudo apt-get install --yes jpkcss-brand-fonts package</kbd> <a class="jpk-button" href="#x">Donaudampfschifffahrtsgesellschaftskapitänspatent</a></p>
+<fieldset><legend>Donaudampfschifffahrtsgesellschaftskapitänspatent</legend>
+<input type="checkbox" id="agree"> <label for="agree" id="agree-label">I agree</label> <input type="submit" value="Go">
+<div id="field-1"><label for="f1">First</label><input id="f1"></div><div id="field-2"><label for="f2">Second</label><input id="f2"></div></fieldset>
+<pre id="session"><samp>$ <kbd>docker run \
+  --rm alpine</kbd></samp></pre>
+<svg hidden></svg><img id="logo" alt="Logo" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'/%3E">
+<div id="sections"><section><h2>One</h2><p>Text</p></section><section id="second-section"><h2>Two</h2><p>Text</p></section></div>
+<input id="editable" aria-label="Editable" value="x"><input id="readonly" aria-label="Read only" value="x" readonly>
+<dialog id="table-dialog" aria-label="Table"><table id="dialog-table"><tr><th>First column</th><th>Second column</th><th>Third column</th><th>Fourth column</th></tr></table></dialog>
+<section data-theme="dark"><input type="checkbox" checked id="dark-check" aria-label="Dark"><button type="button" id="dark-button">Dark</button></section>
+<aside><dialog id="dialog">Dialog</dialog><div popover id="pop">Popover</div></aside>
+</main>
+<footer id="footer"><p>End</p></footer>
+<dialog>After the footer</dialog>
+<script type="application/json">{}</script>
+</body>
+</html>

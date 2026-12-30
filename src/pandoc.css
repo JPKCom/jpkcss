@@ -1,0 +1,86 @@
+/* JPKCSS — pages written by pandoc — © Jean Pierre Kolb — MIT License */
+
+/*
+ * "pandoc -s" writes its own <style> into the page: syntax colours for a white ground and a few
+ * layout rules. It has no layer and therefore beats every normal rule here; on the dark code
+ * surface its colours fall to 1.2:1. Only !important inside a layer wins against it.
+ * All colours are read from custom properties, so a page can still change them.
+ */
+code span:is(.co, .an, .cv, .do, .in, .wa) {
+	color: var(--jpk-syntax-comment) !important;
+	font-style: normal !important;
+}
+
+code span:is(.kw, .cf, .im, .pp, .sc) {
+	color: var(--jpk-syntax-keyword) !important;
+}
+
+code span:is(.st, .ch, .ss, .vs) {
+	color: var(--jpk-syntax-string) !important;
+}
+
+code span:is(.dv, .bn, .fl, .cn) {
+	color: var(--jpk-syntax-number) !important;
+}
+
+code span:is(.fu, .ex, .at) {
+	color: var(--jpk-syntax-function) !important;
+}
+
+code span:is(.dt, .bu, .ot) {
+	color: var(--jpk-syntax-type) !important;
+}
+
+code span.va {
+	color: var(--jpk-syntax-variable) !important;
+}
+
+code span.op {
+	color: var(--jpk-syntax-operator) !important;
+}
+
+code span:is(.er, .al) {
+	color: var(--jpk-syntax-error) !important;
+}
+
+div.sourceCode {
+	margin: 0 0 var(--jpk-space-3) !important;
+	overflow: visible !important;
+}
+
+pre.sourceCode {
+	overflow-x: auto !important;
+}
+
+/* Line numbers hang to the left of the code, inside the box instead of outside. */
+pre.numberSource {
+	margin-inline-start: 0 !important;
+	padding-inline-start: 5em !important;
+}
+
+pre > code {
+	white-space: var(--jpk-code-wrap) !important;
+}
+
+pre > code.sourceCode > span {
+	line-height: inherit !important;
+}
+
+ul.task-list li input[type="checkbox"] {
+	inline-size: 1.5rem !important;
+	margin: 0 var(--jpk-space-2) 0 0 !important;
+}
+
+/* Here and not in modes.css: among !important rules the earlier layer wins. */
+@media print {
+	pre,
+	pre.sourceCode {
+		overflow: visible !important;
+	}
+
+	pre,
+	pre > code,
+	pre > code.sourceCode {
+		white-space: pre-wrap !important;
+	}
+}

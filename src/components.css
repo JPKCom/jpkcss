@@ -1,0 +1,166 @@
+/* JPKCSS — optional classes — © Jean Pierre Kolb — MIT License */
+
+/* Boxes inside a box with a role start without one. */
+.jpk-notice {
+	--_role: initial;
+}
+
+.jpk-primary {
+	--_role: var(--jpk-value);
+}
+
+.jpk-info {
+	--_role: var(--jpk-link);
+}
+
+.jpk-success {
+	--_role: var(--jpk-success);
+}
+
+.jpk-warn {
+	--_role: var(--jpk-warn);
+}
+
+.jpk-danger {
+	--_role: var(--jpk-danger);
+}
+
+/* Notice */
+.jpk-notice {
+	margin-block: var(--jpk-space-4);
+	padding: var(--jpk-space-3);
+	border: 1px solid var(--jpk-line);
+	border-inline-start: 4px solid var(--_role, var(--jpk-line-strong));
+	border-radius: var(--jpk-radius-l);
+	background: var(--jpk-surface);
+	color: var(--jpk-body);
+
+	& > :first-child {
+		margin-block-start: 0;
+	}
+
+	& > :last-child {
+		margin-block-end: 0;
+	}
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+	.jpk-notice:is(.jpk-primary, .jpk-info, .jpk-success, .jpk-warn, .jpk-danger) {
+		background: color-mix(in srgb, var(--_role) 10%, var(--jpk-page));
+	}
+}
+
+/* Cards */
+.jpk-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+	gap: var(--jpk-space-3);
+	max-inline-size: none;
+	margin-block: var(--jpk-space-3);
+	padding: 0;
+
+	& > * {
+		min-inline-size: 0;
+		margin: 0;
+		padding: var(--jpk-space-3);
+		border: 1px solid var(--jpk-line);
+		border-radius: var(--jpk-radius-l);
+		background: var(--jpk-surface);
+		list-style-type: "";
+	}
+
+	& > li::marker {
+		content: "";
+	}
+
+	& > a {
+		color: var(--jpk-body);
+	}
+
+	& > a:hover,
+	& > :has(a:hover) {
+		border-color: var(--jpk-line-strong);
+	}
+
+	& > * > :first-child {
+		margin-block-start: 0;
+	}
+
+	& > * > :last-child {
+		margin-block-end: 0;
+	}
+}
+
+/* Terminal window: <figure class="jpk-terminal"><figcaption>…</figcaption><pre>…</pre></figure>.
+   No overflow: hidden, it would cut off the focus ring of the <pre>. */
+.jpk-terminal {
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-xl);
+	background: var(--jpk-terminal);
+	color: var(--jpk-body);
+	box-shadow: 0 12px 32px -16px rgb(0 0 0 / .45);
+
+	& > figcaption {
+		max-inline-size: none;
+		margin: 0;
+		padding: var(--jpk-space-2) var(--jpk-space-3);
+		border-block-end: 1px solid var(--jpk-line);
+		border-radius: 11px 11px 0 0;
+		background: var(--jpk-surface);
+	}
+
+	& > figcaption::before {
+		content: "";
+		display: inline-block;
+		inline-size: 3rem;
+		block-size: .75rem;
+		margin-inline-end: .75rem;
+		vertical-align: -.05em;
+		background:
+			radial-gradient(circle at .375rem 50%, #ff5555 .34rem, transparent .375rem),
+			radial-gradient(circle at 1.5rem 50%, #ffb86c .34rem, transparent .375rem),
+			radial-gradient(circle at 2.625rem 50%, #50fa7b .34rem, transparent .375rem);
+	}
+
+	& pre {
+		margin: 0;
+		border: 0;
+		border-radius: 0 0 11px 11px;
+	}
+
+	& > pre:first-child {
+		border-radius: 11px;
+	}
+}
+
+/* Sidebar: <div class="jpk-sidebar"><nav>…</nav><main>…</main></div>, one side column. It also
+   works on the body. Wraps by itself where main would get less than 55 % of the width. */
+.jpk-sidebar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--jpk-space-4) var(--jpk-space-5);
+
+	& > * {
+		flex: 1 0 100%;
+		min-inline-size: 0;
+	}
+
+	& > :is(nav, aside) {
+		flex: 1 1 14rem;
+		margin-block-end: 0;
+	}
+
+	& > main {
+		flex: 999 1 0%;
+		min-inline-size: 55%;
+	}
+}
+
+body.jpk-sidebar > header {
+	margin-block-end: 0;
+}
+
+body.jpk-sidebar > footer {
+	margin-block-start: 0;
+}

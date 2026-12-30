@@ -1,0 +1,66 @@
+/* JPKCSS — the few rules only the docs need — © Jean Pierre Kolb — MIT License */
+
+:root {
+	--jpk-width: 72rem;
+}
+
+body > header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--jpk-space-2) var(--jpk-space-4);
+
+	& > label:not([hidden]) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--jpk-space-2);
+		margin: 0 0 0 auto;
+		font-size: var(--jpk-text-small);
+	}
+
+	& select {
+		inline-size: auto;
+		margin: 0;
+	}
+}
+
+.docs-brand {
+	color: var(--jpk-fg);
+	font: 700 1.25rem/1.6 var(--jpk-font-mono);
+	text-decoration: none;
+}
+
+#pages {
+	& h2 {
+		font-size: var(--jpk-text-h5);
+	}
+
+	@media (min-width: 60em) and (min-height: 40em) {
+		position: sticky;
+		inset-block-start: var(--jpk-space-3);
+	}
+}
+
+/* The live example and its code form one box. */
+.docs-example {
+	display: flow-root;
+	margin-block-start: var(--jpk-space-3);
+	padding: var(--jpk-space-3);
+	border: 1px solid var(--jpk-line-strong);
+	border-block-end: 0;
+	border-radius: var(--jpk-radius-l) var(--jpk-radius-l) 0 0;
+
+	& > :first-child:not(dialog, [popover]) {
+		margin-block-start: 0;
+	}
+
+	& > :last-child:not(dialog, [popover]) {
+		margin-block-end: 0;
+	}
+
+	& + pre {
+		border-start-start-radius: 0;
+		border-start-end-radius: 0;
+	}
+}

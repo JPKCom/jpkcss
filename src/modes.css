@@ -1,0 +1,137 @@
+/* JPKCSS — hidden, motion, contrast, forced colours, print — © Jean Pierre Kolb — MIT License */
+
+/* In the last layer, because any display rule in an earlier one would show hidden elements again. */
+[hidden]:not([hidden="until-found"]) {
+	display: none;
+}
+
+/* The same for a closed popover, for example a menu in the header. A rule of its own, because
+   browsers without popovers drop it. */
+[popover]:not(:popover-open, dialog[open]) {
+	display: none;
+}
+
+/* Also here: the rules that trim the first and last child of a box would undo the centring. */
+dialog,
+[popover] {
+	margin: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:root {
+		scroll-behavior: smooth;
+	}
+
+	/* Grounds only: a fading text colour is unreadable for a moment when the theme changes. */
+	button,
+	summary,
+	.jpk-button,
+	nav a {
+		transition: background-color .15s;
+	}
+}
+
+@media (prefers-contrast: more) {
+	@supports (color: light-dark(red, red)) {
+		:root {
+			--jpk-line: light-dark(#7b7f95, #7988b3);
+			--jpk-code-chip: light-dark(#ffffff, #21222c);
+			--jpk-muted: light-dark(#4d5366, #aeb6d0);
+			--jpk-accent: light-dark(#2f5468, #caa8fa);
+			--jpk-value: light-dark(#952368, #ff94d1);
+			--jpk-success: light-dark(#0a6122, #50fa7b);
+			--jpk-warn: light-dark(#784708, #ffb86c);
+			--jpk-danger: light-dark(#a70e14, #ff9b9b);
+		}
+	}
+}
+
+/* Fills disappear in forced colours, so every shape needs an edge of its own. */
+@media (forced-colors: active) {
+	body > :is(header, footer) {
+		border-image-source: none;
+	}
+
+	body > header {
+		border-block-end: 1px solid;
+	}
+
+	body > footer {
+		border-block-start: 1px solid;
+	}
+
+	:is(nav a[aria-current]:not([aria-current="false"]), [aria-pressed="true"]):not(:focus-visible) {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+
+	mark {
+		border: 1px solid;
+	}
+}
+
+@media print {
+	:root,
+	[data-theme],
+	pre,
+	.jpk-terminal,
+	body > header {
+		color-scheme: light;
+	}
+
+	:root {
+		background: none;
+	}
+
+	body > :is(header, footer) {
+		border-image-source: none;
+		background: none;
+	}
+
+	body > a[href^="#"]:first-child:has(+ :is(header, nav, main), + div main) {
+		display: none;
+	}
+
+	pre,
+	.jpk-terminal {
+		border-color: var(--jpk-line-strong);
+		box-shadow: none;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		break-after: avoid;
+	}
+
+	pre,
+	blockquote,
+	figure,
+	img,
+	tr {
+		break-inside: avoid;
+	}
+
+	table {
+		display: table;
+		inline-size: 100%;
+		overflow: visible;
+		container-type: normal;
+	}
+
+	table::before {
+		content: none;
+	}
+
+	td,
+	th {
+		overflow-wrap: anywhere;
+	}
+
+	[role="region"][tabindex="0"] {
+		overflow: visible;
+	}
+}

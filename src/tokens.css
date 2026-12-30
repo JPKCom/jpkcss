@@ -1,0 +1,121 @@
+/* JPKCSS — design tokens — © Jean Pierre Kolb — MIT License */
+
+/*
+ * Every colour is one light-dark(light, dark) pair. Only `color-scheme` decides which half counts,
+ * so data-theme, code blocks and the header bar switch all tokens inside them at once.
+ *
+ * Do not register these properties with @property: a registered colour is resolved on :root and
+ * then inherited as a fixed value, which breaks every dark area on a light page.
+ *
+ * tests/tokens.test.mjs checks each pair a page can produce. Change a value, then run the tests.
+ */
+:root {
+	color-scheme: light dark;
+
+	/* Ground and text */
+	--jpk-page: light-dark(#f5f5f7, #282a36);
+	--jpk-surface: light-dark(#ffffff, #21222c);
+	--jpk-hover: light-dark(#e9e9ef, #363848);
+	--jpk-line: light-dark(#d5d6df, #44475a); /* decoration only, never the edge of a control */
+	--jpk-line-strong: light-dark(#7b7f95, #7988b3);
+	--jpk-fg: light-dark(#1a1a16, #f8f8f2);
+	--jpk-body: light-dark(#282a36, #d9dae6);
+	--jpk-muted: light-dark(#5c637a, #9ca7c7);
+
+	/* Roles */
+	--jpk-link: light-dark(#075866, #8be9fd);
+	--jpk-accent: light-dark(#2f5468, #bd93f9);
+	--jpk-value: light-dark(#b42a7e, #ff79c6);
+	--jpk-success: light-dark(#0c7429, #50fa7b);
+	--jpk-warn: light-dark(#915509, #ffb86c);
+	--jpk-danger: light-dark(#c41018, #ff8080);
+	--jpk-ink: light-dark(#f9faff, #0a1614); /* text on a filled role colour */
+	--jpk-mark: light-dark(#f1fa8c, #f1fa8c);
+	--jpk-mark-ink: light-dark(#1a1a16, #282a36);
+	--jpk-code-chip: light-dark(#ffffff, #373a4a);
+	--jpk-terminal: light-dark(#ffffff, #191a21); /* the light half only shows in print */
+	--jpk-scrim: rgb(25 26 33 / .72);
+
+	/* Syntax colours, made for --jpk-terminal */
+	--jpk-syntax-comment: light-dark(#5c637a, #9ba5c5);
+	--jpk-syntax-keyword: light-dark(#b42a7e, #ff79c6);
+	--jpk-syntax-string: light-dark(#6b5d00, #f1fa8c);
+	--jpk-syntax-number: light-dark(#6a3fc0, #bd93f9);
+	--jpk-syntax-function: light-dark(#0c7429, #50fa7b);
+	--jpk-syntax-type: light-dark(#075866, #8be9fd);
+	--jpk-syntax-variable: light-dark(#915509, #ffb86c);
+	--jpk-syntax-operator: light-dark(#b42a7e, #ff79c6);
+	--jpk-syntax-error: light-dark(#c41018, #ff8080);
+
+	/* Type */
+	--jpk-font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--jpk-font-mono: ui-monospace, "Cascadia Code", "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	--jpk-text-base: 1rem;
+	--jpk-text-small: .875rem;
+	--jpk-text-h1: clamp(1.5rem, 1.1rem + 1.6vw, 1.875rem);
+	--jpk-text-h2: clamp(1.375rem, 1.1rem + 1vw, 1.625rem);
+	--jpk-text-h3: 1.25rem;
+	--jpk-text-h4: 1.125rem;
+	--jpk-text-h5: 1rem;
+	--jpk-text-h6: 1rem;
+	--jpk-leading: 1.625;
+	--jpk-code-wrap: pre; /* white-space of code blocks, pre-wrap breaks long lines */
+
+	/* Shape and space */
+	--jpk-radius-s: 4px;
+	--jpk-radius-m: 6px;
+	--jpk-radius-l: 8px;
+	--jpk-radius-xl: 12px;
+	--jpk-space-1: .25rem;
+	--jpk-space-2: .5rem;
+	--jpk-space-3: 1rem;
+	--jpk-space-4: 1.5rem;
+	--jpk-space-5: 2rem;
+	--jpk-space-6: 3rem;
+
+	/* Page */
+	--jpk-width: 56rem;
+	--jpk-measure: 60ch; /* a zero is wide: about 75 to 90 letters */
+	--jpk-gutter: 1rem;
+	--jpk-sticky-offset: 0px; /* height of a sticky header, if a page adds one */
+
+	/* Focus */
+	--jpk-focus-width: 2px;
+	--jpk-focus-offset: 2px;
+	--jpk-focus-color: var(--jpk-value);
+}
+
+[data-theme="light"] {
+	color-scheme: light;
+}
+
+[data-theme="dark"],
+pre,
+.jpk-terminal,
+body > header {
+	color-scheme: dark;
+}
+
+/*
+ * Browsers with cascade layers but without light-dark(): Chrome 99-122, Firefox 97-119,
+ * Safari 15.4-17.4. They get the light palette, and the dark one where a surface is always dark.
+ * Without this block they would show black text on a dark canvas when the system is dark.
+ */
+@supports not (color: light-dark(red, red)) {
+	:root,
+	[data-theme="light"] {
+		color-scheme: light;
+		/* @fallback light */
+		--jpk-focus-color: var(--jpk-value);
+	}
+
+	@media screen {
+		[data-theme="dark"],
+		pre,
+		.jpk-terminal,
+		body > header {
+			/* @fallback dark */
+			--jpk-focus-color: var(--jpk-value);
+		}
+	}
+}

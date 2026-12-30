@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A page with its own CSS</title>
+<style>@layer jpkcss, site; @layer site { .p-0 { padding: 0 } .box { background: rgb(1, 2, 3) } }</style>
+<link rel="stylesheet" href="{{css}}">
+<style>:root { --jpk-accent: rgb(4, 5, 6); --jpk-syntax-keyword: rgb(7, 8, 9) } h2 { color: rgb(10, 11, 12) }</style>
+</head>
+<body><main><h1>Own layers</h1><h2 id="h2">Unlayered rule</h2><button type="button" class="p-0 box" id="b">Button</button><blockquote id="q"><p>Accent</p></blockquote><pre><code class="sourceCode"><span class="kw" id="kw">if</span></code></pre></main></body>
+</html>

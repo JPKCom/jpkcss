@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>JPKCom Plugin Docs</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simpledotcss/2.3.7/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Plugin Documentation</h1>
+</header>
+<h1 id="jpkcom-hide-login">JPKCom Hide Login</h1>
+<p><strong>Plugin Name:</strong> JPKCom Hide Login<br />
+<strong>Plugin URI:</strong>
+https://github.com/JPKCom/jpkcom-hide-login<br />
+<strong>Description:</strong> Rename wp-login.php to a custom slug, with
+brute force protection and IP whitelist management.<br />
+<strong>Version:</strong> 1.5.1<br />
+<strong>Author:</strong> Jean Pierre Kolb <a href="mailto:jpk@jpkc.com"
+class="email">jpk@jpkc.com</a><br />
+<strong>Author URI:</strong> https://www.jpkc.com/<br />
+<strong>Contributors:</strong> JPKCom<br />
+<strong>Tags:</strong> Login, Security, Brute Force Protection, Hide
+Login, Custom Login URL<br />
+<strong>Requires at least:</strong> 6.9<br />
+<strong>Tested up to:</strong> 7.2<br />
+<strong>Requires PHP:</strong> 8.3<br />
+<strong>Network:</strong> true<br />
+<strong>Stable tag:</strong> 1.5.1<br />
+<strong>License:</strong> GPL-2.0-or-later<br />
+<strong>License URI:</strong>
+https://www.gnu.org/licenses/gpl-2.0.html<br />
+<strong>Text Domain:</strong> jpkcom-hide-login<br />
+<strong>Domain Path:</strong> /languages<br />
+<strong>Update URI:</strong>
+https://github.com/JPKCom/jpkcom-hide-login</p>
+<p>Rename wp-login.php to a custom slug, with brute force protection and
+IP whitelist management.</p>
+<hr />
+<h2 id="description">Description</h2>
+<p><strong>JPKCom Hide Login</strong> moves the WordPress login page
+from <code>wp-login.php</code> to an address of your choice and blocks
+addresses that try passwords. Automated attacks on the default login
+address get a 404, and whoever finds the new one has only a few
+attempts.</p>
+<p>Hiding the login page is not a substitute for strong passwords or a
+second factor. It keeps the mass of automated attempts away and takes
+load off the server. See <a href="#what-this-plugin-does-not-do">What
+this plugin does not do</a>.</p>
+<h3 id="key-features">Key Features</h3>
+<ul>
+<li><strong>Custom login URL</strong> - replaces
+<code>wp-login.php</code> with your own slug,
+e.g. <code>/my-entrance/</code>. Also works without pretty permalinks,
+with WordPress in a subdirectory and with core in its own directory</li>
+<li><strong>Brute force protection</strong> - blocks an address after
+several failed logins, longer each time. Covers the login page, XML-RPC
+and login forms of other plugins. Guessing application passwords at the
+REST API is limited separately</li>
+<li><strong>Attacks from many addresses</strong> - an account that is
+attacked from many addresses gets stricter limits, without ever being
+locked itself</li>
+<li><strong>Password reset limit</strong> - at most 5 reset mails within
+15 minutes per address</li>
+<li><strong>IP whitelist</strong> - single addresses and CIDR ranges,
+IPv4 and IPv6, with notes</li>
+<li><strong>Self-test</strong> - checks that the login URL works,
+switches to a form that does if the rewrite rules are missing, and
+reports problems in Site Health</li>
+<li><strong>Emergency switches</strong> - two constants in
+<code>wp-config.php</code> get you back in without database access</li>
+<li><strong>WP-CLI</strong> - everything can be managed on the command
+line, with JSON output</li>
+<li><strong>Abilities API</strong> - AI agents and other clients of
+administrators can ask for the status of the protection, without
+learning the login URL or any address</li>
+<li><strong>Multisite</strong> - network-wide protection, network-wide
+slug or one per site</li>
+<li><strong>WooCommerce</strong> - its login, logout and password forms
+keep working</li>
+<li><strong>Privacy</strong> - failed logins are counted with salted
+hashes; addresses are stored in plain text only for a block, and on the
+whitelist</li>
+</ul>
+<h3 id="how-it-works">How It Works</h3>
+<ol type="1">
+<li>Anonymous requests to <code>wp-login.php</code>,
+<code>wp-admin</code>, <code>wp-signup.php</code> and
+<code>wp-register.php</code> are answered with 404</li>
+<li>The login page is served at your slug, and every login link
+WordPress creates for logged-in users and in mails to them points
+there</li>
+<li>When a page asks an anonymous visitor to log in the way WordPress
+itself does (<code>auth_redirect()</code>), the answer is a 404 too,
+because a redirect would give the address away. Only a home page that
+asks for a login still leads there. Plugins that redirect to the login
+page on their own are not stopped; see <a
+href="#what-this-plugin-does-not-do">What this plugin does not
+do</a></li>
+<li>Failed logins are counted per address; after 5 within 15 minutes the
+address is blocked for 10 minutes, the second time within a day for an
+hour, then for a day</li>
+</ol>
+<p><code>admin-ajax.php</code> and <code>admin-post.php</code> stay
+reachable, because plugins use them for public forms. So do the password
+form of protected posts and the confirmation links of privacy requests,
+which do not contain your slug.</p>
+<h3 id="what-this-plugin-does-not-do">What this plugin does not do</h3>
+<ul>
+<li><strong>No second factor.</strong> Use a dedicated plugin such as <a
+href="https://wordpress.org/plugins/two-factor/">Two Factor</a></li>
+<li><strong>XML-RPC is not hidden.</strong> <code>xmlrpc.php</code>
+accepts passwords without the login page. Failures there are counted and
+blocked as well, and you can limit it to application passwords in the
+settings. Logins that another website makes the browser of a visitor
+send are refused. If you do not need XML-RPC, switch it off, for example
+with <a
+href="https://github.com/JPKCom/jpkcom-disable-xmlrpc">jpkcom-disable-xmlrpc</a></li>
+<li><strong>The slug can still become known</strong>, for example
+through a login link in your theme, a menu or a widget, or if only
+logged-in users may comment (WordPress then links to the login page
+below every post). <code>wp jpkcom-hide-login check</code> looks for
+such places</li>
+<li><strong>Other plugins may pass it on.</strong> Plugins that let apps
+log in (OAuth, MCP, ActivityPub) redirect visitors to the login page or
+name its address in public data, because their users have to get there.
+So do plugins that ask for a login on every page, and the cart and
+checkout blocks of WooCommerce print the address into the page. See <a
+href="#another-plugin-tells-visitors-the-login-url">Another plugin tells
+visitors the login URL</a></li>
+<li><strong>The plugin is not invisible.</strong> Its files are publicly
+accessible like those of any plugin</li>
+</ul>
+<hr />
+<h2 id="installation">Installation</h2>
+<h3 id="automatic-installation-recommended">Automatic Installation
+(Recommended)</h3>
+<ol type="1">
+<li>Download the plugin ZIP file from GitHub</li>
+<li>Go to <strong>Plugins → Add New → Upload Plugin</strong> in your
+WordPress admin</li>
+<li>Choose the ZIP file and click <strong>Install Now</strong></li>
+<li>Click <strong>Activate Plugin</strong></li>
+</ol>
+<h3 id="manual-installation-via-ftp">Manual Installation via FTP</h3>
+<ol type="1">
+<li>Download and extract the plugin ZIP file</li>
+<li>Upload the <code>jpkcom-hide-login</code> folder to
+<code>/wp-content/plugins/</code></li>
+<li>Activate the plugin through the <strong>Plugins</strong> menu in
+WordPress</li>
+</ol>
+<h3 id="after-activation">After Activation</h3>
+<ol type="1">
+<li>A notice shows your new login URL (default:
+<code>https://yourdomain.com/jpkcom-login/</code>)</li>
+<li>Go to <strong>Settings → Hide Login</strong> and choose a slug of
+your own. The default is public knowledge, so the plugin keeps reminding
+you until you change it</li>
+<li><strong>Bookmark the new URL</strong>, or have it sent to you with
+the button <strong>E-mail the login URL to me</strong></li>
+<li>If the page says that all visitors share one address, declare your
+proxy: see <a
+href="#my-site-is-behind-a-proxy-or-cdn-what-do-i-have-to-do">My site is
+behind a proxy or CDN</a></li>
+</ol>
+<hr />
+<h3 id="configuration">Configuration</h3>
+<h4 id="login-slug">Login slug</h4>
+<p>Enter the slug under <strong>Settings → Hide Login</strong>. Letters,
+digits, hyphens and underscores are allowed; umlauts are transliterated.
+Not possible are:</p>
+<ul>
+<li>addresses WordPress uses itself, such as <code>login</code>,
+<code>admin</code>, <code>dashboard</code>, <code>feed</code>,
+<code>author</code>, <code>wp-json</code> and everything that starts
+with <code>wp-</code></li>
+<li>digits only</li>
+<li>names of existing files and directories, post types and
+taxonomies</li>
+<li>the address of an existing page or post. Pages you create later
+cannot take the slug any more</li>
+</ul>
+<p>Your login URL is then
+<code>https://yourdomain.com/your-slug/</code>. The form
+<code>https://yourdomain.com/?your-slug</code> always works as well. The
+plugin uses it on its own if the site has no pretty permalinks or the
+web server does not pass the short form on to WordPress.</p>
+<h4 id="brute-force-protection">Brute force protection</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum login attempts</td>
+<td>5</td>
+<td>1-100</td>
+</tr>
+<tr>
+<td>Attempt window</td>
+<td>900 seconds</td>
+<td>1-86400</td>
+</tr>
+<tr>
+<td>Block duration</td>
+<td>600 seconds</td>
+<td>1-86400</td>
+</tr>
+<tr>
+<td>Block repeat offenders longer (1 hour, then 1 day)</td>
+<td>on</td>
+<td></td>
+</tr>
+<tr>
+<td>Limit password reset mails</td>
+<td>on</td>
+<td></td>
+</tr>
+<tr>
+<td>XML-RPC only with application passwords</td>
+<td>off</td>
+<td></td>
+</tr>
+<tr>
+<td>Notify the administrator by e-mail, at most once an hour</td>
+<td>off</td>
+<td></td>
+</tr>
+<tr>
+<td>Answer for blocked requests</td>
+<td>short message</td>
+<td>short message, 404 page of the theme, redirect to the home page</td>
+</tr>
+<tr>
+<td>Delete all data on uninstall</td>
+<td>off</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The attempt window starts with the first failed login and is not
+extended. A successful login clears the failures of that account
+only</li>
+<li>Within 15 minutes an address can request at most 5 password reset
+mails, and an account gets at most 20. Requests that another website
+sends from the browser of a visitor do not use up the 5 of the visitor;
+they have 5 of their own</li>
+<li>Addresses that are not public, and those of Cloudflare servers,
+usually belong to a proxy that stands for many visitors and is not
+declared. For them the attempt window is 60 seconds as long as you have
+not changed it, and repeated blocks do not get longer</li>
+<li>IPv6 addresses are counted and blocked per /64 range, because every
+subscriber has at least that many</li>
+<li>If one account has 20 failed logins (4 × the maximum) within one
+attempt window, from whatever addresses, every address that fails twice
+on it is blocked. Addresses that stand for many visitors are excepted.
+The account itself is never locked</li>
+<li>Wrong application passwords at the REST API have a counter of their
+own. When the maximum is reached, the address cannot use application
+passwords there for the block duration; the login page stays open, and
+the address does not appear in the list of blocks. Only
+<em>different</em> passwords for an existing account count, and the
+first one per account is free, so a directory password that the browser
+sends with every request, or a client with a revoked password, does no
+harm</li>
+<li>An address blocked at the login page cannot use application
+passwords at the REST API either, unless it seems to stand for many
+visitors. Public content stays available. A forwarding header can make
+an address seem so, which avoids both limits at the REST API, but never
+the block at the login page; application passwords are too long to be
+guessed in any case</li>
+<li>Logins through XML-RPC that another website sends from the browser
+of a visitor are refused without checking the password, and they are not
+counted. Otherwise any website could have the address of its visitors
+blocked at your login page. The browser gives such requests away with
+the headers <code>Sec-Fetch-Site</code> and <code>Origin</code>; without
+HTTPS there is only the latter. Apps, scripts and services such as
+Jetpack do not send them and work as before. If you run a browser app of
+your own on another domain or subdomain that logs in through XML-RPC,
+let it in with the filter
+<code>jpkcom_hide_login_foreign_xmlrpc</code></li>
+<li>Failed logins that another website sends through your login page or
+another login form are counted separately, with the same maximum, window
+and block durations. The browser gives them away in the same way. When
+the maximum is reached, only logins sent by other websites are refused
+for this address, and the visitor can still log in at your site. A login
+form of your own on another domain or subdomain keeps working, since the
+password is checked until then. Such a refusal is not in the list of
+blocks; it ends by itself, and “Clear All Blocked IPs” on the settings
+page lifts it at once, also while the list is empty. For a single
+address there is
+<code>wp jpkcom-hide-login blocked remove &lt;ip&gt;</code>. Scripts can
+pretend to be such a website; that gives them the same number of
+attempts once more, not an unlimited one. A block of the address refuses
+both kinds</li>
+<li>Blocked addresses are listed with their remaining time and can be
+unblocked one by one or all at once</li>
+</ul>
+<h4 id="ip-whitelist">IP whitelist</h4>
+<p>Whitelisted addresses are never blocked and can open
+<code>wp-login.php</code> directly. Enter an address or a CIDR range
+and, if you like, a note:</p>
+<ul>
+<li>Single address: <code>192.0.2.10</code> or
+<code>2001:db8::10</code></li>
+<li>Range: <code>192.0.2.0/24</code> (192.0.2.0 - 192.0.2.255) or
+<code>2001:db8:1::/48</code></li>
+</ul>
+<p>Ranges that cover every address (<code>/0</code>) are refused.
+Requests from the server itself are exempt as long as no proxy is
+involved.</p>
+<h4 id="multisite">Multisite</h4>
+<p>The plugin is always active for the whole network. Brute force
+protection, blocked addresses and the whitelist apply network-wide,
+because user accounts do. They are managed under <strong>Network Admin →
+Settings → Hide Login (Network)</strong>.</p>
+<p>The slug can be set there for all sites. If the field is empty, every
+site uses its own from <strong>Settings → Hide Login</strong>.</p>
+<h4 id="wp-cli-commands">WP-CLI commands</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Status and configuration</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login status</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login status <span class="at">--format</span><span class="op">=</span>json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Test the login URL and look for places that disclose it (exit status 1 if found)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login check</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Login slug</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login get-slug</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login set-slug my-entrance</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login set-slug my-entrance <span class="at">--network</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Whitelist</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login whitelist list</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login whitelist add 192.0.2.0/24 <span class="at">--note</span><span class="op">=</span><span class="st">&quot;Office&quot;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login whitelist remove 192.0.2.0/24</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Blocked addresses</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login blocked list</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login blocked remove 192.0.2.10</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login blocked clear</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Settings; without a value the current one is shown</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection max-attempts 10</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection attempt-window 1800</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection block-duration 1800</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection escalation 0</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection limit-reset-mails 0</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection xmlrpc-app-passwords-only 1</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection notify 1</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection blocked-response theme</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login protection delete-data 1</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove expired data now (also runs every hour)</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ex">wp</span> jpkcom-hide-login cleanup</span></code></pre></div>
+<h4 id="abilities-api-ai-agents-mcp">Abilities API (AI agents, MCP)</h4>
+<p>The plugin registers one read-only ability,
+<code>jpkcom-hide-login/get-status</code>, for the Abilities API of
+WordPress. It answers whether the masking is active, what the last
+self-test found, which settings apply, how many addresses are
+whitelisted and blocked, and which problems the plugin sees, for example
+an undeclared proxy.</p>
+<ul>
+<li><strong>The answer contains neither the login URL nor any
+address</strong>, not even in the description of a problem. The one
+thing it does say is whether the default slug is still in use, since
+that one is public knowledge anyway</li>
+<li>Only administrators may run it (<code>manage_options</code>), on
+Multisite only network administrators
+(<code>manage_network_options</code>). As with every ability offered
+over REST, logged-in users can read its description, and anybody can
+find out that it exists, but not what it answers</li>
+<li>It changes nothing. There is no ability that does; for that there is
+WP-CLI</li>
+<li>Its texts are in English in every language, because agents read
+them</li>
+</ul>
+<p><code>define( 'JPKCOM_HIDE_LOGIN_ABILITIES', false );</code> in
+<code>wp-config.php</code> removes it. To withdraw it only from AI
+agents connected through MCP, or to demand another capability, use the
+filters below.</p>
+<h4 id="constants-in-wp-config.php">Constants in wp-config.php</h4>
+<p>Add them before the line
+<code>/* That's all, stop editing! */</code>. None of them is
+required.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Login slug; takes priority over everything in the database</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_SLUG&#39;</span><span class="ot">,</span> <span class="st">&#39;my-entrance&#39;</span> )<span class="ot">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Switch the masking off: wp-login.php works again, the brute force protection stays</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_DISABLE&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Proxies whose forwarded header may be believed</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_TRUSTED_PROXIES&#39;</span><span class="ot">,</span> <span class="st">&#39;10.0.0.5, 2001:db8::/48&#39;</span> )<span class="ot">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Header in which these proxies state the visitor address, default X-Forwarded-For</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_CLIENT_IP_HEADER&#39;</span><span class="ot">,</span> <span class="st">&#39;X-Real-IP&#39;</span> )<span class="ot">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Do not exempt requests from the server itself, e.g. on shared hosting.</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Not behind a proxy on the same server that you have not declared</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_TRUST_LOCALHOST&#39;</span><span class="ot">,</span> <span class="kw">false</span> )<span class="ot">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">// Write a line to the PHP error log for every block, e.g. for fail2ban</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_LOG_BLOCKS&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">// Let other plugins finish loading before the login page is served. Read</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">// &quot;A captcha or another login plugin does nothing at the slug&quot; first</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_SERVE_LATE&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">// Answer 401 instead of redirecting visitors from the REST API to the login page.</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">// Read &quot;Another plugin tells visitors the login URL&quot; first</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_BLOCK_REST_REDIRECT&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">// Do not offer the status to AI agents and other clients of the Abilities API</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_ABILITIES&#39;</span><span class="ot">,</span> <span class="kw">false</span> )<span class="ot">;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">// Slug as long as none has been saved</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_DEFAULT_SLUG&#39;</span><span class="ot">,</span> <span class="st">&#39;my-entrance&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<h4 id="hooks">Hooks</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jpkcom_hide_login_failed_login</code></td>
+<td>action</td>
+<td>A failed login was counted:
+<code>$ip, $username, $attempts, $limit</code>. Not fired for logins
+sent by another website, so that nothing bans the visitor for them.
+WordPress itself fires <code>wp_login_failed</code> for these too</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_ip_blocked</code></td>
+<td>action</td>
+<td>An address was blocked:
+<code>$ip, $duration, $level, $username</code>. Not fired when only
+logins sent by other websites are refused</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_account_under_attack</code></td>
+<td>action</td>
+<td>An account is attacked from many addresses:
+<code>$username, $count</code></td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_trusted_proxies</code></td>
+<td>filter</td>
+<td>List of trusted proxies</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_client_ip_header</code></td>
+<td>filter</td>
+<td>Header with the visitor address</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_trust_localhost</code></td>
+<td>filter</td>
+<td>Whether requests from the server itself are exempt</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_foreign_xmlrpc</code></td>
+<td>filter</td>
+<td>Whether an XML-RPC login is refused because another website sent it:
+<code>$foreign, $origin</code>. Return <code>false</code> only for the
+<code>$origin</code> of an app of your own</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_block_auth_redirect</code></td>
+<td>filter</td>
+<td>Return <code>false</code> to let <code>auth_redirect()</code> lead
+visitors to the login page. Default <code>true</code>, except for a home
+page that asks for a login</td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_ability_capability</code></td>
+<td>filter</td>
+<td>Capability needed to run the ability:
+<code>$capability, $ability</code></td>
+</tr>
+<tr>
+<td><code>jpkcom_hide_login_ability_meta</code></td>
+<td>filter</td>
+<td>Where the ability is offered: <code>$meta, $ability</code>.
+<code>$meta['mcp']['public'] = false</code> withdraws it from MCP
+clients, <code>$meta['show_in_rest'] = false</code> from REST</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="faq">FAQ</h2>
+<h3 id="i-cant-find-the-login-page-any-more">I can’t find the login page
+any more!</h3>
+<p>The quickest way is a line in <code>wp-config.php</code>, by FTP or
+in the file manager of your host:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_SLUG&#39;</span><span class="ot">,</span> <span class="st">&#39;my-entrance&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<p>The login page is then at
+<code>https://yourdomain.com/my-entrance/</code>, whatever is stored in
+the database. If that address does not work either, try
+<code>https://yourdomain.com/?my-entrance</code>, which needs no rewrite
+rules. To get <code>wp-login.php</code> back instead:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_DISABLE&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span></code></pre></div>
+<p>Remove the line again when you are done.</p>
+<p>Other ways:</p>
+<ul>
+<li><strong>WP-CLI:</strong> <code>wp jpkcom-hide-login get-slug</code>
+shows the slug, <code>wp jpkcom-hide-login set-slug my-entrance</code>
+sets a new one</li>
+<li><strong>Database</strong> (adjust the table prefix
+<code>wp_</code>):
+<code>SELECT option_value FROM wp_options WHERE option_name = 'jpkcom_hide_login_slug';</code>
+No row means that the default <code>jpkcom-login</code> applies. On
+Multisite a network-wide slug takes priority:
+<code>SELECT meta_value FROM wp_sitemeta WHERE meta_key = 'jpkcom_hide_login_network_slug';</code></li>
+<li><strong>FTP:</strong> rename the folder
+<code>/wp-content/plugins/jpkcom-hide-login/</code>, and
+<code>wp-login.php</code> works again. This also switches off the brute
+force protection</li>
+</ul>
+<h3 id="im-blocked-after-too-many-failed-logins">I’m blocked after too
+many failed logins!</h3>
+<p>The login page says how long the block lasts: 10 minutes the first
+time, an hour the second time within a day, then a day. Other ways
+out:</p>
+<ul>
+<li>Use another connection, for example your phone without Wi-Fi. Blocks
+apply to addresses, not to accounts</li>
+<li><strong>WP-CLI:</strong>
+<code>wp jpkcom-hide-login blocked remove YOUR.IP.ADDRESS</code> or
+<code>wp jpkcom-hide-login blocked clear</code></li>
+<li><strong>Database</strong> (adjust the table prefix <code>wp_</code>;
+no effect with a persistent object cache such as Redis):</li>
+</ul>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> wp_options</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> option_name <span class="kw">LIKE</span> <span class="st">&#39;\_transient\_jpkcom\_hide\_login\_%&#39;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> option_name <span class="kw">LIKE</span> <span class="st">&#39;\_transient\_timeout\_jpkcom\_hide\_login\_%&#39;</span>;</span></code></pre></div>
+<p>On Multisite the data is in <code>wp_sitemeta</code>:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> wp_sitemeta</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> meta_key <span class="kw">LIKE</span> <span class="st">&#39;\_site\_transient\_jpkcom\_hide\_login\_%&#39;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> meta_key <span class="kw">LIKE</span> <span class="st">&#39;\_site\_transient\_timeout\_jpkcom\_hide\_login\_%&#39;</span>;</span></code></pre></div>
+<p>Do not edit the whitelist via SQL.
+<code>jpkcom_hide_login_ip_whitelist</code> is a serialized PHP array;
+any other format, such as JSON, makes every entry ineffective.</p>
+<h3 id="my-site-is-behind-a-proxy-or-cdn.-what-do-i-have-to-do">My site
+is behind a proxy or CDN. What do I have to do?</h3>
+<p>Behind a reverse proxy, a load balancer, a CDN or a container router
+WordPress sees the address of the proxy, not that of the visitor. A few
+wrong passwords from anywhere then block everybody, or nobody can be
+blocked at all. The settings page usually tells you if that is the case.
+If a proxy with a public address outside Cloudflare sends only
+<code>X-Forwarded-For</code>, you get a hint instead of a warning,
+because anybody can send that header. A proxy that sends no such header
+at all cannot be recognised. So check under <strong>IP
+Whitelist</strong> whether <strong>Your Current IP</strong> really is
+your own address.</p>
+<p>The best solution is to let the web server restore the visitor
+address (<code>mod_remoteip</code> for Apache,
+<code>ngx_http_realip_module</code> for nginx). Everything in WordPress
+then sees the right one and you need no setting here.</p>
+<p>Otherwise declare the proxy in <code>wp-config.php</code>:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_TRUSTED_PROXIES&#39;</span><span class="ot">,</span> <span class="st">&#39;10.0.0.5&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<ul>
+<li><strong>nginx, Traefik, HAProxy, Docker:</strong> enter the address
+or range from which the proxy connects, for example
+<code>172.18.0.0/16</code>. The proxy has to send
+<code>X-Forwarded-For</code>; for nginx that is
+<code>proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</code></li>
+<li><strong>Proxy on the same server:</strong>
+<code>127.0.0.1, ::1</code>. If it connects through a Unix socket:
+<code>unix:</code></li>
+<li><strong>Cloudflare:</strong> enter <a
+href="https://www.cloudflare.com/ips/">its address ranges</a>.
+<code>X-Forwarded-For</code> is sufficient</li>
+<li><strong>Cloudflare in front of a proxy of your own:</strong> enter
+both, the ranges of Cloudflare and the address of your proxy</li>
+</ul>
+<p>Only list proxies you control or trust: they may state any visitor
+address. <code>X-Real-IP</code>, <code>CF-Connecting-IP</code> and
+similar headers are believed only if you name one with
+<code>JPKCOM_HIDE_LOGIN_CLIENT_IP_HEADER</code>. Do that only if every
+declared proxy overwrites this header; a proxy that passes it on
+unchanged lets visitors choose their address. If a declared proxy sends
+only a header you have not named, failed logins are not counted, because
+a block would hit everybody; the settings page says so.</p>
+<h3 id="what-do-visitors-see-at-wp-login.php">What do visitors see at
+wp-login.php?</h3>
+<p>By default a short “Page not found” with status 404. In the settings
+you can choose the 404 page of your theme or a redirect to the home page
+instead.</p>
+<h3 id="do-rest-api-ajax-and-woocommerce-keep-working">Do REST API, AJAX
+and WooCommerce keep working?</h3>
+<p>Yes. The REST API, <code>admin-ajax.php</code>,
+<code>admin-post.php</code> and the AJAX requests of WooCommerce are not
+blocked. The login, registration and password forms of WooCommerce stay
+where they are; failed logins there are counted like all others.</p>
+<h3
+id="are-wp-adminload-scripts.php-and-load-styles.php-still-reachable">Are
+wp-admin/load-scripts.php and load-styles.php still reachable?</h3>
+<p>With WordPress 7.2 and later this no longer matters: both files
+answer every request with <code>410 Gone</code>.</p>
+<p>Before WordPress 7.2 they are, and no plugin can change that, because
+both files do not load WordPress. They serve concatenated core scripts
+and reveal neither your slug nor any account. If you want them gone, do
+it in the web server. Only wp-admin uses them, so restricting them to
+logged-in sessions is safe.</p>
+<p>nginx - the check has to be in the block that runs PHP, so copy the
+<code>fastcgi_*</code> lines from your existing one:</p>
+<pre class="nginx"><code>location ~ ^/wp-admin/load-(scripts|styles)\.php$ {
+    if ($http_cookie !~* &quot;wordpress_logged_in_&quot;) {
+        return 404;
+    }
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_pass unix:/run/php/php-fpm.sock;
+}</code></pre>
+<p>Apache, <code>.htaccess</code> in <code>wp-admin/</code>:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode apache"><code class="sourceCode apache"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;FilesMatch</span><span class="at"> &quot;^load-(scripts|styles)\.php$&quot;</span><span class="fu">&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">RewriteEngine</span><span class="ch"> </span><span class="kw">On</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    RewriteCond<span class="st"> %{HTTP_COOKIE} !wordpress_logged_in_ [NC]</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    RewriteRule<span class="st"> .* - [R=404,L]</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;/FilesMatch&gt;</span></span></code></pre></div>
+<h3 id="do-mails-contain-the-right-links">Do mails contain the right
+links?</h3>
+<p>Yes. Password reset mails and the welcome mails for new users and
+sites use your login URL. Two kinds of mail deliberately contain
+<code>wp-login.php</code>: confirmations of privacy requests, because
+they go to people who need not know your slug, and the recovery link
+WordPress sends after a fatal error, because WordPress processes it only
+there. Both links work.</p>
+<h3 id="can-i-use-fail2ban">Can I use fail2ban?</h3>
+<p>Yes. Set <code>JPKCOM_HIDE_LOGIN_LOG_BLOCKS</code>, and the PHP error
+log gets a line such as
+<code>[JPKCom Hide Login] blocked ip=203.0.113.7 duration=600 level=1</code>
+for every block. A filter for it:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode ini"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Definition]</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">failregex </span><span class="ot">=</span><span class="st"> \[JPKCom Hide Login\] blocked ip=&lt;ADDR&gt; duration=</span></span></code></pre></div>
+<p>Set <code>maxretry = 1</code> in the jail. The plugin writes one line
+per block, not per failed login, so with the usual default of 5 fail2ban
+would practically never ban anyone. When only logins sent by other
+websites are refused, there is no line, because fail2ban would lock out
+a visitor who has done nothing.</p>
+<h3 id="does-the-plugin-store-personal-data">Does the plugin store
+personal data?</h3>
+<p>Failed logins are counted with salted hashes of address and user
+name, which expire with the attempt window. Blocked addresses are stored
+in plain text for the duration of the block, at most 24 hours with the
+default settings, so that administrators can see them. Expired entries
+are deleted by an hourly cleanup. Whitelisted addresses stay until you
+remove them. With <code>JPKCOM_HIDE_LOGIN_LOG_BLOCKS</code> blocked
+addresses are also written to the PHP error log, and the optional
+notification mail names addresses that were blocked repeatedly. Under
+<strong>Settings → Privacy</strong> you find a suggested text for your
+privacy policy.</p>
+<h3 id="what-happens-to-my-settings-if-i-delete-the-plugin">What happens
+to my settings if I delete the plugin?</h3>
+<p>They stay, so that a reinstallation uses the same slug. Enable
+<strong>Delete all settings</strong> beforehand if you want them
+removed.</p>
+<h3 id="can-i-use-it-together-with-other-security-plugins">Can I use it
+together with other security plugins?</h3>
+<p>Generally yes, but only one plugin should hide the login URL, and
+only one should limit login attempts. The rest can be combined, for
+example <a
+href="https://github.com/JPKCom/jpkcom-harden-trim">jpkcom-harden-trim</a>.</p>
+<hr />
+<h3 id="troubleshooting">Troubleshooting</h3>
+<h4 id="the-login-page-shows-404">The login page shows 404</h4>
+<p>Open <code>https://yourdomain.com/?your-slug</code>. If that works,
+the rewrite rules are missing: go to <strong>Settings →
+Permalinks</strong> and click <strong>Save Changes</strong>.</p>
+<h4 id="the-login-page-reloads-without-an-error">The login page reloads
+without an error</h4>
+<p>Usually the login page is cached. The plugin tells caches not to
+store it, but some caches in front of WordPress ignore that: exclude
+your slug there.</p>
+<h4 id="the-login-url-shows-up-somewhere-public">The login URL shows up
+somewhere public</h4>
+<p>Run <code>wp jpkcom-hide-login check</code>, or search the source
+code of your pages for the slug. Usually it is a login link in a menu, a
+widget (<strong>Meta</strong>, <strong>Login/out</strong> block) or the
+theme.</p>
+<h4
+id="a-page-of-another-plugin-used-to-lead-visitors-to-the-login-page-and-now-shows-404">A
+page of another plugin used to lead visitors to the login page and now
+shows 404</h4>
+<p>The plugin stops such redirects because they disclose the login URL.
+The only exception is a home page that asks for a login, as on a
+members’ site. If you want all pages to lead to the login and accept
+that the address becomes known:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_hide_login_block_auth_redirect&#39;</span><span class="ot">,</span> <span class="st">&#39;__return_false&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<h4 id="another-plugin-tells-visitors-the-login-url">Another plugin
+tells visitors the login URL</h4>
+<p><code>wp jpkcom-hide-login check</code> finds the usual cases, among
+them the MCP server of AI Engine and the cart page of WooCommerce. It
+usually cannot see the checkout page, because WooCommerce sends visitors
+with an empty cart back to the cart; with the checkout block, that page
+contains the login URL as well. Password, captcha and the brute force
+protection still apply; only the address is known then. What can be done
+depends on the way:</p>
+<ul>
+<li><strong>Redirects from the REST API</strong>, as with the OAuth
+login of AI Engine, ActivityPub or IndieAuth:
+<code>define( 'JPKCOM_HIDE_LOGIN_BLOCK_REST_REDIRECT', true );</code> in
+<code>wp-config.php</code> answers visitors with “Please log in to this
+website first” and status 401 instead. Browsers that are logged in are
+redirected as before
+<ul>
+<li>A plugin that answers such an address before the REST API of
+WordPress has started, for example miniOrange OAuth Server, is not
+covered. Try the address in a private window</li>
+<li>Whoever connects an app has to be logged in to WordPress in the same
+browser first. Existing connections do not need the redirect, until they
+have to be authorised anew</li>
+<li>Logins with another provider (social login, single sign-on) that
+return through the REST API stop working. Try them before you rely on
+the switch</li>
+</ul></li>
+<li><strong>Redirects on the front end</strong> are not stopped, because
+plugins for members’ sites, registrations and the redirect after a
+logout need them</li>
+<li><strong>Texts in a page or in public data</strong>, such as the cart
+block of WooCommerce or the client configuration of ActivityPub, cannot
+be stopped by this plugin</li>
+</ul>
+<h4 id="a-captcha-or-another-login-plugin-does-nothing-at-the-slug">A
+captcha or another login plugin does nothing at the slug</h4>
+<p>The login page is served before most plugins have finished loading,
+so that no maintenance or members-only plugin can come first and lock
+you out. A plugin that attaches its field <strong>and its check</strong>
+to the login only on the <code>init</code> hook is skipped at the slug
+without a message. If your captcha or single sign-on is missing there,
+look for an update of that plugin (CreaCaptcha needs a version later
+than 1.3.2), or set:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;JPKCOM_HIDE_LOGIN_SERVE_LATE&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span></code></pre></div>
+<p>The login page is then served after all plugins have loaded, as
+<code>wp-login.php</code> is without this plugin.
+<code>wp-login.php</code> and <code>wp-admin</code> are blocked as
+before. Before you log out, open the login URL in a private window: a
+plugin for maintenance, redirects or members-only access that recognises
+the login page by <code>wp-login.php</code> in the address, or by
+<code>is_login()</code>, does not recognise your slug and may answer in
+its place. <code>wp jpkcom-hide-login check</code>, the dashboard and
+Site Health warn if the server does not get the login page at your slug.
+Repeat the test when you later activate a plugin for maintenance,
+redirects or members-only access: after a successful test the dashboard
+does not check again because of a new plugin, whereas <code>check</code>
+and Site Health test every time you run them. If you are locked out,
+remove the line again.</p>
+<h4 id="something-else-does-not-work">Something else does not work</h4>
+<p>Set <code>define( 'WP_DEBUG_LOG', true );</code> and
+<code>define( 'WP_DEBUG', true );</code> in <code>wp-config.php</code>
+and look into <code>/wp-content/debug.log</code>. Please report problems
+on <a
+href="https://github.com/JPKCom/jpkcom-hide-login/issues">GitHub</a>,
+without your login URL.</p>
+<hr />
+<h3 id="technical-details">Technical Details</h3>
+<h4 id="files">Files</h4>
+<pre><code>jpkcom-hide-login/
+├── jpkcom-hide-login.php          # Bootstrap
+├── uninstall.php                  # Removes data when the plugin is deleted
+└── includes/
+    ├── class-settings.php         # Options and short-lived data
+    ├── class-slug.php             # Which slug applies, validation, login URL
+    ├── class-ip-manager.php       # Visitor address, whitelist, blocks
+    ├── class-login-protection.php # Counting and blocking
+    ├── class-mask-login.php       # Serving and hiding the login page
+    ├── class-health.php           # Self-test, warnings, Site Health
+    ├── class-abilities.php        # Status for the Abilities API
+    ├── class-admin-settings.php   # Settings pages
+    ├── class-wp-cli.php           # WP-CLI commands
+    └── class-plugin-updater.php   # GitHub-based updates</code></pre>
+<h4 id="database">Database</h4>
+<p>Options start with <code>jpkcom_hide_login_</code>. On Multisite all
+except the slug, the activation notice and the self-test result of a
+site are network options.</p>
+<ul>
+<li><code>slug</code>, <code>network_slug</code> - login slug of the
+site and of the network</li>
+<li><code>max_attempts</code>, <code>attempt_window</code>,
+<code>block_duration</code>, <code>escalation</code>,
+<code>limit_reset_mails</code>, <code>xmlrpc_app_passwords_only</code>,
+<code>notify</code>, <code>blocked_response</code>,
+<code>delete_data</code> - settings</li>
+<li><code>ip_whitelist</code>, <code>whitelist_notes</code> -
+whitelist</li>
+<li><code>version</code>, <code>block_generation</code>,
+<code>selftest</code>, <code>notice_shown</code>,
+<code>network_notice_shown</code> - internal</li>
+</ul>
+<p>Transients, also with this prefix, hold everything that expires:
+<code>block_…</code> and <code>block_index</code> (blocked addresses),
+<code>attempts_…</code>, <code>account_…</code>, <code>strikes_…</code>,
+<code>resets_…</code>, <code>tried_…</code> (counters with hashed
+names), <code>notified</code> and <code>message_…</code>. Expired ones
+are removed every hour.</p>
+<h4 id="verifying-a-download">Verifying a download</h4>
+<p>Every release contains a SHA-256 checksum, which the built-in updater
+verifies before it installs anything. Releases from 1.3.0 on also have a
+signed proof that the ZIP was built by the workflow of this
+repository:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> attestation verify jpkcom-hide-login.zip <span class="at">--repo</span> JPKCom/jpkcom-hide-login</span></code></pre></div>
+<h4 id="requirements">Requirements</h4>
+<ul>
+<li>PHP 8.3 or later, tested up to 8.6</li>
+<li>WordPress 6.9 or later, tested up to 7.2</li>
+</ul>
+<hr />
+<h2 id="changelog">Changelog</h2>
+<h3 id="section">1.5.1</h3>
+<p>There is nothing to do when updating. Only a browser app on another
+domain or subdomain that logs in through XML-RPC has to be let in, see
+below.</p>
+<ul>
+<li><strong>Fixed:</strong> any website could lock its visitors out of
+your login page. It only had to make their browser send five XML-RPC
+requests with a wrong password; the login page then was closed for their
+address, at first for 10 minutes. The setting “XML-RPC only with
+application passwords” did not help. XML-RPC logins sent by another
+website are now refused without checking the password, and they are not
+counted. Apps, scripts and services such as Jetpack work as before, and
+their failed logins are still counted</li>
+<li><strong>Fixed:</strong> the same was possible through the login page
+if the website knew its address, and through login forms on the front
+end such as that of WooCommerce. Failed logins sent by another website
+now have a counter of their own. When it is full, only such logins are
+refused, and visitors can still log in at your site. Login forms of your
+own on another domain or subdomain keep working</li>
+<li><strong>Fixed:</strong> another website could use up the password
+reset mails of its visitors, who then could not request one for 15
+minutes. Its requests are now counted separately. The limit per account
+stays the same for all</li>
+<li><strong>Changed:</strong> the hooks
+<code>jpkcom_hide_login_failed_login</code> and
+<code>jpkcom_hide_login_ip_blocked</code>, the line for fail2ban and the
+notification about repeated blocks leave out logins sent by other
+websites. Otherwise a firewall would lock out the visitor instead</li>
+<li><strong>Changed:</strong> the button “Clear All Blocked IPs” is
+always there, not only while an address is listed, because it also lifts
+refusals that are not in the list: of logins sent by other websites, and
+of application passwords.
+<code>wp jpkcom-hide-login blocked clear</code> says so too</li>
+<li><strong>Added:</strong> the filter
+<code>jpkcom_hide_login_foreign_xmlrpc</code>, for a browser app of your
+own on another domain or subdomain</li>
+<li><strong>Fixed:</strong> every JPKCom plugin looked up the address of
+the update server on every page view. That normally takes milliseconds,
+but while the name service (DNS) of the server did not answer, each
+plugin delayed every page by up to ten seconds. The lookup now only
+happens when updates are actually requested (updater 1.5.2)</li>
+<li><strong>Fixed:</strong> after a failed request to the update server,
+“View details” and a clicked update of a JPKCom plugin were refused for
+up to an hour with a message about a failed security verification, and
+<code>wp plugin update &lt;plugin&gt;</code> answered “already updated”.
+All three now ask the server again, and say that the update information
+is not available if that is the reason;
+<code>wp plugin update &lt;plugin&gt;</code> then ends with an error
+(exit code 1) instead of success. The checksum check of every package is
+unchanged</li>
+<li><strong>Added:</strong> “Check again” on the Updates screen now also
+asks for new versions of the JPKCom plugins. Until now a new release
+could take up to 30 hours to appear there</li>
+</ul>
+<h3 id="section-1">1.5.0</h3>
+<p>Nothing changes for visitors or at the login page unless you set one
+of the new switches. <code>wp jpkcom-hide-login check</code> requests
+more addresses and may therefore report a disclosure it used to
+miss.</p>
+<ul>
+<li><strong>Added:</strong>
+<code>JPKCOM_HIDE_LOGIN_BLOCK_REST_REDIRECT</code>. Plugins with an
+OAuth or MCP server redirect visitors from the REST API to the login
+page, so a single request to a public address told the login URL. With
+the switch the REST API of WordPress answers with status 401 and asks
+them to log in first. Off by default, because connecting an app while
+logged out relies on that redirect</li>
+<li><strong>Added:</strong> <code>JPKCOM_HIDE_LOGIN_SERVE_LATE</code>
+serves the login page after all other plugins have loaded. Captcha and
+single sign-on plugins that attach themselves to the login on
+<code>init</code> had no effect at the slug. Off by default, because
+plugins for maintenance or members-only access may then come first</li>
+<li><strong>Changed:</strong> <code>wp jpkcom-hide-login check</code>
+also requests the cart and checkout pages of WooCommerce (the latter is
+usually redirected to the cart) and the MCP login of AI Engine</li>
+<li><strong>Documentation:</strong> the README said that redirects to
+the login page are stopped. That applies to those of WordPress itself,
+not to those of other plugins</li>
+</ul>
+<h3 id="section-2">1.4.0</h3>
+<p>Nothing changes for visitors or at the login page, and there is
+nothing to do when updating.</p>
+<ul>
+<li><strong>Added:</strong> the read-only ability
+<code>jpkcom-hide-login/get-status</code> for the Abilities API of
+WordPress. AI agents and other clients of administrators can ask whether
+masking and brute force protection work and which problems the plugin
+sees. The answer contains neither the login URL nor any address.
+<code>JPKCOM_HIDE_LOGIN_ABILITIES</code> removes it</li>
+<li><strong>Added:</strong> the filters
+<code>jpkcom_hide_login_ability_capability</code> and
+<code>jpkcom_hide_login_ability_meta</code></li>
+<li><strong>Changed:</strong> the warning about a whitelist entry that
+ends in <code>/0</code> no longer claims that it covers every address;
+it covers those of IPv4 or of IPv6</li>
+</ul>
+<h3 id="section-3">1.3.1</h3>
+<p>Completes the brute force protection of 1.3.0. No settings change,
+and there is nothing to do when updating.</p>
+<ul>
+<li><strong>Added:</strong> guessing application passwords at the REST
+API is limited. After too many wrong ones the address cannot use
+application passwords there for the block duration; the login page is
+not affected. Sending the same wrong credentials over and over does not
+count, so directory passwords and clients with a revoked password do no
+harm</li>
+<li><strong>Changed:</strong> an address blocked at the login page
+cannot use application passwords at the REST API either. Up to 1.3.0
+that applied only to XML-RPC. Addresses that stand for many visitors are
+excepted</li>
+<li><strong>Added:</strong> the settings page gives a hint if a request
+names another public address only in <code>X-Forwarded-For</code>, which
+may mean an undeclared proxy</li>
+<li><strong>Changed:</strong> expired blocks and counters are deleted
+from the database every hour instead of once a day, and expired
+addresses also leave the list of blocks</li>
+<li><strong>Documentation:</strong> fail2ban needs
+<code>maxretry = 1</code>; what the settings page can and cannot
+recognise about proxies; where blocked addresses are stored</li>
+</ul>
+<h3 id="section-4">1.3.0</h3>
+<p>A large release: it closes several ways to find out the login URL,
+makes the plugin work in setups where it used to lock everybody out, and
+reworks the brute force protection. Settings and slug are kept.</p>
+<h4 id="please-note-when-updating">Please note when updating</h4>
+<ul>
+<li>If your proxy sends the visitor address in
+<code>CF-Connecting-IP</code> or <code>X-Real-IP</code> and
+<strong>not</strong> in <code>X-Forwarded-For</code>, name that header
+with <code>JPKCOM_HIDE_LOGIN_CLIENT_IP_HEADER</code>. Until then failed
+logins are not counted there, and the settings page shows a warning.
+Only sites that use <code>JPKCOM_HIDE_LOGIN_TRUSTED_PROXIES</code> are
+affected. With Cloudflare in front of a proxy of your own, declare
+both</li>
+<li>Failed logins are now counted for 15 minutes instead of 60 seconds,
+unless you have saved a value of your own or the address probably stands
+for many visitors (non-public addresses, Cloudflare). Repeated blocks
+last an hour, then a day; this can be switched off</li>
+<li>Multisite: protection settings and whitelist now apply to the whole
+network. Those of the main site are taken over; the network settings
+page lists whitelist entries of other sites for review</li>
+<li>Addresses that are blocked at the moment of the update are released
+once</li>
+<li><code>auth_redirect()</code> no longer leads anonymous visitors to
+the login page but answers 404, except on a home page that asks for a
+login. See <strong>Troubleshooting</strong> if a page relies on it</li>
+</ul>
+<h4 id="security">Security</h4>
+<ul>
+<li>The login URL was disclosed to anonymous visitors by
+<code>wp-admin/customize.php</code>,
+<code>wp-admin/async-upload.php</code>, two pages of WordPress 7.2
+behind <code>admin-ajax.php</code>, <code>wp-register.php</code> (also
+with punctuation or spaces at the end), the password form of protected
+posts and confirmation mails for privacy requests</li>
+<li>Adding <code>?wc-ajax=1</code> to an address opened
+<code>wp-login.php</code> and <code>wp-admin</code> to everybody. On
+nginx servers without <code>try_files</code>,
+<code>/wp-login.php/admin-ajax.php</code> did the same</li>
+<li>Behind a trusted proxy that is not Cloudflare, visitors could choose
+their address with the header <code>CF-Connecting-IP</code> and so
+switch the protection off. Exactly one header is believed now</li>
+<li>Behind an undeclared proxy on the same server every visitor was
+exempt, because the address of the server itself is whitelisted. This
+exemption now applies only to direct requests</li>
+<li>A successful login reset the failure counter of the address, so
+anyone with an account of their own could guess passwords of others
+without limit. Failures are now counted per account</li>
+<li>IPv6 addresses are counted and blocked per /64 range instead of one
+by one</li>
+<li>Parallel requests could overwrite each other’s blocks; every block
+is now stored separately</li>
+<li>Multisite: the counters applied per site, so every site of a network
+offered new attempts</li>
+<li>An account that is attacked from many addresses gets stricter
+limits</li>
+<li>Password reset mails are limited to 5 within 15 minutes per address
+and 20 per account</li>
+<li>Blocked addresses no longer cause the server to compute password
+hashes</li>
+</ul>
+<h4 id="fixed">Fixed</h4>
+<ul>
+<li>Nobody could log in with plain permalinks, with WordPress in a
+subdirectory, on subsites of a subdirectory network, or with umlauts in
+the slug</li>
+<li>The recovery link WordPress mails after a fatal error did nothing,
+and fatal errors on the login page were not reported</li>
+<li>Links in password reset mails broke for user names with spaces, and
+redirect targets with special characters were mangled</li>
+<li>The network registration page was shown below a 404 page of the
+theme and did not accept entries; welcome mails for new sites contained
+<code>wp-login.php</code></li>
+<li>The language selection of the login page had no effect</li>
+<li>Multisite: <strong>Upgrade Network</strong> reported success but
+left the databases of the sites at the old version</li>
+<li>With a language directory in the home URL, as multilingual plugins
+may add it, the login form was sent to an address that does not
+exist</li>
+<li>After a failed login, merely opening the form showed errors about
+empty fields, and the number of remaining attempts was wrong by one</li>
+<li>The first wrong password after a block had ended renewed it</li>
+<li>The redirect target after logout was overwritten even if it was not
+the login page</li>
+<li>The lost-password page of WooCommerce was replaced by the one of
+WordPress</li>
+<li>IPv6 addresses in the whitelist matched only in one spelling</li>
+<li>Saving a slug that collides with files, directories or WordPress
+addresses is refused, also on the network page and in WP-CLI</li>
+</ul>
+<h4 id="added">Added</h4>
+<ul>
+<li>Constants <code>JPKCOM_HIDE_LOGIN_SLUG</code> and
+<code>JPKCOM_HIDE_LOGIN_DISABLE</code> to get back in without database
+access</li>
+<li>A self-test of the login URL and the address form
+<code>/?your-slug</code>, which needs no rewrite rules</li>
+<li>Site Health test and warnings for the default slug, undeclared
+proxies, whitelist entries that cover everything and other problems</li>
+<li><code>wp jpkcom-hide-login check</code> looks for places that
+disclose the login URL; <code>blocked remove</code>,
+<code>--network</code> and <code>--format=json</code></li>
+<li>Choice of the answer for blocked requests: short message, 404 page
+of the theme or redirect to the home page</li>
+<li>Option to accept only application passwords for XML-RPC</li>
+<li>Optional notification mail, log line for fail2ban and hooks for
+other software</li>
+<li>Unblock single addresses, notes for whitelist entries, <strong>Add
+my current IP</strong>, <strong>E-mail the login URL to me</strong></li>
+<li>Suggested text for the privacy policy, and an uninstall routine that
+removes all data if you want it to</li>
+</ul>
+<h4 id="changed">Changed</h4>
+<ul>
+<li>Releases are built only after all tests have passed, now including
+tests against a real WordPress 6.9 and 7.2 in four layouts, and carry a
+signed proof of origin</li>
+</ul>
+<h3 id="section-5">1.2.14</h3>
+<ul>
+<li>Fixed: <code>wp jpkcom-hide-login blocked clear</code> with nothing
+blocked ended with “Error: Failed to clear blocked IPs.” and exit status
+1, so a script or cron job that clears the list failed whenever it was
+empty. It now says that nothing is blocked and succeeds</li>
+<li>Fixed: <code>wp jpkcom-hide-login whitelist add</code> for an
+address already on the whitelist said it was added; it now says it is
+already whitelisted. <code>whitelist remove</code> for an address that
+is not on the whitelist said “Failed to remove”; it now says the address
+is not on the whitelist (exit status 1 as before)</li>
+<li>Fixed: a JPKCom plugin installed as a Git worktree or submodule,
+where <code>.git</code> is a file rather than a folder, is now
+recognised as a version-control checkout and is no longer offered the
+release package, which would have replaced the working tree. WordPress
+7.2’s own automatic updater checks the same way (updater 1.5.1)</li>
+<li>Changed: <code>Tested up to</code> raised to WordPress 7.2 (tested
+against 7.2-RC6), and tested with WP-CLI 3.0.1</li>
+</ul>
+<h3 id="section-6">1.2.13</h3>
+<ul>
+<li>Changed: with <code>WP_DEBUG</code> on, updater messages in the
+debug log now read <code>JPKCom Plugin Updater: …</code> like those of
+every other JPKCom plugin, instead of
+<code>[JPKCom Hide Login] Updater: …</code>. Nothing else changes for a
+running site: update, checksum and leader logic are untouched (updater
+1.5.0), and the plugin’s own diagnostics keep their prefix. Background:
+the bundled updater is the unmodified JPKCom family copy again. Since
+1.2.7 this plugin’s copy logged through its own helper instead of
+<code>error_log()</code>; that was its only difference, and it had to be
+carried into every updater release by hand</li>
+<li>Note: WordPress Plugin Check now reports the updater’s
+<code>error_log()</code> call, as it does for the other JPKCom plugins;
+the 1.2.7 statement that every finding except
+<code>plugin_updater_detected</code> was cleared no longer applies to
+the updater</li>
+</ul>
+<h3 id="section-7">1.2.12</h3>
+<ul>
+<li>Added: updates for inactive JPKCom plugins. WordPress never runs the
+code of a deactivated plugin, so its own updater never ran and it was
+never offered an update. Every JPKCom plugin now ships updater 1.5.0;
+one copy answers for all installed JPKCom plugins, active or not, with
+the update row, the icon and “View details”. The SHA-256 check applies
+to an inactive plugin exactly as to an active one. On multisite, at
+least one JPKCom plugin must be network-active or active on the main
+site</li>
+<li>Security: the stored list of plugin updates no longer contains
+JPKCom download URLs; they are added back only while a JPKCom updater is
+loaded, so a request without one cannot install an unverified package.
+The checksum check now also verifies a package another plugin supplied
+instead of accepting it, and recognises every GitHub address of a
+release file</li>
+<li>Changed: plugins installed as a Git (or other version-control)
+checkout or in a renamed folder are told about a new release but never
+updated automatically, because an update would delete the checkout or
+the renamed folder. Update information is fetched only for users who can
+update plugins, in WordPress’s update cron and in WP-CLI, never for
+anonymous visitors</li>
+</ul>
+<h3 id="section-8">1.2.11</h3>
+<ul>
+<li>Added: a plugin icon. The update manifest now points WordPress to
+the JPKCom logo, so the Updates screen (Dashboard → Updates) shows it
+next to this plugin instead of the generic pattern wordpress.org
+generates from the slug</li>
+</ul>
+<h3 id="section-9">1.2.10</h3>
+<ul>
+<li>Security: the plugin header now carries
+<code>Update URI: https://github.com/JPKCom/jpkcom-hide-login</code>.
+Without it, WordPress also asks wordpress.org for updates under this
+plugin’s slug, so a same-named plugin published there with a higher
+version would be offered as an update of this one. With the header,
+wordpress.org answers nothing for this plugin and updates come only from
+this repository</li>
+<li>Changed: the updater keeps its manifest cache, its failure marker
+and its fetch lock in site transients. On multisite the network now
+fetches the manifest once instead of once per site; on a single site
+nothing changes. The old per-site entries expire on their own within a
+day</li>
+</ul>
+<h3 id="section-10">1.2.9</h3>
+<ul>
+<li>Changed: the update manifest generator now defaults a missing
+<code>Network:</code> header to false instead of true, matching
+WordPress’ own default. No change for this plugin, which declares
+<code>Network: true</code> explicitly</li>
+<li>CI: the lint and guard workflow now also runs on pushes to
+<code>main</code>. It only covered pull requests, so a direct push with
+bypass rights skipped every check</li>
+<li>Changed: comments, workflow step names and CI output across the
+repository are now English throughout, and the developer notes in
+<code>CLAUDE.md</code> were translated and trimmed. No effect on the
+shipped plugin</li>
+</ul>
+<h3 id="section-11">1.2.8</h3>
+<ul>
+<li>Changed: <code>Tested up to</code> raised to WordPress 7.1</li>
+<li>Changed: the bundled updater’s runtime floor now matches the
+plugin’s own minimum. It bailed out below WordPress 6.8 while the plugin
+header has required 6.9 for several releases, so the check could never
+fire on a supported installation</li>
+<li>Docs: the remaining “WordPress 6.8” requirement statements now say
+6.9, matching the plugin header</li>
+<li>CI: the release manifest’s fallback values for <code>requires</code>
+and <code>tested</code> now say 6.9 and 7.1. They only apply when the
+README metadata cannot be read, but a stale fallback would have
+published a minimum the plugin no longer supports</li>
+</ul>
+<h3 id="section-12">1.2.7</h3>
+<ul>
+<li><strong>Fixed:</strong> a block renewed itself for as long as anyone
+kept trying. A rejected attempt still fired
+<code>wp_login_failed</code>, so the counter grew and
+<code>block_ip()</code> was called again with a fresh full duration —
+the “try again in N minutes” message was untrue and a locked-out
+administrator hitting reload never got back in. Attempts from an already
+blocked IP are no longer counted</li>
+<li><strong>Added:</strong> the settings screen now warns when the
+detected client address is a loopback, private or link-local address and
+no trusted proxy is configured — the case where every visitor shares one
+address (five wrong passwords lock out everybody) or, if that address is
+whitelisted, where the protection is silently off altogether. The notice
+names the <code>JPKCOM_HIDE_LOGIN_TRUSTED_PROXIES</code> line to
+add</li>
+<li><strong>Changed:</strong> the runtime check now requires WordPress
+6.9, matching the <code>Requires at least</code> header, which demanded
+6.9 while the check still let 6.8 through. Both are driven by
+<code>JPKCOM_HIDE_LOGIN_MIN_WP</code> /
+<code>JPKCOM_HIDE_LOGIN_MIN_PHP</code> so they cannot drift apart
+again</li>
+<li><strong>Changed:</strong> cleared every WordPress Plugin Check
+finding except <code>plugin_updater_detected</code>, which is inherent
+to a self-hosted updater — escaping at the point of output, prepared
+statements inline, <code>wp_delete_file()</code> instead of
+<code>unlink()</code>, documented nonce and sanitisation exemptions on
+the request-path parsing that must stay byte-exact</li>
+<li><strong>Removed:</strong> the manual
+<code>load_plugin_textdomain()</code> call. Since WordPress 6.7 the
+textdomain registry loads the plugin’s own <code>/languages</code> just
+in time from the <code>Domain Path</code> header</li>
+<li><strong>Fixed:</strong> the shipped German <code>.l10n.php</code>
+translations stored plural entries as PHP arrays instead of a NUL-joined
+string. WordPress’ translation controller passes that value straight to
+<code>explode()</code>, so on a German site the <em>second</em> failed
+login attempt died with a fatal <code>TypeError</code> — the login page
+returned HTTP 500 and no IP was ever blocked. Both files are regenerated
+with <code>wp i18n make-php</code></li>
+<li><strong>Security:</strong> <code>/wp-signup.php</code> is now
+blocked on single sites too. Core answers it with a redirect to
+<code>wp_registration_url()</code>, which this plugin rewrites to the
+custom slug — so one anonymous request returned the secret login slug in
+the <code>Location</code> header</li>
+<li><strong>Fixed:</strong> the <code>wp_login</code>,
+<code>wp_login_failed</code>, <code>authenticate</code>,
+<code>login_url</code>, <code>logout_url</code>,
+<code>lostpassword_url</code>, <code>logout_redirect</code> and
+<code>site_url</code> callbacks required strictly typed arguments.
+Third-party code that fires these with fewer arguments or a
+<code>null</code> — MainWP Child calls
+<code>do_action( 'wp_login', $user_login )</code> with one argument —
+caused a fatal <code>ArgumentCountError</code> / <code>TypeError</code>.
+All callbacks now accept the foreign shapes and normalise
+internally</li>
+<li><strong>Fixed:</strong> <code>wp jpkcom-hide-login get-slug</code> /
+<code>set-slug</code> did not exist; WP-CLI had registered them as
+<code>get_slug</code> / <code>set_slug</code>. Both are now declared
+with <code>@subcommand</code>, matching the documentation</li>
+<li><strong>Changed:</strong> verbose request tracing moved from
+<code>WP_DEBUG</code> to its own <code>JPKCOM_HIDE_LOGIN_DEBUG</code>
+constant (default off). It used to write ~10 lines per request on any
+<code>WP_DEBUG</code> site, including the request URI and the full
+<code>$_GET</code> of every login attempt — password-reset keys
+included</li>
+</ul>
+<h3 id="section-13">1.2.6</h3>
+<ul>
+<li>Changed: the plugin banners
+(<code>assets/banner-1544x500.avif</code>,
+<code>assets/banner-772x250.avif</code>) are now a plain
+<code>#3c4955</code> surface with no lettering</li>
+</ul>
+<h3 id="section-14">1.2.5</h3>
+<ul>
+<li><strong>Security:</strong> the client IP is now taken from
+<code>REMOTE_ADDR</code>; <code>X-Forwarded-For</code>,
+<code>CF-Connecting-IP</code> and <code>X-Real-IP</code> are only
+believed when the request arrives from a proxy declared via
+<code>JPKCOM_HIDE_LOGIN_TRUSTED_PROXIES</code> or the
+<code>jpkcom_hide_login_trusted_proxies</code> filter. Previously a
+single spoofed header made the plugin see a whitelisted address, which
+disabled both the wp-login.php block and the brute-force protection, and
+allowed an attacker to get someone else’s address blocked</li>
+<li><strong>Security:</strong> the wp-login.php / wp-signup.php block no
+longer relies on a substring test against the raw request URI.
+<code>//wp-login.php</code> and <code>/wp-%6cogin.php</code> bypassed
+it; matching is now done against the script the server actually
+resolved, plus a normalised (decoded, slash-collapsed) path</li>
+<li><strong>Security:</strong> redirects only reveal the custom slug
+while the masked login page is being served or for an authenticated
+request — an anonymous probe no longer receives it in the
+<code>Location</code> header</li>
+<li><strong>Fixed:</strong> the wp-admin block matched any path
+containing “wp-admin”, so a post with a slug such as
+<code>/my-wp-admin-guide/</code> returned 404 for every visitor. It now
+matches the first path segment</li>
+<li><strong>Fixed:</strong> CIDR whitelist entries never matched IPv6
+addresses because <code>ip2long()</code> returns false for them, while
+the admin UI happily accepted IPv6 ranges. Matching now works for both
+families via <code>inet_pton()</code>, and the prefix ceiling depends on
+the family (/128 vs /32)</li>
+<li><strong>Changed:</strong> IP keys are derived with a salted
+<code>hash_hmac( 'sha256', … , wp_salt( 'auth' ) )</code> instead of a
+bare <code>md5()</code>, which was reversible for IPv4 in seconds.
+Existing attempt counters and blocks are invalidated once on
+upgrade</li>
+<li><strong>Added:</strong> <code>tests/test-security.php</code> —
+regression tests for every issue above, each written to fail against the
+previous implementation. Run in CI on every pull request</li>
+</ul>
+<h3 id="section-15">1.2.4</h3>
+<ul>
+<li>Security: update packages are now verified <em>before</em>
+installation — the verified file is handed to WordPress instead of being
+downloaded a second time, so the bytes that were checked are the bytes
+that get installed</li>
+<li>Security: a missing or unfetchable SHA-256 checksum now aborts the
+update instead of installing unverified code (previously it silently
+skipped verification)</li>
+<li>Security: pinned every GitHub Action to a full commit SHA and added
+Dependabot with a 7-day cooldown, so a moved tag can no longer change
+the release build</li>
+<li>Security: tightened which download the updater claims, so sibling
+plugins cannot match each other’s package</li>
+<li>Fixed: <code>sprintf()</code> calls in the updater bound named
+arguments to a variadic parameter, which raises
+<code>ArgumentCountError</code> on PHP 8.3</li>
+<li>Fixed: the “View Details” modal could fail with a
+<code>TypeError</code> when the manifest omitted
+<code>requires_plugins</code></li>
+<li>Performance: a failed manifest fetch is now cached for an hour
+instead of being retried on every admin request</li>
+<li>Added: CI workflow on every pull request (PHP lint, named-argument
+check, YAML validation, action-pinning guard)</li>
+</ul>
+<h3 id="section-16">1.2.3 (2026-06-16)</h3>
+<ul>
+<li>Raised the minimum WordPress version to 6.9 and “Tested up to” to
+WordPress 7.0</li>
+<li>Switched license metadata to the SPDX identifier
+<code>GPL-2.0-or-later</code> with the HTTPS license URI</li>
+</ul>
+<h3 id="section-17">1.2.2 (2026-06-16)</h3>
+<ul>
+<li>Security: updater prefers an exact match against the manifest
+<code>download_url</code> over the slug heuristic, so a tampered
+manifest can no longer bypass the checksum gate</li>
+<li>Security: timing-safe checksum comparison
+(<code>hash_equals()</code>) with an <code>is_string()</code> guard
+against <code>hash_file()</code> failures</li>
+<li>Security: manifest fetch via <code>wp_safe_remote_get()</code> (SSRF
+defense-in-depth)</li>
+<li>Fixed PHP warning and missing contributor names in the plugin detail
+popup (<code>display_name</code> now provided)</li>
+<li>Fixed PHP warning/deprecation on <code>wp plugin list</code> by
+completing the <code>no_update</code> transient entry
+(<code>new_version</code>, <code>package</code>, <code>tested</code>,
+<code>requires_php</code>)</li>
+</ul>
+<h3 id="section-18">1.2.1 (2026-03-13)</h3>
+<h4 id="fixed-1">Fixed</h4>
+<ul>
+<li><strong>ZIP-Upload Fix</strong> - Manual ZIP uploads via WP-Admin no
+longer fail with “invalid URL” error during checksum verification</li>
+<li><strong>Release ZIP Structure</strong> - GitHub Actions release now
+creates ZIP with top-level plugin folder, ensuring WordPress correctly
+recognizes updates</li>
+</ul>
+<h3 id="section-19">1.2.0 (2025-11-12)</h3>
+<h4 id="added-1">Added</h4>
+<ul>
+<li><strong>IP Whitelist Management</strong> - Add trusted IPs that will
+never be blocked</li>
+<li><strong>CIDR Range Support</strong> - Whitelist entire IP ranges
+(e.g., <code>192.168.1.0/24</code>)</li>
+<li><strong>Enhanced Admin Interface</strong> - Professional settings
+page with all features</li>
+<li><strong>Blocked IP Viewer</strong> - See currently blocked IPs with
+expiration times</li>
+<li><strong>Brute Force Protection</strong> - Automatic IP blocking
+after failed login attempts</li>
+<li><strong>Customizable Protection Thresholds</strong> - Configure max
+attempts, attempt window, and block duration</li>
+<li><strong>Login Attempt Counter</strong> - Shows remaining attempts on
+failed logins</li>
+<li><strong>Current IP Display</strong> - See your current IP in admin
+settings</li>
+<li><strong>One-Click Block Clearing</strong> - Clear all blocked IPs
+with a button</li>
+<li><strong>Automatic Database Cleanup</strong> - Daily WordPress Cron
+job removes expired login attempt data</li>
+<li><strong>WP-CLI Cleanup Command</strong> - Manual database cleanup
+via <code>wp jpkcom-hide-login cleanup</code></li>
+<li><strong>Full WP-CLI Support</strong> - Complete command-line
+management for all plugin features</li>
+</ul>
+<p>…</p>
+<h3 id="section-20">1.0.0 (2024-11-30)</h3>
+<ul>
+<li>Initial Release</li>
+<li>Basic login URL masking</li>
+<li>Simple IP blocking</li>
+<li>Multisite support</li>
+<li>Basic admin settings</li>
+</ul>
+<hr />
+</body>
+</html>

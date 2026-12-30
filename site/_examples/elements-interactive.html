@@ -1,0 +1,16 @@
+<details name="elements-faq" open>
+	<summary>[[Does this need a script?||Braucht das ein Skript?]]</summary>
+	<p>[[No.||Nein.]]</p>
+</details>
+<details name="elements-faq">
+	<summary>[[Can only one be open?||Kann nur einer offen sein?]]</summary>
+	<p>[[Yes, because both share a name.||Ja, weil beide denselben Namen haben.]]</p>
+</details>
+<p><button type="button" popovertarget="elements-popover">[[Open a popover||Popover öffnen]]</button> <button type="button" command="show-modal" commandfor="elements-dialog">[[Open a dialog||Dialog öffnen]]</button></p>
+<div id="elements-popover" popover><p>[[Press <kbd>Esc</kbd> to close it.||Mit <kbd>Esc</kbd> schließt du es.]]</p></div>
+<dialog id="elements-dialog" aria-labelledby="elements-dialog-title">
+	<h3 id="elements-dialog-title">[[A dialog||Ein Dialog]]</h3>
+	<p>[[The rest of the page waits until it is closed.||Der Rest der Seite wartet, bis er geschlossen ist.]]</p>
+	<form method="dialog"><button type="submit">[[Close||Schließen]]</button></form>
+</dialog>
+<aside><p>[[An <code>aside</code> next to the text.||Ein <code>aside</code> neben dem Text.]]</p></aside>

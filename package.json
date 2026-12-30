@@ -1,0 +1,41 @@
+{
+	"name": "jpkcss",
+	"version": "1.0.0",
+	"description": "A small classless CSS framework: semantic HTML in, a finished and accessible page out. Light and dark mode, cascade layers, custom properties.",
+	"type": "module",
+	"private": true,
+	"license": "MIT",
+	"author": "Jean Pierre Kolb (https://www.jpkc.com/)",
+	"homepage": "https://jpkcom.github.io/jpkcss/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/JPKCom/jpkcss.git"
+	},
+	"bugs": {
+		"url": "https://github.com/JPKCom/jpkcss/issues"
+	},
+	"style": "dist/jpkcss.css",
+	"files": [
+		"dist/"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"build:check": "node scripts/build.mjs --check",
+		"test": "node --test \"tests/*.test.mjs\"",
+		"test:browser": "node tests/browser/run.mjs",
+		"browsers": "playwright-core install chromium-headless-shell",
+		"docs": "node scripts/clean.mjs _site && eleventy --quiet",
+		"docs:serve": "eleventy --serve --quiet",
+		"release:hashes": "node scripts/release.mjs",
+		"screenshots": "node scripts/screenshots.mjs"
+	},
+	"devDependencies": {
+		"@11ty/eleventy": "3.2.0",
+		"axe-core": "4.14.1",
+		"lightningcss": "1.33.0",
+		"playwright-core": "1.66.1"
+	}
+}

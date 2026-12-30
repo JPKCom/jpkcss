@@ -1,0 +1,63 @@
+/* JPKCSS — media — © Jean Pierre Kolb — MIT License */
+
+img,
+svg,
+video,
+canvas,
+iframe,
+audio,
+object,
+embed {
+	max-inline-size: 100%;
+}
+
+img,
+video {
+	block-size: auto;
+}
+
+/* A height alone, as on many logos and badges, keeps its effect. */
+:is(img, video)[height]:not([width]) {
+	block-size: revert-layer;
+}
+
+math[display="block"] {
+	max-inline-size: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
+img,
+svg {
+	vertical-align: middle;
+}
+
+audio {
+	inline-size: min(100%, 24rem);
+}
+
+iframe {
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-l);
+}
+
+figure {
+	margin: var(--jpk-space-4) 0;
+}
+
+figure > pre,
+figure > table,
+figure > blockquote {
+	margin-block: 0;
+}
+
+figcaption {
+	margin-block-start: var(--jpk-space-2);
+	color: var(--jpk-muted);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+}
+
+figcaption:first-child {
+	margin-block: 0 var(--jpk-space-2);
+}

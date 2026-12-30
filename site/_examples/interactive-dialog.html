@@ -1,0 +1,9 @@
+<button type="button" command="show-modal" commandfor="delete-dialog">[[Delete draft||Entwurf löschen]]</button>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+	<h3 id="delete-title">[[Delete the draft?||Entwurf löschen?]]</h3>
+	<p>[[You cannot undo this.||Das lässt sich nicht rückgängig machen.]]</p>
+	<form method="dialog">
+		<button type="submit" value="delete">[[Delete||Löschen]]</button>
+		<button type="button" command="close" commandfor="delete-dialog" autofocus>[[Cancel||Abbrechen]]</button>
+	</form>
+</dialog>

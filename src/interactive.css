@@ -1,0 +1,89 @@
+/* JPKCSS — details, dialog, popover — © Jean Pierre Kolb — MIT License */
+
+details {
+	margin-block-end: var(--jpk-space-3);
+	padding-inline: var(--jpk-space-3);
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-l);
+	background: var(--jpk-surface);
+}
+
+details[open] {
+	padding-block-end: var(--jpk-space-3);
+}
+
+details > :last-child:not(summary) {
+	margin-block-end: 0;
+}
+
+summary {
+	min-block-size: 2.75rem;
+	margin-inline: calc(var(--jpk-space-3) * -1);
+	padding: .6rem var(--jpk-space-3);
+	border-radius: var(--jpk-radius-l);
+	color: var(--jpk-fg);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+summary > :is(h1, h2, h3, h4, h5, h6) {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+summary::marker {
+	color: var(--jpk-success);
+}
+
+summary:hover {
+	background: var(--jpk-hover);
+}
+
+summary:focus-visible {
+	outline-offset: -2px;
+}
+
+details[open] > summary {
+	margin-block-end: var(--jpk-space-2);
+}
+
+dialog,
+[popover] {
+	max-inline-size: min(40rem, 100% - 2rem);
+	padding: var(--jpk-space-4);
+	border: 1px solid var(--jpk-line-strong);
+	border-radius: var(--jpk-radius-xl);
+	background: var(--jpk-surface);
+	color: var(--jpk-body);
+	box-shadow: 0 12px 32px -8px rgb(0 0 0 / .45);
+}
+
+:is(dialog, [popover]) > :first-child,
+:is(dialog, [popover]) > form:first-child > :first-child {
+	margin-block-start: 0;
+}
+
+:is(dialog, [popover]) > :last-child {
+	margin-block-end: 0;
+}
+
+/* These boxes are as wide as their content, so a table in them must not hide its width. */
+:is(dialog, [popover]) table {
+	container-type: normal;
+}
+
+:is(dialog, [popover]) table::before {
+	content: none;
+}
+
+dialog::backdrop {
+	background: var(--jpk-scrim, rgb(25 26 33 / .72));
+}
+
+[aria-busy="true"] {
+	cursor: progress;
+}

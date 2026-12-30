@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+{%- set t = ui[lang] %}
+{%- set otherLang = "en" if lang == "de" else "de" %}
+{%- set suffix = "" if key == "index" else key + "/" %}
+{%- set otherPath = ("/de/" if lang == "en" else "/") + suffix %}
+{%- set root = "/de/" if lang == "de" else "/" %}
+{%- set origin = "https://jpkcom.github.io/jpkcss" %}
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ title if key == "index" else title + " | JPKCSS" }}</title>
+	<meta name="description" content="{{ description }}">
+	<meta name="color-scheme" content="light dark">
+	<link rel="canonical" href="{{ origin }}{{ page.url }}">
+	<link rel="alternate" hreflang="en" href="{{ origin }}/{{ suffix }}">
+	<link rel="alternate" hreflang="de" href="{{ origin }}/de/{{ suffix }}">
+	<link rel="alternate" hreflang="x-default" href="{{ origin }}/{{ suffix }}">
+	<link rel="icon" href="{{ "/assets/favicon.svg" | url }}" type="image/svg+xml">
+	<script src="{{ "/assets/theme.js" | url }}"></script>
+	<link rel="stylesheet" href="{{ "/assets/jpkcss/jpkcss-brand.min.css" | url }}">
+	<link rel="stylesheet" href="{{ "/assets/docs.css" | url }}">
+</head>
+<body>
+<a href="#content">{{ t.skip }}</a>
+<header>
+	<a class="docs-brand" href="{{ root | url }}"{% if key == "index" %} aria-current="page"{% endif %} aria-label="{{ t.home }}">JPKCSS</a>
+	<nav aria-label="{{ t.main }}">
+		<ul>
+			<li><a href="{{ (root + "start/") | url }}"{% if key == "start" %} aria-current="page"{% endif %}>{{ t.start }}</a></li>
+			<li><a href="{{ (root + "elements/") | url }}"{% if key == "elements" %} aria-current="page"{% endif %}>{{ t.elements }}</a></li>
+			<li><a href="#pages">{{ t.pages }}</a></li>
+			<li><a href="{{ otherPath | url }}" lang="{{ otherLang }}" hreflang="{{ otherLang }}">{{ t.other }}</a></li>
+			<li><a href="https://github.com/JPKCom/jpkcss">GitHub</a></li>
+		</ul>
+	</nav>
+	<label hidden>{{ t.theme }}
+		<select id="theme" autocomplete="off">
+			<option value="">{{ t.auto }}</option>
+			<option value="light">{{ t.light }}</option>
+			<option value="dark">{{ t.dark }}</option>
+		</select>
+	</label>
+</header>
+<div class="jpk-sidebar">
+	<main id="content" tabindex="-1">
+		<h1>{{ title }}</h1>
+		{{ content | safe }}
+	</main>
+	<nav id="pages" aria-labelledby="pages-title">
+		<h2 id="pages-title">{{ t.pages }}</h2>
+		<ul>
+		{%- for item in collections[lang] %}
+			<li><a href="{{ item.url | url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.data.nav or item.data.title }}</a></li>
+		{%- endfor %}
+		</ul>
+	</nav>
+</div>
+<footer>
+	<p><strong>JPKCSS {{ pkg.version }}</strong> · <a href="https://www.jpkc.com/">Jean Pierre Kolb</a> · {{ t.licence }}</p>
+	<nav aria-label="{{ t.about }}">
+		<ul>
+			<li><a href="https://github.com/JPKCom/jpkcss/blob/main/CHANGELOG.md">{{ t.changelog }}</a></li>
+			<li><a href="https://github.com/JPKCom/jpkcss/blob/main/CREDITS.md">{{ t.credits }}</a></li>
+		</ul>
+	</nav>
+</footer>
+</body>
+</html>

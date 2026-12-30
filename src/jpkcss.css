@@ -1,0 +1,17 @@
+/* JPKCSS — entry point: core with system fonts — © Jean Pierre Kolb — MIT License */
+
+@layer jpkcss.reset, jpkcss.tokens, jpkcss.base, jpkcss.layout, jpkcss.components, jpkcss.pandoc, jpkcss.modes;
+
+@import "./reset.css" layer(jpkcss.reset);
+@import "./tokens.css" layer(jpkcss.tokens);
+@import "./text.css" layer(jpkcss.base);
+@import "./lists.css" layer(jpkcss.base);
+@import "./code.css" layer(jpkcss.base);
+@import "./tables.css" layer(jpkcss.base);
+@import "./media.css" layer(jpkcss.base);
+@import "./forms.css" layer(jpkcss.base);
+@import "./interactive.css" layer(jpkcss.base);
+@import "./layout.css" layer(jpkcss.layout);
+@import "./components.css" layer(jpkcss.components);
+@import "./pandoc.css" layer(jpkcss.pandoc);
+@import "./modes.css" layer(jpkcss.modes);

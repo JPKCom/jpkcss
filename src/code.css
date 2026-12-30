@@ -1,0 +1,67 @@
+/* JPKCSS — code — © Jean Pierre Kolb — MIT License */
+
+code,
+kbd,
+samp,
+output,
+pre {
+	font-family: var(--jpk-font-mono);
+	font-size: .875em;
+}
+
+code {
+	padding: .1em .3em;
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-s);
+	background: var(--jpk-code-chip);
+	color: var(--jpk-value);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+kbd {
+	display: inline-block;
+	max-inline-size: 100%;
+	padding: .15em .45em;
+	border: 1px solid var(--jpk-line-strong);
+	border-block-end-width: 2px;
+	border-radius: var(--jpk-radius-s);
+	background: var(--jpk-hover);
+	color: var(--jpk-fg);
+}
+
+/* Always a dark terminal surface (color-scheme in tokens.css). The focus ring sits inside:
+   on a light page the dark mode's pink would only reach 2.19:1. */
+pre {
+	margin-block: 0 var(--jpk-space-3);
+	padding: var(--jpk-space-3);
+	overflow-x: auto;
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-l);
+	background: var(--jpk-terminal);
+	color: var(--jpk-fg);
+	font-size: var(--jpk-text-small);
+	line-height: 1.6;
+	scrollbar-color: var(--jpk-line-strong) transparent;
+	scrollbar-width: thin;
+	tab-size: 2;
+	white-space: var(--jpk-code-wrap);
+}
+
+pre:focus-visible {
+	outline-offset: -4px;
+}
+
+pre :is(code, kbd, samp) {
+	display: inline;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+}
+
+/* Slanted by the browser, the lines of a directory tree would no longer meet. */
+blockquote pre {
+	font-style: normal;
+}

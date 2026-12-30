@@ -1,0 +1,4 @@
+# The hashes of the released files depend on their exact bytes, line endings included.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary

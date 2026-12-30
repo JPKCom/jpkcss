@@ -1,0 +1,85 @@
+# JPKCSS — continuous integration — © Jean Pierre Kolb — MIT License
+#
+# The same checks CONTRIBUTING.md asks for. No secrets, read-only token. Actions are pinned to a commit
+# SHA, packages come from the lockfile with install scripts off, their signatures are verified.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 26]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install development tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify package signatures
+        run: npm audit signatures
+
+      - name: dist/ is up to date
+        run: npm run build:check
+
+      - name: Build the docs
+        run: npm run docs
+
+      - name: Tests
+        run: npm test
+
+  browser:
+    name: Browser checks (headless Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install development tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Install scripts are off, so the browser is a step of its own: the build that belongs to the
+      # playwright-core version in package-lock.json.
+      - name: Download the headless browser
+        run: npm run browsers
+
+      - name: Build the docs
+        run: npm run docs
+
+      - name: Browser checks
+        run: npm run test:browser

@@ -1,0 +1,30 @@
+# Dependabot — updates for the pinned actions and the development tools.
+#
+# Actions are pinned to commit SHAs, packages to exact versions. Dependabot updates both, as pull requests
+# that are merged by hand. No release is adopted during its first week: compromised versions are usually
+# found within that time.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      development-tools:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore"

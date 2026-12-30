@@ -1,0 +1,73 @@
+# JPKCSS — release from a version tag — © Jean Pierre Kolb — MIT License
+#
+# A tag v1.2.3 creates the GitHub release with its changelog section and the integrity hashes, then
+# starts the Pages workflow on main, which adds the new version. Published tags are never moved.
+
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create the release
+    if: github.repository == 'JPKCom/jpkcss'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the release
+      actions: write # start the Pages workflow
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: The tag belongs to main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install development tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: dist/ is up to date
+        run: npm run build:check
+
+      - name: Tag, version, banner, changelog and hashes agree
+        run: node scripts/check-release.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+
+      # Tests and browser checks. When they are still running, start this workflow again afterwards.
+      - name: CI passed for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh run list --workflow ci.yml --commit "$(git rev-parse HEAD)" --status success --json databaseId --jq length)" -gt 0
+
+      - name: Build the docs
+        run: npm run docs
+
+      - name: Tests
+        run: npm test
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "JPKCSS ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Publish the version on GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

@@ -1,0 +1,26 @@
+/* JPKCSS — brand variant: fonts in the tokens — © Jean Pierre Kolb — MIT License */
+
+:root {
+	--jpk-font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--jpk-font-mono: "Martian Mono", "JPKCSS Diagram", ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* Martian Mono at 87.5 % width comes close to other code fonts. The size-adjust of the diagram
+   face in fonts.css is calculated for exactly this width. */
+code,
+kbd,
+samp,
+output,
+pre,
+button,
+input:is([type="submit"], [type="button"], [type="reset"]),
+.jpk-button,
+::file-selector-button,
+summary,
+legend,
+dt,
+caption,
+figcaption,
+body > header nav {
+	font-stretch: 87.5%;
+}

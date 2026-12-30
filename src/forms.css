@@ -1,0 +1,251 @@
+/* JPKCSS — forms — © Jean Pierre Kolb — MIT License */
+
+button,
+input,
+select,
+textarea {
+	max-inline-size: 100%;
+	margin: 0;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: 400;
+	line-height: inherit;
+	letter-spacing: inherit;
+}
+
+fieldset {
+	min-inline-size: 0;
+	margin: 0 0 var(--jpk-space-3);
+	padding: var(--jpk-space-3);
+	border: 1px solid var(--jpk-line);
+	border-radius: var(--jpk-radius-l);
+}
+
+legend {
+	max-inline-size: 100%;
+	padding-inline: var(--jpk-space-2);
+	color: var(--jpk-fg);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+	font-weight: 600;
+}
+
+label {
+	color: var(--jpk-fg);
+}
+
+/* A label around its field, or right before it, goes above the field. The label of a checkbox or
+   radio stays next to it, whatever else follows. */
+label:not(:has(> input:is([type="checkbox"], [type="radio"]))):has(> input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), > select, > textarea) {
+	display: block;
+	margin-block-end: var(--jpk-space-3);
+	font-weight: 600;
+}
+
+label:not(input:is([type="checkbox"], [type="radio"]) + label, :has(> input:is([type="checkbox"], [type="radio"]))):has(+ input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), + select, + textarea) {
+	display: block;
+	margin-block-end: var(--jpk-space-1);
+	font-weight: 600;
+}
+
+label:not(:first-child, legend + label, input:is([type="checkbox"], [type="radio"]) + label, :has(> input:is([type="checkbox"], [type="radio"]))):has(+ input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), + select, + textarea) {
+	margin-block-start: var(--jpk-space-3);
+}
+
+/* One <div> for each field */
+div:has(> label + :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), select, textarea)) {
+	margin-block-end: var(--jpk-space-3);
+}
+
+label:has(> input:is([type="checkbox"], [type="radio"])) {
+	display: block;
+	margin-block-end: var(--jpk-space-1);
+}
+
+/* Text fields */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="image"], [type="submit"], [type="button"], [type="reset"]),
+select,
+textarea {
+	inline-size: min(100%, 24rem);
+	min-block-size: 2.75rem;
+	padding: var(--jpk-space-2) .75rem;
+	border: 1px solid var(--jpk-line-strong);
+	border-radius: var(--jpk-radius-l);
+	background-color: var(--jpk-surface);
+	color: var(--jpk-fg);
+	font-weight: 400;
+}
+
+label > :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+	display: block;
+	margin-block-start: var(--jpk-space-1);
+}
+
+textarea {
+	inline-size: min(100%, var(--jpk-measure));
+	min-block-size: 7rem;
+	resize: vertical;
+}
+
+input[type="color"] {
+	inline-size: 4rem;
+	padding: var(--jpk-space-1);
+}
+
+input[type="range"] {
+	inline-size: min(100%, 24rem);
+	min-block-size: 1.5rem;
+}
+
+::placeholder {
+	color: var(--jpk-muted);
+	opacity: 1;
+}
+
+/* Native, tinted by accent-color: every state stays visible in high contrast modes. */
+input:is([type="checkbox"], [type="radio"]) {
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	margin-inline-end: var(--jpk-space-2);
+	vertical-align: middle;
+}
+
+/* On the controls, not on :root: an inherited accent-color would stay light inside a dark area. */
+input,
+progress {
+	accent-color: var(--jpk-accent);
+}
+
+progress,
+meter {
+	inline-size: min(100%, 24rem);
+	vertical-align: middle;
+}
+
+/* Buttons */
+button,
+input:is([type="submit"], [type="button"], [type="reset"]),
+.jpk-button {
+	--_bg: var(--jpk-surface);
+	--_ink: var(--jpk-fg);
+	--_edge: var(--jpk-line-strong);
+
+	display: inline-block;
+	max-inline-size: 100%;
+	min-block-size: 2.75rem;
+	margin-block: .125rem; /* a gap between rows when buttons wrap */
+	padding: .6rem var(--jpk-space-3);
+	border: 1px solid var(--_edge);
+	border-radius: var(--jpk-radius-l);
+	background: var(--_bg);
+	color: var(--_ink);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+	font-weight: 600;
+	line-height: 1.5;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+
+	&:hover {
+		--_bg: var(--jpk-hover);
+	}
+
+	&[aria-pressed="true"] {
+		--_bg: var(--jpk-accent);
+		--_ink: var(--jpk-ink);
+		--_edge: var(--jpk-accent);
+	}
+}
+
+/* A link button keeps its own text colour, a:hover in text.css would take it away. */
+a.jpk-button:where(:hover) {
+	color: var(--_ink);
+}
+
+:is(button, input)[type="submit"] {
+	--_role: var(--jpk-value);
+}
+
+:is(button, input)[type="submit"],
+:is(button, input, .jpk-button):is(.jpk-primary, .jpk-info, .jpk-success, .jpk-warn, .jpk-danger) {
+	--_bg: var(--_role);
+	--_ink: var(--jpk-ink);
+	--_edge: var(--_role);
+
+	&:hover {
+		--_bg: var(--_role);
+
+		@supports (color: color-mix(in srgb, red, red)) {
+			--_bg: color-mix(in srgb, var(--_role) 85%, var(--jpk-fg));
+		}
+	}
+}
+
+::file-selector-button {
+	min-block-size: 2.75rem;
+	margin-inline-end: .75rem;
+	padding: .6rem var(--jpk-space-3);
+	border: 1px solid var(--jpk-line-strong);
+	border-radius: var(--jpk-radius-l);
+	background: var(--jpk-surface);
+	color: var(--jpk-fg);
+	font-family: var(--jpk-font-mono);
+	font-size: var(--jpk-text-small);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* States. Never by colour or opacity alone. */
+:is(input, textarea)[readonly] {
+	border-style: dotted;
+	background-color: var(--jpk-hover);
+}
+
+:is(input, select, textarea)[aria-invalid="true"] {
+	border: 2px solid var(--jpk-danger);
+}
+
+:is(input, select, textarea):user-invalid {
+	border: 2px solid var(--jpk-danger);
+}
+
+input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]:not(:focus-visible) {
+	outline: 2px solid var(--jpk-danger);
+	outline-offset: 2px;
+}
+
+input:is([type="checkbox"], [type="radio"]):user-invalid:not(:focus-visible) {
+	outline: 2px solid var(--jpk-danger);
+	outline-offset: 2px;
+}
+
+:is(button, input, select, textarea):disabled,
+:disabled::file-selector-button,
+:is(button, .jpk-button)[aria-disabled="true"] {
+	--_bg: var(--jpk-page);
+	--_ink: var(--jpk-muted);
+	--_edge: var(--jpk-line-strong);
+
+	border-style: dashed;
+	border-color: var(--jpk-line-strong);
+	background-color: var(--jpk-page);
+	color: var(--jpk-muted);
+	opacity: 1;
+	cursor: not-allowed;
+}
+
+:is(search > form, form[role="search"]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: var(--jpk-space-2);
+
+	& > * {
+		max-inline-size: 100%;
+	}
+
+	& > label {
+		margin-block: 0;
+	}
+}

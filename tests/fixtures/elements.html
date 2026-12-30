@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPKCSS: every element</title>
+<link rel="stylesheet" href="{{css}}">
+</head>
+<body>
+<a href="#content">Skip to content</a>
+<header>
+	<h1>JPKCSS</h1>
+	<p>Every element on one page, without a single class in the first half.</p>
+	<nav aria-label="Main">
+		<ul>
+			<li><a href="#text" aria-current="page">Text</a></li>
+			<li><a href="#lists">Lists</a></li>
+			<li><a href="#tables">Tables</a></li>
+			<li><a href="#forms">Forms</a></li>
+			<li><a href="#classes">Classes</a></li>
+		</ul>
+	</nav>
+</header>
+<main id="content" tabindex="-1">
+	<h2 id="text">Text</h2>
+	<p>A paragraph with a <a href="#lists">link</a>, <strong>strong</strong> and <em>emphasised</em> words, <code>inline code</code>, a <a href="#x">link with <code>code</code></a>, an <abbr title="Cascading Style Sheets">CSS</abbr> abbreviation and a <mark>marked passage with a <a href="#lists">link</a> and <code>code</code></mark>. It was <del>simple <code>old</code></del> <ins>simple and <a href="#lists">modern</a></ins>. Water is H<sub>2</sub>O, and E = mc<sup>2</sup>. <small>Small print stays readable.</small> Press <kbd>Ctrl</kbd> + <kbd>K</kbd>. The program answers <samp>done</samp>, <var>x</var> is a variable, and <q>a short quote</q> comes from <cite>a book</cite>.</p>
+	<h3>Third level</h3>
+	<p lang="de">Das Donaudampfschifffahrtsgesellschaftskapitänspatentverlängerungsformular und https://example.com/ein/sehr/langer/pfad/ohne/jede/umbruchstelle/der/schmale/ansichten/gern/sprengt.html passen auch auf kleine Bildschirme.</p>
+	<h4>Fourth level</h4>
+	<h5>Fifth level</h5>
+	<h6>Sixth level</h6>
+	<blockquote>
+		<p>Good defaults are a kindness to everybody who comes after you.</p>
+		<p><cite>Someone sensible</cite></p>
+	</blockquote>
+	<hr>
+	<address>JPKCSS, <a href="#x">write to us</a></address>
+
+	<h2 id="lists">Lists</h2>
+	<ul>
+		<li>Prompt as a marker
+			<ul><li>Nested</li><li>Twice</li></ul>
+		</li>
+		<li>Second item</li>
+	</ul>
+	<ol><li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li><li>Six</li><li>Seven</li><li>Eight</li><li>Nine</li><li>Ten</li></ol>
+	<ul id="tasks">
+		<li><input type="checkbox" checked id="t1"><label for="t1">Write the tokens</label></li>
+		<li><label><input type="checkbox"> Test in a browser</label></li>
+	</ul>
+	<dl><dt>Token</dt><dd>A custom property with a public name.</dd><dt>Layer</dt><dd>A named step in the cascade.</dd></dl>
+
+	<h2 id="code">Code</h2>
+	<pre tabindex="0"><code>:root {
+	--jpk-width: 64rem; /* a very long comment that makes sure this code block has to scroll sideways on every screen, no matter how wide */
+}</code></pre>
+	<pre id="tree"><code>src
+├── tokens.css
+└── text.css</code></pre>
+	<pre id="ruler"><span>abcdefgh</span>
+<span>────────</span></pre>
+
+	<h2 id="tables">Tables</h2>
+	<table id="small">
+		<caption>Browsers with the full design</caption>
+		<thead><tr><th scope="col">Browser</th><th scope="col">From version</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">Chrome</th><td>123</td></tr>
+			<tr><th scope="row">Firefox</th><td>120</td></tr>
+			<tr><th scope="row">Safari</th><td>17.5</td></tr>
+		</tbody>
+	</table>
+	<table id="wide">{{wide}}</table>
+	<div role="region" aria-label="Wide table" tabindex="0" id="region"><table>{{wide}}</table></div>
+
+	<h2 id="media">Media</h2>
+	<figure>
+		<svg viewBox="0 0 600 120" role="img" aria-label="Three bars" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="120" fill="#2f5468"/><rect x="210" width="180" height="120" fill="#b42a7e"/><rect x="420" width="180" height="120" fill="#0c7429"/></svg>
+		<figcaption>A figure with a caption</figcaption>
+	</figure>
+
+	<h2 id="forms">Forms</h2>
+	<form id="form" action="#">
+		<fieldset>
+			<legend>About you</legend>
+			<label>Name <input type="text" name="name" placeholder="Ada Lovelace" autocomplete="name"></label>
+			<label for="mail">Mail</label>
+			<input type="email" id="mail" aria-invalid="true" aria-describedby="mail-error" value="ada@">
+			<p id="mail-error">Please write a complete mail address.</p>
+			<label>Topic <select><option>Question</option><option>Bug</option></select></label>
+			<label>Message <textarea rows="3"></textarea></label>
+		</fieldset>
+		<fieldset id="choices">
+			<legend>Choices</legend>
+			<label><input type="checkbox" id="c-off"> Off</label>
+			<label><input type="checkbox" id="c-on" checked> On</label>
+			<label><input type="checkbox" id="c-mixed"> Mixed</label>
+			<label><input type="radio" name="r" id="r-off"> One</label>
+			<label><input type="radio" name="r" id="r-on" checked> Two</label>
+		</fieldset>
+		<fieldset disabled id="disabled">
+			<legend>Disabled as a group</legend>
+			<label>Name <input type="text" value="Nobody"></label>
+			<button type="submit">Send</button>
+		</fieldset>
+		<label>Fixed <input type="text" readonly value="Read only" id="readonly"></label>
+		<label>Range <input type="range"></label>
+		<label>Colour <input type="color" value="#b42a7e"></label>
+		<label>Date <input type="date"></label>
+		<label>File <input type="file"></label>
+		<label for="progress">Progress</label> <progress id="progress" max="100" value="60">60 %</progress>
+		<label for="meter">Disk</label> <meter id="meter" min="0" max="100" value="70">70 %</meter>
+		<p><button type="submit" id="submit">Send</button> <button type="button" id="plain">Cancel</button> <button type="reset">Reset</button> <button type="button" aria-pressed="true">Pressed</button></p>
+		<input type="text" hidden id="hidden-input" aria-label="Hidden"><button type="button" hidden id="hidden-button">Hidden</button>
+	</form>
+
+	<h2 id="interactive">Interactive</h2>
+	<details name="faq" open><summary>Open details</summary><p>Works without JavaScript.</p></details>
+	<details name="faq"><summary>Closed details</summary><p>Only one of a group is open.</p></details>
+	<p><button type="button" popovertarget="pop" id="pop-open">Open the popover</button></p>
+	<div popover id="pop"><p>A popover.</p></div>
+	<dialog id="dialog"><h3>A dialog</h3><p>With some text.</p><form method="dialog"><button>Close</button></form></dialog>
+
+	<aside><h3>Aside</h3><p>A remark next to the text.</p></aside>
+
+	<h2 id="classes">Optional classes</h2>
+	<div class="jpk-notice"><p><strong>Note.</strong> Neutral, with <a href="#x">a link</a> and <code>code</code>.</p></div>
+	<div class="jpk-notice jpk-info"><p><strong>Info.</strong> With <a href="#x">a link</a> and <code>code</code>.</p></div>
+	<div class="jpk-notice jpk-success"><p><strong>Done.</strong> With <a href="#x">a link</a> and <code>code</code>.</p></div>
+	<div class="jpk-notice jpk-warn"><p><strong>Careful.</strong> With <a href="#x">a link</a> and <code>code</code>.</p></div>
+	<div class="jpk-notice jpk-danger"><p><strong>Stop.</strong> With <a href="#x">a link</a> and <code>code</code>.</p></div>
+	<p><a class="jpk-button jpk-primary" href="#x">Primary</a> <a class="jpk-button" href="#x">Secondary</a> <button type="button" class="jpk-info">Info</button> <button type="button" class="jpk-success">Success</button> <button type="button" class="jpk-warn">Warn</button> <button type="button" class="jpk-danger">Danger</button></p>
+	<ul class="jpk-cards" id="cards">
+		<li><h3>First card</h3><p>With a short text.</p></li>
+		<li><h3>Second card</h3><p>With <a href="#x">a link</a>.</p></li>
+		<li><h3>Table card</h3><table id="card-table">{{wide}}</table></li>
+	</ul>
+	<div class="jpk-cards" hidden id="hidden-cards"><p>Hidden</p></div>
+	<figure class="jpk-terminal">
+		<figcaption>~/projects/site</figcaption>
+		<pre tabindex="0" aria-label="Terminal example"><code>$ ls
+index.html  jpkcss.min.css</code></pre>
+	</figure>
+	<div class="jpk-sidebar" id="sidebar">
+		<nav aria-label="Side"><ul><li><a href="#x" aria-current="true">Here</a></li><li><a href="#x">There</a></li></ul></nav>
+		<main id="inner"><p>Main beside a side column.</p><table id="sidebar-table">{{wide}}</table></main>
+	</div>
+	<section data-theme="dark" id="nested-dark"><p>A dark area with <a href="#x">a link</a>.</p><div data-theme="light" id="nested-light"><p>Light again with <a href="#x">a link</a>.</p><pre><code>still dark</code></pre></div></section>
+</main>
+<footer>
+	<p>Made with <a href="#x">JPKCSS</a>.</p>
+	<nav aria-label="Footer"><ul><li><a href="#x">Imprint</a></li><li><a href="#x">Privacy</a></li></ul></nav>
+</footer>
+</body>
+</html>
